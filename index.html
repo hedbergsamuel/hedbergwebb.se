@@ -143,10 +143,26 @@
    "employee": {
     "@id": "https://hedbergwebb.se/#samuel"
    },
-   "areaServed": {
-    "@type": "Country",
-    "name": "Sverige"
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Uddevalla",
+    "addressRegion": "Västra Götalands län",
+    "addressCountry": "SE"
    },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Uddevalla"
+    },
+    {
+     "@type": "AdministrativeArea",
+     "name": "Bohuslän"
+    },
+    {
+     "@type": "Country",
+     "name": "Sverige"
+    }
+   ],
    "knowsLanguage": "sv",
    "contactPoint": {
     "@type": "ContactPoint",
@@ -202,6 +218,14 @@
    },
    "worksFor": {
     "@id": "https://hedbergwebb.se/#business"
+   },
+   "homeLocation": {
+    "@type": "Place",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Uddevalla",
+     "addressCountry": "SE"
+    }
    },
    "knowsAbout": [
     "Webbutveckling",
@@ -1654,3 +1678,4 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
 </script>
 </body>
 </html>
+
