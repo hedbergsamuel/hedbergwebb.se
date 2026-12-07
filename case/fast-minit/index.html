@@ -166,7 +166,7 @@
      "name": "Vilka sökningar gav flest klick?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "De sökord som Google visar är “skomakare uddevalla” (72 klick), “skomakare torp” (20 klick) och “fast minit torp” (13 klick), mellan 23 juli 2025 och 5 december 2026. De sökord Google visar förklarar 130 av 459 klick, resten syns inte. Siffran 130 är min egen summering."
+      "text": "De sökord som Google visar är “skomakare uddevalla” (72 klick), “skomakare torp” (20 klick) och “fast minit torp” (13 klick), mellan 23 juli 2025 och 5 december 2026. Sökorden som Search Console listar för fastminit.se står tillsammans för 130 av de 459 klicken (min egen summering). Övriga klick redovisas inte per sökord i Search Console."
      }
     },
     {
@@ -353,53 +353,92 @@ footer a{color:inherit}
 .case-kort .vidare{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .case-kort:hover h2 a,.case-kort:focus-within h2 a{text-decoration:underline;text-decoration-thickness:2px}
 .case-kort:focus-within{outline:2px solid var(--ink);outline-offset:6px}
+/* hjälte v2: kort, kundens problem + mitt arbete + en belagd detalj */
+.hjalte.v2{padding-bottom:clamp(40px,6vw,88px)}
+.hj2{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(20px,3vw,40px);align-items:start}
+@media (min-width:960px){.hj2{grid-template-columns:minmax(0,1fr) minmax(260px,380px);column-gap:clamp(40px,6vw,96px)}}
+.hj2 h1{margin-top:10px;max-width:24ch;font-size:clamp(28px,3.5vw,50px);line-height:1.07}
+.hj2 .ingress{margin-top:clamp(16px,2vw,24px);max-width:56ch;font-size:clamp(18px,1.7vw,22px)}
+.hj2 .fakta{margin-top:clamp(20px,3vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hj2 .fakta dd{font-size:16px}
+@media (max-width:759px){.hj2 .fakta{grid-template-columns:1fr 1fr;gap:0 16px}.hj2 .fakta div{padding:10px 0}.hj2 .fakta dd{font-size:15px}}
+.notis{position:relative;margin:8px 0 0;padding:clamp(18px,2.4vw,26px);background:var(--paper2);color:var(--ink);box-shadow:0 24px 40px -24px rgba(0,0,0,.6);transform:rotate(var(--r,-1deg));max-width:380px}
+.notis::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;transform:rotate(-3deg);background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.notis .ml{margin:0 0 10px;font:400 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.notis ul{list-style:none;margin:0;padding:0}
+.notis li{padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600;font-size:17px;line-height:1.35}
+.notis li:first-child{border-top:0}
+.notis .kalla{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--ink2);max-width:none}
+.sok{display:flex;align-items:center;gap:10px;border:1.8px solid var(--ink);border-radius:999px;padding:10px 16px;font:400 15px/1.2 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.sok svg{flex:none;width:18px;height:18px}
+.sok svg path,.sok svg circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sokdata{display:flex;gap:20px;margin-top:14px}
+.sokdata b{display:block;font-weight:800;font-stretch:112%;font-size:34px;line-height:1;letter-spacing:-.02em}
+.sokdata small{display:block;margin-top:4px;font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+/* tidig kontakt: varm, liten, utan löften */
+.tidig{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,56px)}
+.tidig .in{display:grid;gap:16px 40px;align-items:center}
+@media (min-width:900px){.tidig .in{grid-template-columns:minmax(0,1fr) auto}}
+.tidig h2{font-size:clamp(22px,2.6vw,32px);max-width:none;margin:0 0 6px}
+.tidig p{margin:0;font-size:clamp(16px,1.4vw,18px);max-width:60ch}
+.tidig .knappar{display:flex;flex-wrap:wrap;gap:10px}
+.knapp{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1.5px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.knapp.fylld{background:var(--ink);color:var(--paper)}
+.knapp:hover{text-decoration:underline}
+.bildlucka{border:2px dashed var(--varning);background:var(--varning-bg);color:var(--varning);padding:clamp(18px,3vw,32px);max-width:760px;font-size:16px;line-height:1.5}
+.bildlucka .mark{display:block;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 @media (max-width:759px){
-.manad{font-size:14px}.manad th,.manad td{padding-right:8px}.manad td.n,.manad thead th.n{padding-right:10px}
+.manad{font-size:15px}
+.manad th,.manad td{padding:10px 8px 10px 0}
+.manad td.n,.manad thead th.n{padding-right:8px}
+.manad td.n:last-child,.manad thead th.n:nth-child(4){padding-right:0}
+.manad thead th{font-size:10px;letter-spacing:.02em}
+.manad .st{display:none}
+tr.skild th{padding-top:18px}
 }
+.manad tbody th small{display:block;font:400 12px/1.35 'Archivo',sans-serif;font-style:normal;color:var(--ink2)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="blyerts" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="brus"/><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="stage" role="note">Förhandsvisning – inte godkänd av kunden, inte publicerad. Rutor med streckad kant och markeringar i dubbla klammrar är platshållare som måste bort före publicering.</div>
 <main>
-<header class="sida hjalte" data-tema="natt" aria-labelledby="rubrik">
+<header class="sida hjalte v2" data-tema="papper" aria-labelledby="rubrik">
 <div class="in">
 <nav class="topp" aria-label="Brödsmulor"><ol><li><a href="/">Hedbergwebb</a></li><li><a href="/case/">Case</a></li><li><a href="/case/fast-minit/" aria-current="page">Fast Minit</a></li></ol></nav>
-<p class="etikett" style="margin-top:clamp(24px,4vw,48px)">Kundcase · Uddevalla</p>
-<h1 id="rubrik" style="margin-top:12px">Så gjorde jag det <span class="u">lättare att hitta</span> Fast Minits tjänster på Google</h1>
-<div class="hj-rad">
-<p class="tal" aria-hidden="true">433<small>klick från Google Search, maj–november 2026</small></p>
-<p class="ingress">Fast Minit är en skomakare och nyckelservice på Torp Köpcentrum i Uddevalla. Jag byggde hemsidan och Google-profilen åt dem, och sidan lanserades den 21 april 2026. Från maj till november 2026 fick sidan 433 klick från Google Search.</p>
-</div>
+<div class="hj2">
+<div>
+<p class="etikett">Kundcase · skomakare och nyckelservice · Uddevalla</p>
+<h1 id="rubrik">Så gjorde jag det lättare att hitta Fast Minits tjänster på Google</h1>
+<p class="ingress">Fast Minit är skomakare och nyckelservice på Torp Köpcentrum i Uddevalla. När jag började hade de ingen egen hemsida som jag kände till. Jag byggde hemsidan, skrev Google-företagsprofilen och gjorde SEO-arbetet, och sidan lanserades den 21 april 2026.</p>
+<p class="tillbaka" style="margin:14px 0 0"><a href="#tidig">Vill du ha hjälp med din egen sida? Hör av dig ↓</a></p>
 <dl class="fakta">
 <div><dt>Kund</dt><dd>Fast Minit, Uddevalla <span class="mark" data-staged="hassan-namn">{{HASSAN_OK_NAMN}}</span></dd></div>
-<div><dt>Jag gjorde</dt><dd>Hemsida, texter, bilder, domän, Google-profil, SEO</dd></div>
 <div><dt>Lansering</dt><dd>21 april 2026</dd></div>
 <div><dt>Uppdaterad</dt><dd>7 december 2026</dd></div>
 </dl>
 </div>
-</header>
-
-<section class="sida" data-tema="papper" aria-label="Det viktigaste i korthet">
-<div class="in">
-<p class="etikett" style="margin-bottom:24px">Det viktigaste, på tre rader</p>
-<ol class="punkter">
-<li><span class="nr" aria-hidden="true">1</span><p>Fast Minit hade ingen digital närvaro. Hemsidan lanserades den 21 april 2026.</p></li>
-<li><span class="nr" aria-hidden="true">2</span><p>Jag gjorde allt själv: Google-profil, hemsida, texter, bilder, domän och SEO.</p></li>
-<li><span class="nr" aria-hidden="true">3</span><p>Jag kan visa tidpunkter och siffror, men inte vad som orsakade vad.</p></li>
-</ol>
+<aside class="notis" data-tema="papper" style="--r:-1.2deg" aria-label="Det jag byggde">
+<p class="ml">Det jag byggde</p>
+<ul><li>Hemsidan fastminit.se</li><li>Google-företagsprofilen</li><li>Knappar för att ringa och få vägbeskrivning</li><li>En egen sida om omsulning av klätterskor</li></ul>
+<p class="kalla">Hemsidan lanserades 21 april 2026. Klättersidan fick egen adress 30 augusti 2026.</p>
+</aside>
 </div>
-</section>
-
-<section class="sida" data-tema="papper" style="padding-top:0" aria-label="Skärmbild">
+</div>
+</header>
+<section class="sida" data-tema="papper" style="padding-top:0" aria-label="Skärmbilder">
 <div class="in">
 <figure data-staged="bild">
+<div class="skarmar">
 <div class="ram"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>fastminit.se</span></div>
-<img src="/bilder/fastminit-dator-1400.webp" srcset="/bilder/fastminit-dator-800.webp 800w, /bilder/fastminit-dator-1400.webp 1400w, /bilder/fastminit-dator-2000.webp 2000w" sizes="(max-width: 1000px) 92vw, 1000px" width="1400" height="875" alt="Skärmbild av fastminit.se på en dator: rubriken När något går sönder fixar vi det, ovanpå ett foto av skomakeriet på Torp Köpcentrum" decoding="async"></div>
-<figcaption>Startsidan på fastminit.se. <span class="mark">{{BILD_OK}} Kontrollera före publicering: bilden verkar visa designen före den 4 november 2026, och fastminit.se ser annorlunda ut nu. Byt bild och be Hassan om ok.</span></figcaption>
+<img src="/bilder/fastminit-dator-2026-12-1400.webp" srcset="/bilder/fastminit-dator-2026-12-800.webp 800w, /bilder/fastminit-dator-2026-12-1400.webp 1400w, /bilder/fastminit-dator-2026-12-2000.webp 2000w" sizes="(max-width: 760px) 92vw, 760px" width="1400" height="875" alt="Skärmbild av fastminit.se på en dator: rubriken När något går sönder fixar vi det i serif på ljus bakgrund, med knapparna Hitta oss och Se alla tjänster, och ett foto av skomakeriet på Torp Köpcentrum till höger" decoding="async"></div>
+<div class="telefon"><img src="/bilder/fastminit-mobil-2026-12-300.webp" srcset="/bilder/fastminit-mobil-2026-12-300.webp 300w, /bilder/fastminit-mobil-2026-12-600.webp 600w, /bilder/fastminit-mobil-2026-12-900.webp 900w" sizes="200px" width="300" height="650" alt="Skärmbild av fastminit.se på en mobil: rubriken När något går sönder fixar vi det, knapparna Hitta oss och Se alla tjänster och tre punkter om att ingen bokning behövs" loading="lazy" decoding="async"></div>
+</div>
+<figcaption>Skärmbild tagen 7 december 2026: startsidan, övre delen. <span class="mark">{{BILD_OK}} Bilden visar den nya designen från 4 november 2026 och stämmer med fastminit.se den 7 december 2026. Be Hassan om ok att visa den.</span></figcaption>
 </figure>
 </div>
 </section>
+
 
 <section class="sida" data-tema="papper" style="padding-top:0" aria-labelledby="behov">
 <div class="in">
@@ -407,7 +446,7 @@ footer a{color:inherit}
 <div class="rad">
 <p class="etikett">Läget innan</p>
 <div>
-<p>Fast Minit hade ingen digital närvaro. När någon sökte efter en skomakare i Uddevalla fanns det ingen sida eller profil från dem att hitta.</p>
+<p>När jag började hade Fast Minit ingen egen hemsida som jag kände till, och jag skrev deras Google-företagsprofil. Jag har ingen skärmbild av hur det såg ut i Google före lanseringen.</p>
 <p data-staged="hassan-namn">Min kontakt på Fast Minit är Hassan.</p>
 </div>
 </div>
@@ -428,9 +467,18 @@ footer a{color:inherit}
 <li><time datetime="2026-08-30">30 augusti 2026</time><span class="t">Klätterskorna får en egen sida.</span></li>
 <li><time datetime="2026-11-04">4 november 2026</time><span class="t">En ny design går live på fastminit.se.</span></li>
 <li><time datetime="2026-11-04">4 november 2026</time><span class="t">Jag kollar själv på Google: Fast Minit är första träff på <em>skomakare uddevalla</em> (svenska inställningar, ingen personalisering).</span></li>
-<li><time datetime="2026-12-07">7 december 2026</time><span class="t">Siffrorna på den här sidan hämtas från Google Search Console.</span></li>
 </ol>
 </div>
+</div>
+</section>
+
+<section class="sida tidig" data-tema="natt" aria-labelledby="tidig">
+<div class="in">
+<div>
+<h2 id="tidig">Har du också ett litet företag som behöver synas?</h2>
+<p>Skriv eller ring och berätta vad du gör och hur kunderna hittar dig i dag. Sedan föreslår jag ett första samtal, eller att vi ses, och då pratar vi om vad som skulle passa.</p>
+</div>
+<div class="knappar"><a class="knapp fylld" href="mailto:samuel@hedbergwebb.se">Mejla Samuel</a><a class="knapp" href="tel:+46725202993">Ring 072-520 29 93</a></div>
 </div>
 </section>
 
@@ -469,13 +517,13 @@ footer a{color:inherit}
 <p class="etikett">Så läser du den</p>
 <div>
 <p>Siffrorna kommer från Google Search Console för fastminit.se. De visar hur ofta sidan visats och klickats i Googles sökresultat.</p>
-<p>Snittposition 5 betyder ungefär plats 5 i sökresultatet, i genomsnitt för alla sökningar där sidan visades. Den gäller hela sajten, inte ett enskilt sökord.</p>
+<p>Snittposition 5 betyder ungefär plats 5 i sökresultatet, i genomsnitt för alla sökningar där sidan visades.</p>
 </div>
 </div>
 <div class="tabellram">
 <table class="manad">
 <caption>Google Search Console, fastminit.se, 2026</caption>
-<thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th><th scope="col" aria-hidden="true">Klick, skala 0–100</th></tr></thead>
+<thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th><th scope="col" class="st" aria-hidden="true">Klick, skala 0–100</th></tr></thead>
 <tbody>
 <tr><th scope="row">Maj</th><td class="n">21</td><td class="n">341</td><td class="n">5,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:21"></i></span></td></tr>
 <tr><th scope="row">Juni</th><td class="n">29</td><td class="n">403</td><td class="n">5,6</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:29"></i></span></td></tr>
@@ -486,14 +534,14 @@ footer a{color:inherit}
 <tr><th scope="row">November</th><td class="n">86</td><td class="n">798</td><td class="n">4,8</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:86"></i></span></td></tr>
 </tbody>
 <tbody>
-<tr class="skild"><th scope="colgroup" colspan="5">Ofullständiga perioder, ingår inte i de sju hela månaderna</th></tr>
-<tr class="ofull"><th scope="row">December, t.o.m. 5 dec</th><td class="n">22</td><td class="n">170</td><td class="n">8,4</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:22"></i></span></td></tr>
-<tr class="ofull"><th scope="row">April, från 21 apr (9 dagar)</th><td class="n">4</td><td class="n">21</td><td class="n">3,3</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:4"></i></span></td></tr>
+<tr class="skild"><th scope="colgroup" colspan="5">Ofullständiga månader, ingår inte i summan för maj–november</th></tr>
+<tr class="ofull"><th scope="row">December<small>1–5 dec, ofullständig</small></th><td class="n">22</td><td class="n">170</td><td class="n">8,4</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:22"></i></span></td></tr>
+<tr class="ofull"><th scope="row">April<small>från lanseringen 21 apr</small></th><td class="n">4</td><td class="n">21</td><td class="n">3,3</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:4"></i></span></td></tr>
 </tbody>
 </table>
 </div>
 <p class="marg" aria-hidden="true">alla månader har samma skala, 0–100 klick</p>
-<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Alla staplar har samma skala. Siffran 8,4 för december är hela sajtens snittposition under fem dagar, inte placeringen för ett sökord. April är bara de första nio dagarna efter lanseringen och är ingen startpunkt. Det här är ingen kundrecension och inget löfte.</p>
+<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Alla staplar har samma skala. Snittpositionen gäller hela sajten, inte ett sökord. December gäller bara 1–5 december och april bara dagarna efter lanseringen, så de jämförs inte med hela månader.</p>
 <ul class="summor">
 <li><span>Maj–november, sju hela månader</span><b>433 klick · 4 227 visningar</b></li>
 <li><span>Maj–5 december, inklusive den ofullständiga månaden</span><b>455 klick · 4 397 visningar</b></li>
@@ -514,7 +562,7 @@ footer a{color:inherit}
 </tbody>
 </table>
 </div>
-<p class="not">Google visar inte alla sökningar. Alla sökord som Search Console listar för fastminit.se tillsammans står för 130 av de 459 klicken. Siffran 130 är min egen summering av tabellen i Search Console, resten av klicken kommer från sökningar som inte syns. Min kontroll den 4 november 2026 är en enskild kontroll, inte en placering som gäller alltid.</p>
+<p class="not">Sökorden som Search Console listar för fastminit.se står tillsammans för 130 av de 459 klicken (min egen summering). Övriga klick redovisas inte per sökord i Search Console. Min kontroll den 4 november 2026 är en enskild kontroll, inte en placering som gäller alltid.</p>
 
 <h3 style="margin-top:clamp(48px,7vw,96px)">Vad säger Google-profilen?</h3>
 <p>Profilen visar hur många som ringt och bett om vägbeskrivning via Google.</p>
@@ -559,7 +607,7 @@ footer a{color:inherit}
 <h3>Hur många klick fick Fast Minits hemsida från Google?</h3>
 <p>Google Search Console visar 433 klick och 4 227 visningar för fastminit.se från maj till november 2026, sju hela månader. Med december till och med den 5:e blir det 455 klick och 4 397 visningar. Källa: Google Search Console, hämtat 7 december 2026.</p>
 <h3>Vilka sökningar gav flest klick?</h3>
-<p>De sökord som Google visar är “skomakare uddevalla” (72 klick), “skomakare torp” (20 klick) och “fast minit torp” (13 klick), mellan 23 juli 2025 och 5 december 2026. De sökord Google visar förklarar 130 av 459 klick, resten syns inte. Siffran 130 är min egen summering.</p>
+<p>De sökord som Google visar är “skomakare uddevalla” (72 klick), “skomakare torp” (20 klick) och “fast minit torp” (13 klick), mellan 23 juli 2025 och 5 december 2026. Sökorden som Search Console listar för fastminit.se står tillsammans för 130 av de 459 klicken (min egen summering). Övriga klick redovisas inte per sökord i Search Console.</p>
 <h3>Kan man sula om klätterskor hos Fast Minit?</h3>
 <p>Ja. Fast Minit sular om klätterskor i Uddevalla och har en egen sida om det på fastminit.se/omsulning-klatterskor/. Där står att sulbyte, randlagning och tåskydd ingår.</p>
 <h3>Går det att säga att hemsidan gav Fast Minit fler kunder?</h3>
@@ -570,8 +618,8 @@ footer a{color:inherit}
 <section class="sida kontakt" data-tema="natt" aria-labelledby="kontakt">
 <div class="in">
 <p class="etikett">Kontakt</p>
-<h2 id="kontakt">Vill du bli lättare att hitta?</h2>
-<p>Berätta om ditt företag, så ser jag vad som skulle kunna göra skillnad. Jag bygger hemsidor åt småföretag i Uddevalla och Bohuslän.</p>
+<h2 id="kontakt">Vill du prata om din egen sida?</h2>
+<p>Berätta om ditt företag och hur kunderna hittar dig i dag. Sedan föreslår jag ett första samtal, eller att vi ses. Jag bygger hemsidor åt småföretag i Uddevalla och Bohuslän.</p>
 <div class="klank">
 <a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a>
 <a href="tel:+46725202993">072-520 29 93</a>

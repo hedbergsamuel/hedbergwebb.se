@@ -106,7 +106,7 @@
    "@type": "WebPage",
    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#webpage",
    "url": "https://hedbergwebb.se/case/thai-lam-dee/",
-   "name": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+   "name": "Bra recensioner på Google – vad lägger en hemsida till?",
    "inLanguage": "sv-SE",
    "isPartOf": {
     "@id": "https://hedbergwebb.se/#website"
@@ -121,7 +121,7 @@
   {
    "@type": "Article",
    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#artikel",
-   "headline": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+   "headline": "Bra recensioner på Google – vad lägger en hemsida till?",
    "inLanguage": "sv-SE",
    "datePublished": "2026-12-07",
    "dateModified": "2026-12-07",
@@ -206,7 +206,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+     "name": "Bra recensioner på Google – vad lägger en hemsida till?",
      "item": "https://hedbergwebb.se/case/thai-lam-dee/"
     }
    ]
@@ -353,55 +353,94 @@ footer a{color:inherit}
 .case-kort .vidare{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .case-kort:hover h2 a,.case-kort:focus-within h2 a{text-decoration:underline;text-decoration-thickness:2px}
 .case-kort:focus-within{outline:2px solid var(--ink);outline-offset:6px}
+/* hjälte v2: kort, kundens problem + mitt arbete + en belagd detalj */
+.hjalte.v2{padding-bottom:clamp(40px,6vw,88px)}
+.hj2{display:grid;gap:clamp(28px,4vw,48px);margin-top:clamp(20px,3vw,40px);align-items:start}
+@media (min-width:960px){.hj2{grid-template-columns:minmax(0,1fr) minmax(260px,380px);column-gap:clamp(40px,6vw,96px)}}
+.hj2 h1{margin-top:10px;max-width:24ch;font-size:clamp(28px,3.5vw,50px);line-height:1.07}
+.hj2 .ingress{margin-top:clamp(16px,2vw,24px);max-width:56ch;font-size:clamp(18px,1.7vw,22px)}
+.hj2 .fakta{margin-top:clamp(20px,3vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.hj2 .fakta dd{font-size:16px}
+@media (max-width:759px){.hj2 .fakta{grid-template-columns:1fr 1fr;gap:0 16px}.hj2 .fakta div{padding:10px 0}.hj2 .fakta dd{font-size:15px}}
+.notis{position:relative;margin:8px 0 0;padding:clamp(18px,2.4vw,26px);background:var(--paper2);color:var(--ink);box-shadow:0 24px 40px -24px rgba(0,0,0,.6);transform:rotate(var(--r,-1deg));max-width:380px}
+.notis::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;transform:rotate(-3deg);background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.notis .ml{margin:0 0 10px;font:400 11px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.notis ul{list-style:none;margin:0;padding:0}
+.notis li{padding:7px 0;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-weight:600;font-size:17px;line-height:1.35}
+.notis li:first-child{border-top:0}
+.notis .kalla{margin:12px 0 0;font-size:13px;line-height:1.45;color:var(--ink2);max-width:none}
+.sok{display:flex;align-items:center;gap:10px;border:1.8px solid var(--ink);border-radius:999px;padding:10px 16px;font:400 15px/1.2 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
+.sok svg{flex:none;width:18px;height:18px}
+.sok svg path,.sok svg circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sokdata{display:flex;gap:20px;margin-top:14px}
+.sokdata b{display:block;font-weight:800;font-stretch:112%;font-size:34px;line-height:1;letter-spacing:-.02em}
+.sokdata small{display:block;margin-top:4px;font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+/* tidig kontakt: varm, liten, utan löften */
+.tidig{padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,56px)}
+.tidig .in{display:grid;gap:16px 40px;align-items:center}
+@media (min-width:900px){.tidig .in{grid-template-columns:minmax(0,1fr) auto}}
+.tidig h2{font-size:clamp(22px,2.6vw,32px);max-width:none;margin:0 0 6px}
+.tidig p{margin:0;font-size:clamp(16px,1.4vw,18px);max-width:60ch}
+.tidig .knappar{display:flex;flex-wrap:wrap;gap:10px}
+.knapp{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border:1.5px solid var(--ink);font-weight:700;text-decoration:none;white-space:nowrap}
+.knapp.fylld{background:var(--ink);color:var(--paper)}
+.knapp:hover{text-decoration:underline}
+.bildlucka{border:2px dashed var(--varning);background:var(--varning-bg);color:var(--varning);padding:clamp(18px,3vw,32px);max-width:760px;font-size:16px;line-height:1.5}
+.bildlucka .mark{display:block;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 @media (max-width:759px){
-.manad{font-size:14px}.manad th,.manad td{padding-right:8px}.manad td.n,.manad thead th.n{padding-right:10px}
+.manad{font-size:15px}
+.manad th,.manad td{padding:10px 8px 10px 0}
+.manad td.n,.manad thead th.n{padding-right:8px}
+.manad td.n:last-child,.manad thead th.n:nth-child(4){padding-right:0}
+.manad thead th{font-size:10px;letter-spacing:.02em}
+.manad .st{display:none}
+tr.skild th{padding-top:18px}
 }
+.manad tbody th small{display:block;font:400 12px/1.35 'Archivo',sans-serif;font-style:normal;color:var(--ink2)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="blyerts" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="brus"/><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <div class="stage" role="note">Förhandsvisning – inte godkänd av kunden, inte publicerad. Rutor med streckad kant och markeringar i dubbla klammrar är platshållare som måste bort före publicering.</div>
 <main>
-<header class="sida hjalte" data-tema="natt" aria-labelledby="rubrik">
+<header class="sida hjalte v2" data-tema="skymning" aria-labelledby="rubrik">
 <div class="in">
 <nav class="topp" aria-label="Brödsmulor"><ol><li><a href="/">Hedbergwebb</a></li><li><a href="/case/">Case</a></li><li><a href="/case/thai-lam-dee/" aria-current="page">Thai Lam-Dee</a></li></ol></nav>
-<p class="etikett" style="margin-top:clamp(24px,4vw,48px)">Kundcase · Uddevalla</p>
-<h1 id="rubrik" style="margin-top:12px;font-size:clamp(28px,4.2vw,58px);max-width:26ch">Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?</h1>
-<div class="hj-rad">
-<p class="tal" aria-hidden="true">239<small>klick från Google Search, 29 september–5 december 2026. Källa: Google Search Console</small></p>
-<p class="ingress">För Thai Lam-Dee blev det en enda sida där en hungrig person på mobilen ser menyn med priser, öppettider och en ring-knapp direkt, och som går att ändra när öppettiderna ändras. Thai Lam-Dee är en foodtruck vid väg 160/161 i Rotviksbro utanför Uddevalla. Jag byggde sidan, och den gick live den 29 september 2026.</p>
-</div>
+<div class="hj2">
+<div>
+<p class="etikett">Kundcase · foodtruck · Rotviksbro, Uddevalla</p>
+<h1 id="rubrik">Bra recensioner på Google – vad lägger en hemsida till?</h1>
+<p class="ingress">Thai Lam-Dee hade många Google-recensioner men ingen hemsida, så den som stod vid vägen såg betyget men inte menyn, priserna eller när vagnen var öppen. Jag byggde en enda sida som visar det direkt på mobilen, och fortsatte ändra den efter lanseringen den 29 september 2026.</p>
+<p class="tillbaka" style="margin:14px 0 0"><a href="#tidig">Vill du ha hjälp med din egen sida? Hör av dig ↓</a></p>
 <dl class="fakta">
-<div><dt>Kund</dt><dd>Thai Lam-Dee, Rotviksbro, Uddevalla <span class="mark" data-staged="kund">{{KUND_OK}}</span></dd></div>
+<div><dt>Kund</dt><dd>Thai Lam-Dee <span class="mark" data-staged="kund">{{KUND_OK}}</span></dd></div>
+<div><dt>Problemet</dt><dd>Recensioner fanns, meny, priser och tider syntes inte samlat</dd></div>
 <div><dt>Jag gjorde</dt><dd>En enkel hemsida, strukturerad data mot Google-profilen och mätning</dd></div>
 <div><dt>Live</dt><dd>29 september 2026</dd></div>
 <div><dt>Uppdaterad</dt><dd>7 december 2026</dd></div>
 </dl>
 </div>
-</header>
-<section class="sida" data-tema="papper" aria-label="Det viktigaste i korthet">
-<div class="in">
-<p class="etikett" style="margin-bottom:24px">Det viktigaste, på tre rader</p>
-<ol class="punkter">
-<li><span class="nr" aria-hidden="true">1</span><p>De hade en Facebooksida och en Google-profil med många recensioner, men ingen hemsida.</p></li>
-<li><span class="nr" aria-hidden="true">2</span><p>Sidan visar menyn med priser, öppettider och en ring-knapp på mobilen.</p></li>
-<li><span class="nr" aria-hidden="true">3</span><p>Jag kan inte säga att sidan gav fler gäster, eller att recensionerna är mitt resultat.</p></li>
-</ol>
+<aside class="notis" data-tema="papper" style="--r:-.6deg" aria-label="Det man ser direkt på mobilen">
+<p class="ml">Det man ser direkt på mobilen</p>
+<ul><li>Hela menyn: 17 rätter, 109–169 kr</li><li>Öppet tis–fre 11–20, lör 11–18</li><li>Ring eller gå fram till luckan</li><li>Vägbeskrivning till Rotviksbro</li></ul>
+<p class="kalla">Enligt thailamdee.se, läst 7 december 2026.</p>
+</aside>
 </div>
-</section>
+</div>
+</header>
 <section class="sida" data-tema="papper" style="padding-top:0" aria-label="Skärmbilder">
 <div class="in">
 <figure data-staged="bild">
 <div class="skarmar">
 <div class="ram"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>thailamdee.se</span></div>
-<img src="/bilder/thailamdee-dator-1400.webp" srcset="/bilder/thailamdee-dator-800.webp 800w, /bilder/thailamdee-dator-1400.webp 1400w, /bilder/thailamdee-dator-2000.webp 2000w" sizes="(max-width: 760px) 92vw, 760px" width="1400" height="875" alt="Skärmbild av thailamdee.se på en dator: rubriken Nylagad thaimat, wokad medan du väntar, över ett foto av en vit foodtruck med bord framför" decoding="async"></div>
-<div class="telefon"><img src="/bilder/thailamdee-mobil-300.webp" srcset="/bilder/thailamdee-mobil-300.webp 300w, /bilder/thailamdee-mobil-600.webp 600w" sizes="200px" width="300" height="650" alt="Skärmbild av thailamdee.se på en mobil: samma rubrik över samma foto, med en meny-knapp uppe till höger" loading="lazy" decoding="async"></div>
+<img src="/bilder/thailamdee-dator-2026-12-1400.webp" srcset="/bilder/thailamdee-dator-2026-12-800.webp 800w, /bilder/thailamdee-dator-2026-12-1400.webp 1400w, /bilder/thailamdee-dator-2026-12-2000.webp 2000w" sizes="(max-width: 760px) 92vw, 760px" width="1400" height="875" alt="Skärmbild av thailamdee.se på en dator: avsnittet Favoriter från woken med rätten Pad Kapao som kockens val, ett foto av en wokrätt med ris och stekt ägg, och tre mindre rätter under" decoding="async"></div>
+<div class="telefon"><img src="/bilder/thailamdee-mobil-2026-12-300.webp" srcset="/bilder/thailamdee-mobil-2026-12-300.webp 300w, /bilder/thailamdee-mobil-2026-12-600.webp 600w, /bilder/thailamdee-mobil-2026-12-860.webp 860w" sizes="200px" width="300" height="650" alt="Skärmbild av thailamdee.se på en mobil: rubriken Favoriter från woken och rätten Pad Kapao med ett foto av wokrätten, ris och stekt ägg" loading="lazy" decoding="async"></div>
 </div>
-<figcaption>thailamdee.se på dator och mobil. <span class="mark">{{BILD_OK}} Kontrollera före publicering: bilderna visar kundens telefonnummer (på vagnen och i menyn) och knappen Beställ nu, och caset ska inte visa nummer eller ordet beställ. Jag kunde inte heller kontrollera att de visar sajtens nuvarande utseende.</span></figcaption>
+<figcaption>Skärmbild tagen 7 december 2026: avsnittet Favoriter på startsidan. <span class="mark">{{BILD_OK}} Bilden är ett utsnitt av avsnittet Favoriter på startsidan, tagen den 7 december 2026. Jag valde den delen för att slippa telefonnumret och knappen Beställ nu i sidans övre del. Bekräfta att kunden är ok med bilden.</span></figcaption>
 </figure>
 </div>
 </section>
-<section class="sida" data-tema="papper" style="padding-top:0" aria-labelledby="innan">
+<section class="sida" data-tema="papper" aria-labelledby="innan">
 <div class="in">
 <h2 id="innan">Vad hade de innan?</h2>
 <div class="rad">
@@ -418,13 +457,22 @@ footer a{color:inherit}
 </div>
 </div>
 </section>
+<section class="sida tidig" data-tema="natt" aria-labelledby="tidig">
+<div class="in">
+<div>
+<h2 id="tidig">Har du en liten restaurang eller ett kafé?</h2>
+<p>Skriv eller ring och berätta vad du gör och hur kunderna hittar dig i dag. Sedan föreslår jag ett första samtal, eller att vi ses, och då pratar vi om vad som skulle passa.</p>
+</div>
+<div class="knappar"><a class="knapp fylld" href="mailto:samuel@hedbergwebb.se">Mejla Samuel</a><a class="knapp" href="tel:+46725202993">Ring 072-520 29 93</a></div>
+</div>
+</section>
 <section class="sida" data-tema="natt" aria-labelledby="val">
 <div class="in">
 <h2 id="val">Vad ska en restaurangsida göra på mobilen?</h2>
 <p>Den som söker på mobilen vid vägen vill se tre saker: vad finns, vad kostar det och när är det öppet. Så här valde vi.</p>
 <div class="tabellram"><table class="val"><caption>Valen på sidan och varför</caption><thead><tr><th scope="col">Val</th><th scope="col">Varför</th></tr></thead><tbody>
 <tr><th scope="row">Hela menyn med priser på sidan</th><td>17 rätter i sex grupper. Priset följer proteinet, 109–169 kronor. Den som står vid vägen ska kunna välja utan att behöva fråga först.</td></tr>
-<tr><th scope="row">Märken för glutenfritt och barnvänligt, fem styrkegrader</th><td>Då syns det direkt vad som passar den som är allergisk eller har barn med, och hur stark rätten är.</td></tr>
+<tr><th scope="row">Märken för glutenfritt och barnvänligt, fem styrkegrader</th><td>Då syns det direkt vilka rätter kunden har märkt glutenfria eller barnvänliga, och hur stark rätten är. Märkningen på sidan gäller gluten, inga andra allergener. Kundens egen text på sidan ber gäster med allergi att säga till i luckan.</td></tr>
 <tr><th scope="row">Öppettider högt upp</th><td>Vagnen har öppet tisdag–fredag 11–20 och lördag 11–18. Tiden står där man ser den.</td></tr>
 <tr><th scope="row">Ring-knapp och vägbeskrivning</th><td>Man ringer eller går fram till luckan, och rätten woks när man har beställt. Det finns ingen onlinebeställning.</td></tr>
 <tr><th scope="row">En enda sida</th><td>Det finns inget att leta efter. Allt står på samma sida, på mobil och på dator.</td></tr>
@@ -437,14 +485,12 @@ footer a{color:inherit}
 <h2 id="tidslinje">Hur gick det till, från augusti till november?</h2>
 <div class="rad"><p class="etikett">Tidslinje 2026</p>
 <ol class="tid">
-<li data-staged="berattelse"><time datetime="2026-08-26">Före 26 augusti 2026</time><span class="t">Jag gjorde en första skiss och en A4-affisch som visade hur en hemsida kunde se ut. Enligt mina anteckningar ledde det till att kunden tackade ja.</span></li>
-<li><time datetime="2026-08-28">28 augusti 2026</time><span class="t">Sidan byggs som en enkel sida. Strukturerad data kopplar den till Google-företagsprofilen.</span></li>
-<li><time datetime="2026-08-29">29 augusti 2026</time><span class="t">Jag skickade en privat förhandsvisningslänk och bad om synpunkter.</span></li>
-<li><time datetime="2026-08-30">29–30 augusti 2026</time><span class="t">Mobilmeny, snabbare laddning och teknisk SEO.</span></li>
-<li><time datetime="2026-09-29">29 september 2026</time><span class="t">Möte på plats. Sidan går live på thailamdee.se. Menyn ändras samma dag på kundens önskemål: Pad Kapao blir kockens val med ny bild, och Pad Thai ersätter Pad Medmamuang. Mätningen läggs in och fakturan skickas.</span></li>
+<li data-staged="berattelse"><time datetime="2026-08-26">Före 26 augusti 2026</time><span class="t">Jag gjorde en skiss och en A4-affisch som visade hur en hemsida kunde se ut. Enligt mina anteckningar ledde det till att kunden tackade ja.</span></li>
+<li><time datetime="2026-08-28">28–30 augusti 2026</time><span class="t">Sidan byggs, med strukturerad data kopplad till Google-profilen, mobilmeny och snabbare laddning. Kunden får en privat förhandsvisning.</span></li>
+<li><time datetime="2026-09-29">29 september 2026</time><span class="t">Möte på plats. Sidan går live på thailamdee.se, och menyn ändras samma dag på kundens önskemål: Pad Kapao blir kockens val med ny bild, och Pad Thai ersätter Pad Medmamuang.</span></li>
 <li><time datetime="2026-10-02">2 oktober 2026</time><span class="t">Jag lägger till llms.txt, en textfil som beskriver företaget för AI-assistenter.</span></li>
-<li><time datetime="2026-10-29">29 oktober 2026</time><span class="t">Halloween-öppettider läggs in: stängt fredag 30 oktober, öppet lördag 31 oktober 11–18. De går tillbaka automatiskt den 1 november. Jag gör också en bild med tiderna för sociala medier.</span></li>
-<li><time datetime="2026-11-04">4 november 2026</time><span class="t">Mätningen förbättras så att egna besök och robotar filtreras bort. Ring-, vägbeskrivnings- och menyklick registreras.</span></li>
+<li><time datetime="2026-10-29">29 oktober 2026</time><span class="t">Tillfälliga Halloween-öppettider läggs in och går tillbaka automatiskt den 1 november.</span></li>
+<li><time datetime="2026-11-04">4 november 2026</time><span class="t">Mätningen förbättras så att egna besök och robotar filtreras bort.</span></li>
 </ol>
 </div>
 <p class="not">Datumen kommer från sidans historik på GitHub och från mina meddelanden med kunden. De första raderna, före 26 augusti, är mina egna anteckningar.</p>
@@ -460,16 +506,16 @@ footer a{color:inherit}
 <p>Siffrorna kommer från Google Search Console för thailamdee.se, hämtat den 7 december 2026. Sidan gick live den 29 september 2026. De visar när folk sökte och klickade, inte vad som orsakade det.</p></div>
 </div>
 <div class="stora" data-staged="siffror"><div><b>239</b><small>klick, 29 sep–5 dec 2026</small></div><div><b>1 295</b><small>visningar, samma period</small></div></div>
-<div class="tabellram" data-staged="siffror"><table class="manad"><caption>Google Search Console, thailamdee.se, 2026</caption><thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th><th scope="col" aria-hidden="true">Klick, skala 0–150</th></tr></thead><tbody>
-<tr><th scope="row">September, från 29 sep</th><td class="n">1</td><td class="n">4</td><td class="n">3,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:1"></i></span></td></tr>
+<div class="tabellram" data-staged="siffror"><table class="manad"><caption>Google Search Console, thailamdee.se, 2026</caption><thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th><th scope="col" class="st" aria-hidden="true">Klick, skala 0–150</th></tr></thead><tbody>
+<tr><th scope="row">September<small>från lanseringen 29 sep</small></th><td class="n">1</td><td class="n">4</td><td class="n">3,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:1"></i></span></td></tr>
 <tr><th scope="row">Oktober</th><td class="n">93</td><td class="n">497</td><td class="n">4,9</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:62"></i></span></td></tr>
 <tr><th scope="row">November</th><td class="n">121</td><td class="n">659</td><td class="n">6,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:81"></i></span></td></tr>
 </tbody><tbody>
 <tr class="skild"><th scope="colgroup" colspan="5">Ofullständig månad</th></tr>
-<tr class="ofull"><th scope="row">December, t.o.m. 5 dec</th><td class="n">24</td><td class="n">135</td><td class="n">6,6</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:16"></i></span></td></tr>
+<tr class="ofull"><th scope="row">December<small>1–5 dec, ofullständig</small></th><td class="n">24</td><td class="n">135</td><td class="n">6,6</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:16"></i></span></td></tr>
 </tbody></table></div>
 <p class="marg" aria-hidden="true">alla månader har samma skala, 0–150 klick</p>
-<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Snittpositionen gäller hela sajten, inte en enskild sökning. September räknas från den 29:e, då sidan gick live. December gäller till och med den 5:e och är en ofullständig månad. Det här är inget löfte och ingen kundrecension.</p>
+<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Snittpositionen gäller hela sajten, inte en enskild sökning. September räknas från den 29:e, då sidan gick live. December gäller bara 1–5 december.</p>
 <h3 style="margin-top:clamp(48px,7vw,96px)">Vad skrev folk in?</h3>
 <p>De största sökningarna är en plats och ordet thai, inte bara företagets namn. Det visar vad folk skriver in. Det visar inte att jag orsakade placeringen.</p>
 <div class="tabellram" data-staged="siffror"><table><caption>Ett urval av de största sökningarna, Search Console, thailamdee.se</caption><thead><tr><th scope="col">Sökning</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th></tr></thead><tbody>
