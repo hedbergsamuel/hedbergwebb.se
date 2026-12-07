@@ -353,10 +353,6 @@ footer a{color:inherit}
 .case-kort .vidare{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .case-kort:hover h2 a,.case-kort:focus-within h2 a{text-decoration:underline;text-decoration-thickness:2px}
 .case-kort:focus-within{outline:2px solid var(--ink);outline-offset:6px}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-@keyframes stig{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-}}
 @media (max-width:759px){
 .manad{font-size:14px}.manad th,.manad td{padding-right:8px}.manad td.n,.manad thead th.n{padding-right:10px}
 }

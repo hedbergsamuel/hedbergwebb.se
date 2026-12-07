@@ -171,6 +171,7 @@
  ]
 }
 </script>
+<script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/typsnitt/archivo.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/typsnitt/plexmono-400.woff2) format('woff2')}
@@ -310,10 +311,6 @@ footer a{color:inherit}
 .case-kort .vidare{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .case-kort:hover h2 a,.case-kort:focus-within h2 a{text-decoration:underline;text-decoration-thickness:2px}
 .case-kort:focus-within{outline:2px solid var(--ink);outline-offset:6px}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-@keyframes stig{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
-}}
 @media (max-width:759px){
 .manad{font-size:14px}.manad th,.manad td{padding-right:8px}.manad td.n,.manad thead th.n{padding-right:10px}
 }
@@ -335,7 +332,7 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
 .inb span{display:inline-block;transition:transform .25s}
 .fraga:hover .inb span{transform:translateX(8px)}
 .teckn{display:block;overflow:visible;color:var(--ink);filter:url(#blyerts)}
-.teckn path,.teckn circle{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.teckn path,.teckn circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .sokruta{position:relative;width:min(100%,21em);font-size:clamp(14px,1.5vw,19px);margin-top:clamp(24px,4vw,48px)}
 .sokruta svg{width:100%;height:auto}
 .sokruta span{position:absolute;left:17%;top:50%;transform:translateY(-52%);font:400 1em/1 'IBM Plex Mono',monospace;color:var(--ink);white-space:nowrap}
@@ -347,7 +344,7 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
 .nota{display:none}
 @media (min-width:1000px){.nota{display:block;position:absolute;font:600 28px/1.05 'Caveat',cursive;color:var(--graphite);transform:rotate(-3deg);filter:url(#blyerts);white-space:nowrap}}
 .pil{position:absolute;left:50%;bottom:20px;width:34px;height:auto;margin-left:-17px;color:var(--ink2);overflow:visible}
-.pil path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pil path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* tre karaktärer */
 .v1 .in{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
 @media (min-width:900px){
@@ -369,14 +366,18 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
 .v3 h2{max-width:16ch;margin-inline:auto}
 .v3 .lapp{text-align:left;width:100%}
 .v3 .nota{left:calc(50% + 190px);top:clamp(40px,8vw,110px)}
-@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
-@keyframes lapp-in{from{opacity:0;transform:translateY(70px) rotate(calc(var(--r,-1deg)*5))}to{opacity:1;transform:rotate(var(--r,-1deg))}}
-.lapp{animation:lapp-in linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+@media (prefers-reduced-motion:no-preference){
+html.js .fraga:not(.ritad) .lapp{opacity:0;transform:translateY(40px) rotate(calc(var(--r,-1deg)*4))}
+html.js .fraga.ritad .lapp{animation:lapp-in .7s ease-out forwards}
+@keyframes lapp-in{from{opacity:0;transform:translateY(40px) rotate(calc(var(--r,-1deg)*4))}to{opacity:1;transform:rotate(var(--r,-1deg))}}
+html.js .fraga:not(.ritad) .teckn path,html.js .fraga:not(.ritad) .teckn circle,html.js .fraga:not(.ritad) .pil path{stroke-dasharray:1;stroke-dashoffset:1}
+html.js .fraga.ritad .teckn path,html.js .fraga.ritad .teckn circle,html.js .fraga.ritad .pil path{stroke-dasharray:1;stroke-dashoffset:1;animation:rita .8s ease-out forwards;animation-delay:calc(var(--i,0)*.14s + .15s)}
+html.js .fraga.ritad .pil path:nth-child(2){animation-delay:1.1s}
 @keyframes rita{to{stroke-dashoffset:0}}
-.teckn path,.teckn circle,.pil path{stroke-dasharray:1;stroke-dashoffset:1;animation:rita linear both;animation-timeline:view();animation-range:entry 20% cover 40%}
-@keyframes skriv{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
-.sokruta span{animation:skriv steps(19) both;animation-timeline:view();animation-range:entry 40% cover 38%}
-}}
+html.js .fraga:not(.ritad) .sokruta span{clip-path:inset(0 100% 0 0)}
+html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;clip-path:inset(0 100% 0 0)}
+@keyframes skriv{to{clip-path:inset(0 0 0 0)}}
+}
 </style>
 </head>
 <body>
@@ -397,38 +398,38 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
      4. Ta bort data-staged och {{KUND_OK}} först när kunden har sagt ja. Inga tomma block, inget "kommer snart". -->
 <section class="sida fraga v1" data-tema="papper" aria-labelledby="f-fast-minit" data-staged="case-fast-minit">
 <div class="in">
-<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" cx="46" cy="31" r="9"/><path pathLength="1" d="M53 38 L62 47"/></svg><span>skomakare uddevalla</span></div><p class="nota" aria-hidden="true">det folk skriver, inte det jag tycker</p>
+<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare uddevalla</span></div><p class="nota" aria-hidden="true">det folk skriver, inte det jag tycker</p>
 <h2 id="f-fast-minit"><a href="/case/fast-minit/">Hur blir jag <span class="u">hittad</span> på Google när folk söker efter det jag gör?<span class="sr"> – kundcase Fast Minit</span></a></h2>
 <div class="lapp" style="--r:-1.2deg">
 <p class="ml">Fast Minit · skomakare, Torp, Uddevalla · 2026 <span class="mark">{{KUND_OK}}</span></p>
 <p class="svar">Jag byggde hemsidan och Google-profilen åt Fast Minit. Här står vad jag gjorde och vad mätningen visar.</p>
 <p class="inb" aria-hidden="true">Läs hur jag gjorde <span>→</span></p>
 </div>
-<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52 M6 42 L17 56 L28 41"/></svg>
+<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52"/><path pathLength="1" d="M6 42 L17 56 L28 41"/></svg>
 </div>
 </section>
 <section class="sida fraga v2" data-tema="ren" aria-labelledby="f-renprodukter" data-staged="case-renprodukter">
 <div class="in">
-<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" cx="54" cy="60" r="6"/><path pathLength="1" d="M54 60 C 24 44, 8 14, 34 3"/><path pathLength="1" d="M84 44 C 110 41, 140 47, 170 43"/><path pathLength="1" d="M84 62 C 106 60, 130 64, 152 61"/><path pathLength="1" d="M84 80 C 110 78, 140 83, 166 79"/></svg></div><p class="nota" aria-hidden="true" style="left:4%;bottom:12%">allt på ett ställe</p>
+<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" style="--i:0" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" style="--i:1" cx="54" cy="60" r="6"/><path pathLength="1" style="--i:2" d="M54 60 C 24 44, 8 14, 34 3"/><path pathLength="1" style="--i:3" d="M84 44 C 110 41, 140 47, 170 43"/><path pathLength="1" style="--i:4" d="M84 62 C 106 60, 130 64, 152 61"/><path pathLength="1" style="--i:5" d="M84 80 C 110 78, 140 83, 166 79"/></svg></div><p class="nota" aria-hidden="true" style="left:4%;bottom:12%">allt på ett ställe</p>
 <h2 id="f-renprodukter"><a href="/case/renprodukter-bohuslan/">Vi har ju <span class="u">Facebook</span>. Behöver vi verkligen en hemsida?<span class="sr"> – kundcase Renprodukter i Bohuslän</span></a></h2>
 <div class="lapp" style="--r:1deg">
 <p class="ml">Renprodukter i Bohuslän · butik, Bokenäset, Uddevalla · 2026 <span class="mark">{{KUND_OK}}</span></p>
 <p class="svar">För Renprodukter blev svaret ja. Sortiment, priser och hur man beställer fanns inte samlat på ett ställe.</p>
 <p class="inb" aria-hidden="true">Läs varför svaret blev ja <span>→</span></p>
 </div>
-<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52 M6 42 L17 56 L28 41"/></svg>
+<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52"/><path pathLength="1" d="M6 42 L17 56 L28 41"/></svg>
 </div>
 </section>
 <section class="sida fraga v3" data-tema="skymning" aria-labelledby="f-thai-lam-dee" data-staged="case-thai-lam-dee">
 <div class="in">
-<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 300 130"><path pathLength="1" d="M34.0 6.0 L40.5 23.1 L58.7 24.0 L44.5 35.4 L49.3 53.0 L34.0 43.0 L18.7 53.0 L23.5 35.4 L9.3 24.0 L27.5 23.1 Z"/> <path pathLength="1" d="M92.0 6.0 L98.5 23.1 L116.7 24.0 L102.5 35.4 L107.3 53.0 L92.0 43.0 L76.7 53.0 L81.5 35.4 L67.3 24.0 L85.5 23.1 Z"/> <path pathLength="1" d="M150.0 6.0 L156.5 23.1 L174.7 24.0 L160.5 35.4 L165.3 53.0 L150.0 43.0 L134.7 53.0 L139.5 35.4 L125.3 24.0 L143.5 23.1 Z"/> <path pathLength="1" d="M208.0 6.0 L214.5 23.1 L232.7 24.0 L218.5 35.4 L223.3 53.0 L208.0 43.0 L192.7 53.0 L197.5 35.4 L183.3 24.0 L201.5 23.1 Z"/> <path pathLength="1" d="M266.0 6.0 L272.5 23.1 L290.7 24.0 L276.5 35.4 L281.3 53.0 L266.0 43.0 L250.7 53.0 L255.5 35.4 L241.3 24.0 L259.5 23.1 Z"/><path pathLength="1" d="M150 72 C 138 92, 166 104, 150 124 M137 113 L150 126 L164 112"/></svg></div><p class="nota" aria-hidden="true">och sedan då?</p>
+<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 300 130"><path pathLength="1" style="--i:0" d="M34.0 6.0 L40.5 23.1 L58.7 24.0 L44.5 35.4 L49.3 53.0 L34.0 43.0 L18.7 53.0 L23.5 35.4 L9.3 24.0 L27.5 23.1 Z"/> <path pathLength="1" style="--i:1" d="M92.0 6.0 L98.5 23.1 L116.7 24.0 L102.5 35.4 L107.3 53.0 L92.0 43.0 L76.7 53.0 L81.5 35.4 L67.3 24.0 L85.5 23.1 Z"/> <path pathLength="1" style="--i:2" d="M150.0 6.0 L156.5 23.1 L174.7 24.0 L160.5 35.4 L165.3 53.0 L150.0 43.0 L134.7 53.0 L139.5 35.4 L125.3 24.0 L143.5 23.1 Z"/> <path pathLength="1" style="--i:3" d="M208.0 6.0 L214.5 23.1 L232.7 24.0 L218.5 35.4 L223.3 53.0 L208.0 43.0 L192.7 53.0 L197.5 35.4 L183.3 24.0 L201.5 23.1 Z"/> <path pathLength="1" style="--i:4" d="M266.0 6.0 L272.5 23.1 L290.7 24.0 L276.5 35.4 L281.3 53.0 L266.0 43.0 L250.7 53.0 L255.5 35.4 L241.3 24.0 L259.5 23.1 Z"/><path pathLength="1" style="--i:5" d="M150 72 C 138 92, 166 104, 150 124 M137 113 L150 126 L164 112"/></svg></div><p class="nota" aria-hidden="true">och sedan då?</p>
 <h2 id="f-thai-lam-dee"><a href="/case/thai-lam-dee/">Vi har bra recensioner. Vad ska en <span class="u">hemsida</span> göra mer?<span class="sr"> – kundcase Thai Lam-Dee</span></a></h2>
 <div class="lapp" style="--r:-.6deg">
 <p class="ml">Thai Lam-Dee · foodtruck, Rotviksbro, Uddevalla · 2026 <span class="mark">{{KUND_OK}}</span></p>
 <p class="svar">För Thai Lam-Dee blev det en sida med meny, priser, öppettider och en ring-knapp, som går att ändra.</p>
 <p class="inb" aria-hidden="true">Läs vad sidan gör <span>→</span></p>
 </div>
-<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52 M6 42 L17 56 L28 41"/></svg>
+<svg class="pil" viewBox="0 0 34 60" aria-hidden="true"><path pathLength="1" d="M17 2 C 12 18, 22 32, 17 52"/><path pathLength="1" d="M6 42 L17 56 L28 41"/></svg>
 </div>
 </section>
 <section class="sida kontakt" data-tema="natt" aria-labelledby="kontakt">
@@ -441,5 +442,14 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
 </section>
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
+<script>
+(function(){var s=document.querySelectorAll(".fraga");function go(e){e.classList.add("ritad")}
+function all(){for(var i=0;i<s.length;i++)go(s[i])}
+if(!("IntersectionObserver" in window)){all();return}
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{rootMargin:"0px 0px -30% 0px",threshold:0.05});
+for(var i=0;i<s.length;i++)o.observe(s[i]);
+setTimeout(function(){var r=window.innerHeight;for(var i=0;i<s.length;i++){var b=s[i].getBoundingClientRect();if(b.top<r&&b.bottom>0)go(s[i])}},3000);
+})();
+</script>
 </body>
 </html>
