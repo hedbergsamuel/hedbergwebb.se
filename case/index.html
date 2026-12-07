@@ -272,6 +272,13 @@ tr.skild th{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;tex
 .ruta ul{margin:0;padding-left:1.1em;max-width:64ch}.ruta li{margin-bottom:10px;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
 .faq h3{margin-top:clamp(24px,3vw,36px)}.faq h3:first-of-type{margin-top:0}.faq p{margin-bottom:0}
 .ext{font-weight:700;display:inline-block;padding:10px 0;overflow-wrap:anywhere}
+
+.val{table-layout:fixed}.val th,.val td{vertical-align:top;padding:12px 16px 12px 0}.val tbody th{width:38%;font-weight:700}.val td{font-size:16px;line-height:1.5}
+.skarmar{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media (min-width:760px){.skarmar{grid-template-columns:minmax(0,1fr) clamp(150px,19%,200px)}}
+.skarmar .ram{margin:0}
+.telefon{margin:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#0b0907;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);max-width:220px}
+.telefon img{display:block;width:100%;height:auto}
 /* kontakt */
 .kontakt h2{max-width:14ch;font-size:clamp(38px,6.2vw,92px);line-height:1}
 .klank{display:flex;flex-direction:column;gap:clamp(8px,2vw,18px);align-items:flex-start;margin-top:clamp(20px,3vw,40px)}
@@ -326,6 +333,15 @@ h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig line
 <p>Jag byggde hemsidan och Google-profilen åt Fast Minit på Torp Köpcentrum. Hemsidan lanserades den 21 april 2026.</p>
 <p class="vidare" aria-hidden="true">Läs caset →</p>
 <p class="not"><span class="mark">{{BILD_OK}}</span> <span class="mark">{{HASSAN_OK_NAMN}}</span> Kortet visas först när Hassan har sagt ja.</p>
+</li>
+<li class="case-kort" data-staged="case-renprodukter">
+<div class="ram"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>renprodukterbohuslan.se</span></div>
+<img src="/bilder/renprodukter-dator-800.webp" srcset="/bilder/renprodukter-dator-800.webp 800w, /bilder/renprodukter-dator-1400.webp 1400w" sizes="(max-width: 760px) 92vw, 540px" width="800" height="500" alt="Skärmbild av renprodukterbohuslan.se på en dator: rubriken Renprodukter i Bohuslän över ett foto av en trästuga med ljusslingor" loading="lazy" decoding="async"></div>
+<p class="etikett">Butik med renkött och hantverk · Uddevalla</p>
+<h2><a href="/case/renprodukter-bohuslan/">Behöver en liten butik en hemsida när den redan har Facebook och en Google-profil?</a></h2>
+<p>För Renprodukter i Bohuslän blev svaret ja. Här står varför, vad vi bestämde att sidan skulle göra och vad jag inte kan säga.</p>
+<p class="vidare" aria-hidden="true">Läs caset →</p>
+<p class="not"><span class="mark">{{KUND_OK}}</span> <span class="mark">{{BILD_OK}}</span> Kortet visas först när kunden har sagt ja. Lägg då också till ett ListItem i JSON-LD.</p>
 </li>
 </ul>
 </div>

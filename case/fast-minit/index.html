@@ -327,6 +327,13 @@ tr.skild th{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;tex
 .ruta ul{margin:0;padding-left:1.1em;max-width:64ch}.ruta li{margin-bottom:10px;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
 .faq h3{margin-top:clamp(24px,3vw,36px)}.faq h3:first-of-type{margin-top:0}.faq p{margin-bottom:0}
 .ext{font-weight:700;display:inline-block;padding:10px 0;overflow-wrap:anywhere}
+
+.val{table-layout:fixed}.val th,.val td{vertical-align:top;padding:12px 16px 12px 0}.val tbody th{width:38%;font-weight:700}.val td{font-size:16px;line-height:1.5}
+.skarmar{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media (min-width:760px){.skarmar{grid-template-columns:minmax(0,1fr) clamp(150px,19%,200px)}}
+.skarmar .ram{margin:0}
+.telefon{margin:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#0b0907;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);max-width:220px}
+.telefon img{display:block;width:100%;height:auto}
 /* kontakt */
 .kontakt h2{max-width:14ch;font-size:clamp(38px,6.2vw,92px);line-height:1}
 .klank{display:flex;flex-direction:column;gap:clamp(8px,2vw,18px);align-items:flex-start;margin-top:clamp(20px,3vw,40px)}
