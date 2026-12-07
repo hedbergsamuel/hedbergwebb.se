@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  /* Analytics räknar bara riktiga besökare: rätt domän, ingen automatisering, känd robot eller testverktyg,
+     och först när någon rör sig på sidan. Robotar och skannrar som bara läser sidan räknas därför inte.
+     Egna besök: öppna hedbergwebb.se/?intern=1 en gång i varje webbläsare så räknas de inte (?intern=0 slår på igen). */
+  (function(){
+    var ua = navigator.userAgent || '';
+    var host = location.hostname.replace(/^www\./, '');
+    var intern = false;
+    try {
+      var iq = new URLSearchParams(location.search).get('intern');
+      if (iq === '1') localStorage.setItem('ht_intern', '1');
+      if (iq === '0') localStorage.removeItem('ht_intern');
+      intern = localStorage.getItem('ht_intern') === '1';
+    } catch (e) {}
+    var robot = intern || navigator.webdriver === true ||
+      host !== 'hedbergwebb.se' ||
+      /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|prerender|phantom|selenium|puppeteer|playwright|python|curl|wget|httpclient|facebookexternalhit|ahrefs|semrush|screaming/i.test(ua) ||
+      !(navigator.languages && navigator.languages.length);
+    if (robot) return;
+    var handelser = ['pointermove', 'scroll', 'touchstart', 'keydown', 'click'], klar = false, vantande = [];
+    /* Kampanjen sparas direkt vid laddning: adressfältet rensas efter 2 s, men Analytics startar först vid första rörelsen */
+    var kampanj = {}, q = new URLSearchParams(location.search);
+    [['source', 'campaign_source'], ['medium', 'campaign_medium'], ['campaign', 'campaign_name'],
+     ['content', 'campaign_content'], ['term', 'campaign_term']].forEach(function(p){
+      if (q.get('utm_' + p[0])) kampanj[p[1]] = q.get('utm_' + p[0]);
+    });
+    function start(e){
+      if (klar || (e && e.isTrusted === false)) return;
+      klar = true;
+      handelser.forEach(function(t){ removeEventListener(t, start); });
+      gtag('js', new Date());
+      gtag('config', 'G-J9WCFJR78B', kampanj);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J9WCFJR78B';
+      document.head.appendChild(s);
+      vantande.forEach(function(v){ gtag('event', v[0], v[1]); });
+      vantande = [];
+    }
+    handelser.forEach(function(t){ addEventListener(t, start, {passive: true}); });
+
+    /* Egna händelser. Klick på kontaktlänkar startar Analytics direkt; övriga väntar tills besökaren rört sig. */
+    function skicka(namn, par, direkt){
+      if (direkt) start();
+      if (klar) gtag('event', namn, par); else vantande.push([namn, par]);
+    }
+    function plats(el){
+      var s = el.closest && el.closest('section,header,footer');
+      return s ? (s.id || s.getAttribute('aria-label') || s.tagName.toLowerCase()) : 'sidan';
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a || e.isTrusted === false) return;
+      var h = a.getAttribute('href') || '';
+      if (/^mailto:/i.test(h)) skicka('kontakt_mejl', {plats: plats(a)}, true);
+      else if (/^tel:/i.test(h)) skicka('kontakt_tel', {plats: plats(a)}, true);
+      else if (a.hostname && a.hostname !== location.hostname) skicka('utgaende_klick', {lank_doman: a.hostname}, true);
+    }, true);
+    var djup = {25: 0, 50: 0, 75: 0, 90: 0};
+    addEventListener('scroll', function(){
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (h <= 0) return;
+      var pr = scrollY / h * 100;
+      [25, 50, 75, 90].forEach(function(t){
+        if (!djup[t] && pr >= t) { djup[t] = 1; skicka('scroll_djup', {procent: t}); }
+      });
+    }, {passive: true});
+  })();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Så gjorde jag det lättare att hitta Fast Minits tjänster på Google | Hedbergwebb</title>
+<meta name="description" content="Fast Minit är en skomakare och nyckelservice på Torp i Uddevalla. Så byggde Hedbergwebb hemsidan och Google-profilen, med mätningen från Google Search Console månad för månad.">
+<!-- FÖRHANDSVISNING: ta bort nästa rad först när allt i GODKÄNNANDE.md är avbockat -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EFDF">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<link rel="canonical" href="https://hedbergwebb.se/case/fast-minit/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:url" content="https://hedbergwebb.se/case/fast-minit/">
+<meta property="og:site_name" content="Hedbergwebb">
+<meta property="og:title" content="Så gjorde jag det lättare att hitta Fast Minits tjänster på Google">
+<meta property="og:description" content="Fast Minit, skomakare i Uddevalla: vad jag gjorde och vad Search Console visar månad för månad.">
+<meta property="og:image" content="https://hedbergwebb.se/og-bild.jpg">
+<link rel="preload" href="/typsnitt/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://hedbergwebb.se/case/fast-minit/#webpage",
+   "url": "https://hedbergwebb.se/case/fast-minit/",
+   "name": "Så gjorde jag det lättare att hitta Fast Minits tjänster på Google",
+   "inLanguage": "sv-SE",
+   "isPartOf": {"@id": "https://hedbergwebb.se/#website"},
+   "breadcrumb": {"@id": "https://hedbergwebb.se/case/fast-minit/#brodsmulor"},
+   "mainEntity": {"@id": "https://hedbergwebb.se/case/fast-minit/#artikel"}
+  },
+  {
+   "@type": "Article",
+   "@id": "https://hedbergwebb.se/case/fast-minit/#artikel",
+   "headline": "Så gjorde jag det lättare att hitta Fast Minits tjänster på Google",
+   "inLanguage": "sv-SE",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "author": {"@id": "https://hedbergwebb.se/#samuel"},
+   "publisher": {"@id": "https://hedbergwebb.se/#business"},
+   "mainEntityOfPage": {"@id": "https://hedbergwebb.se/case/fast-minit/#webpage"},
+   "about": {"@id": "https://fastminit.se/#business"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://hedbergwebb.se/case/fast-minit/#brodsmulor",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Hedbergwebb", "item": "https://hedbergwebb.se/"},
+    {"@type": "ListItem", "position": 2, "name": "Fast Minit", "item": "https://hedbergwebb.se/case/fast-minit/"}
+   ]
+  }
+ ]
+}
+</script>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/typsnitt/archivo.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/typsnitt/plexmono-400.woff2) format('woff2')}
+:root{--paper:#F6EFDF;--paper2:#FBF6EA;--ink:#1B2B52;--ink2:#4C5A7C;--graphite:#66635C;--line:rgba(27,43,82,.18);--varning:#8A3A12;--varning-bg:#FFF1D6;--g:clamp(16px,4vw,56px)}
+@media (prefers-color-scheme:dark){:root{--paper:#0B1226;--paper2:#121B36;--ink:#EFE7D4;--ink2:#A9B2C9;--graphite:#8E96AD;--line:rgba(239,231,212,.2);--varning:#F2C27A;--varning-bg:#2A2110}}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 'Archivo',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+.mark{color:var(--varning);font-weight:600}
+.stage{background:var(--varning-bg);color:var(--varning);border-bottom:2px solid var(--varning);padding:10px var(--g);font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.topp{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px var(--g);font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.topp a{text-decoration:none;padding:10px 0;display:inline-block}
+article{max-width:760px;margin:0 auto;padding:clamp(16px,4vw,40px) var(--g) clamp(48px,8vw,96px)}
+h1{margin:0 0 20px;font-weight:800;font-stretch:112%;font-size:clamp(30px,5.4vw,52px);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:clamp(36px,6vw,56px) 0 12px;font-weight:800;font-stretch:108%;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p,ul{margin:0 0 14px;max-width:62ch}
+ul{padding-left:1.2em} li{margin-bottom:6px}
+.ingress{font-size:clamp(18px,2.2vw,21px);line-height:1.5}
+.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:24px 0;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line)}
+.fakta div{padding:12px 12px 12px 0}
+.fakta dt{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin:0}
+.fakta dd{margin:2px 0 0;font-weight:600;overflow-wrap:anywhere}
+figure{margin:28px 0}
+figure img{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+figcaption{font-size:13.5px;color:var(--graphite);margin-top:8px;max-width:62ch}
+.tabellram{overflow-x:auto;margin:18px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+table.manad{min-width:480px}
+caption{text-align:left;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);padding-bottom:8px}
+th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+thead th{font:400 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);border-bottom:1.5px solid var(--ink)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:14px} thead th.n{text-align:right;padding-right:14px}
+td.st{width:28%} td.st i{display:block;height:10px;background:var(--ink2);opacity:.7}
+tr.ofull th,tr.ofull td{color:var(--graphite);font-style:italic} tr.ofull td.st i{opacity:.35}
+tfoot td,tfoot th{font-weight:600;border-bottom:none}
+.not{font-size:14px;color:var(--graphite);max-width:68ch}
+.summor{list-style:none;padding:0;margin:14px 0}
+.summor li{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.summor b{font-variant-numeric:tabular-nums}
+.vantar{border:2px dashed var(--varning);background:var(--varning-bg);color:var(--varning);padding:14px 16px;margin:18px 0;font-size:15px}
+.vantar b.mark{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:6px}
+.klar{margin-top:clamp(40px,6vw,64px);padding-top:20px;border-top:1.5px solid var(--ink)}
+.knapp{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:700;padding:14px 22px;min-height:48px;border-radius:4px}
+footer{max-width:760px;margin:0 auto;padding:0 var(--g) 40px;font:400 12px/1.8 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+@media (max-width:520px){body{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="stage" role="note">Förhandsvisning – inte godkänd av kunden, inte publicerad. Rutor med streckad kant och {{…}} är platshållare som måste tas bort före publicering.</div>
+<nav class="topp" aria-label="Brödsmulor"><a href="/">Hedbergwebb</a><a href="/case/fast-minit/" aria-current="page">Fast Minit</a></nav>
+<article>
+<p class="ingress" style="font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:12px">Kundcase · Uddevalla</p>
+<h1>Så gjorde jag det lättare att hitta Fast Minits tjänster på Google</h1>
+<p class="ingress">Fast Minit är en skomakare och nyckelservice på Torp Köpcentrum i Uddevalla. De hade ingen hemsida, ingen Google-profil och inga sociala medier. Jag byggde hemsidan och Google-profilen, och sidan lanserades den 21 april 2026. Från maj till november 2026 fick sidan 433 klick från Google Search.</p>
+
+<dl class="fakta">
+<div><dt>Kund</dt><dd>Fast Minit, Uddevalla <span class="mark">{{HASSAN_OK_NAMN}}</span></dd></div>
+<div><dt>Jag gjorde</dt><dd>Hemsida, texter, bilder, domän, Google-profil, SEO</dd></div>
+<div><dt>Lansering</dt><dd>21 april 2026</dd></div>
+<div><dt>Uppdaterad</dt><dd>7 december 2026</dd></div>
+</dl>
+
+<figure>
+<img src="/bilder/fastminit-dator-1400.webp" srcset="/bilder/fastminit-dator-800.webp 800w, /bilder/fastminit-dator-1400.webp 1400w, /bilder/fastminit-dator-2000.webp 2000w" sizes="(max-width: 800px) 100vw, 760px" width="1400" height="875" alt="Startsidan på fastminit.se på en dator" decoding="async">
+<figcaption>Startsidan på fastminit.se. <span class="mark">{{BILD_OK}}</span> Bilden är en skärmbild av Fast Minits egen sida och får bara visas om Hassan säger ja.</figcaption>
+</figure>
+
+<h2>Vad behövde Fast Minit?</h2>
+<p>Hassan driver skomakeriet på Torp. Före hemsidan fanns han inte på Google: ingen företagsprofil, ingen sida, inga sociala medier. Den som sökte efter en skomakare i Uddevalla kunde inte hitta öppettider, telefonnummer eller en vägbeskrivning till honom.</p>
+
+<h2>Vad gjorde jag?</h2>
+<ul>
+<li>Skrev Google-företagsprofilen.</li>
+<li>Byggde hemsidan och skrev alla texter. Rubrikerna matchar det folk söker på, till exempel skomakare i Uddevalla och nyckelservice på Torp.</li>
+<li>Tog bilderna och köpte domänen.</li>
+<li>Lade in ring- och vägbeskrivningsknappar, så att en besökare når Hassan med ett tryck.</li>
+<li>Lade in strukturerad data som talar om för sökmotorerna vad företaget är och var det finns.</li>
+<li>Gjorde om designen i oktober och november 2026.</li>
+</ul>
+
+<h2>Omsulning av klätterskor: en egen sida</h2>
+<p>Efter lanseringen såg jag att klättring är stort i Uddevalla och Västra Götaland, och att jag inte hittade något annat skomakeri i regionen som riktar sig till klättrare. Jag lämnade själv in ett par klätterskor till Hassan. Han provade och sulade om dem.</p>
+<p>Därefter byggde jag ut sidan. Den 20 juli 2026 lades en sektion om klätterskor till på startsidan, och den 30 augusti fick den en egen sida: <a href="https://fastminit.se/omsulning-klatterskor/">fastminit.se/omsulning-klatterskor/</a>.</p>
+<ul>
+<li>Klättersidan har haft 397 visningar och 10 klick i Google Search (Search Console t.o.m. 5 dec 2026, hämtat 7 dec).</li>
+<li>Sökningen <em>sula om klätterskor</em> har gett 51 visningar och 0 klick, med snittposition 8,1.</li>
+<li>Det jag kan säga är att sidan har blivit synlig för klätterfrågor. Visningarna har ännu gett få klick.</li>
+</ul>
+<div class="vantar"><b class="mark">{{BERÄTTELSE_GODKÄND}} Väntar på Hassans ok, visas inte som fakta än</b>Förslag till text: "Hassan har fått flera kunder via mina kontakter i klätterklubben i Uddevalla, och en person i Norrland ringde och frågade om hon eller han kunde skicka sina skor." Jag har ingen siffra på hur många det är, och jag skriver ingen.</div>
+
+<h2>Vad visar mätningen?</h2>
+<p>Siffrorna kommer från Google Search Console för fastminit.se och visar hur ofta sidan har visats och klickats i Googles sökresultat. Månadstabellen är huvudkällan. Snittpositionen är för hela sajten, alla sökord tillsammans.</p>
+<div class="tabellram"><table class="manad">
+<caption>Google Search Console, fastminit.se, per månad 2026</caption>
+<thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittposition</th><th scope="col" aria-hidden="true"></th></tr></thead>
+<tbody><tr><th scope="row">Maj</th><td class="n">21</td><td class="n">341</td><td class="n">5,2</td><td class="st" aria-hidden="true"><i style="width:43%"></i></td></tr><tr><th scope="row">Juni</th><td class="n">29</td><td class="n">403</td><td class="n">5,6</td><td class="st" aria-hidden="true"><i style="width:51%"></i></td></tr><tr><th scope="row">Juli</th><td class="n">81</td><td class="n">737</td><td class="n">4,6</td><td class="st" aria-hidden="true"><i style="width:92%"></i></td></tr><tr><th scope="row">Augusti</th><td class="n">50</td><td class="n">605</td><td class="n">4,4</td><td class="st" aria-hidden="true"><i style="width:76%"></i></td></tr><tr><th scope="row">September</th><td class="n">72</td><td class="n">601</td><td class="n">4,7</td><td class="st" aria-hidden="true"><i style="width:75%"></i></td></tr><tr><th scope="row">Oktober</th><td class="n">94</td><td class="n">742</td><td class="n">4,3</td><td class="st" aria-hidden="true"><i style="width:93%"></i></td></tr><tr><th scope="row">November</th><td class="n">86</td><td class="n">798</td><td class="n">4,8</td><td class="st" aria-hidden="true"><i style="width:100%"></i></td></tr><tr class="ofull"><th scope="row">December, t.o.m. 5 dec</th><td class="n">22</td><td class="n">170</td><td class="n">8,4</td><td class="st" aria-hidden="true"><i style="width:21%"></i></td></tr><tr class="ofull"><th scope="row">April, från 21 apr</th><td class="n">4</td><td class="n">21</td><td class="n">3,3</td><td class="st" aria-hidden="true"><i style="width:3%"></i></td></tr></tbody>
+</table></div>
+<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Staplarna visar visningar. April är bara de första nio dagarna efter lanseringen och är inte en startpunkt. December gäller t.o.m. 5 december och är en ofullständig månad. Siffran 8,4 är hela sajtens snittposition under de dagarna, inte placeringen för ett enskilt sökord.</p>
+
+<ul class="summor">
+<li><span>Maj–november (sju hela månader)</span><b>433 klick · 4 227 visningar</b></li>
+<li><span>Maj–5 december (inklusive den ofullständiga månaden)</span><b>455 klick · 4 397 visningar</b></li>
+<li><span>21 april–5 december (inklusive april)</span><b>459 klick · 4 418 visningar</b></li>
+</ul>
+
+<h2>Vilka sökningar kom klicken från?</h2>
+<p>Det mesta kommer från lokala sökord, inte från klätterskor. Mellan 23 juli och 5 december 2026 var de största:</p>
+<ul>
+<li><em>skomakare uddevalla</em>: 72 klick, snittposition 3,9</li>
+<li><em>skomakare torp</em>: 20 klick, snittposition 2,4</li>
+<li><em>fast minit torp</em>: 13 klick, snittposition 3,4</li>
+</ul>
+<p>Jag kontrollerade själv sökningen <em>skomakare uddevalla</em> den 4 november 2026, med svenska inställningar och utan personalisering. Då var Fast Minit första träffen. Det är en enskild kontroll och inte en placering som gäller alltid. Sökresultat skiljer sig mellan personer och dagar.</p>
+
+<h2>Google-profilen</h2>
+<p>Profilen visar hur många som ringt och bett om vägbeskrivning via Google. Siffrorna kommer från Googles månadsrapporter.</p>
+<div class="tabellram"><table>
+<caption>Google-företagsprofilen, Fast Minit, 2026</caption>
+<thead><tr><th scope="col">Månad</th><th scope="col" class="n">Samtal</th><th scope="col" class="n">Vägbeskrivningar</th></tr></thead>
+<tbody><tr><th scope="row">Augusti</th><td class="n">6</td><td class="n">45</td></tr><tr><th scope="row">September</th><td class="n">4</td><td class="n">46</td></tr><tr><th scope="row">Oktober</th><td class="n">13</td><td class="n">72</td></tr><tr><th scope="row">November</th><td class="n">10</td><td class="n">41</td></tr></tbody>
+</table></div>
+<p class="not"><span class="mark">{{PROFILSIFFROR_OK}}</span> Siffrorna är Fast Minits egna uppgifter och visas bara med Hassans ok.</p>
+
+<h2>Vad kan jag inte säga?</h2>
+<ul>
+<li>Jag kan inte säga att en viss ändring gav ett visst resultat. Julihoppet i klick (29 i juni, 81 i juli) sammanfaller i tid med att klättersektionen lades till den 20 juli, men sektionen var uppe i bara elva dagar av juli, augusti föll till 50, och klättersidan har 10 klick totalt.</li>
+<li>Det här är en enda kund. Det är inget löfte om hur det går för andra, och inte en kundrecension. Per 7 december 2026 finns inga kundrecensioner av Fast Minit på Google.</li>
+<li>Händelser i Google Analytics före den 4 november är ofiltrerade, så jag redovisar inga besökssiffror därifrån.</li>
+</ul>
+
+<h2>Vad säger Hassan?</h2>
+<div class="vantar"><b class="mark">{{CITAT_GODKÄNT}} Inte ett riktigt citat än</b>Förslag, ej godkänt av Hassan: "Hemsidan har gett mig mycket. Jag har fått nya kunder, bland annat klättrare, och nu hittar folk mig på Google." Texten publiceras inte förrän Hassan själv sagt ja till den exakta formuleringen och till att få sitt namn bredvid.</div>
+
+<div class="klar">
+<h2 style="margin-top:0">Vill du ha en hemsida som går att hitta i Uddevalla?</h2>
+<p>Berätta om ditt företag, så ser jag vad som skulle göra skillnad för just dig. Jag bygger hemsidor åt småföretag i Uddevalla och Bohuslän.</p>
+<p><a class="knapp" href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a></p>
+<p style="margin-top:14px"><a href="/">Tillbaka till Hedbergwebb</a></p>
+</div>
+</article>
+<footer>Samuel Hedberg · Enskild firma · Uddevalla</footer>
+</body>
+</html>
