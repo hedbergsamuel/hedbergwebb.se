@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  /* Analytics räknar bara riktiga besökare: rätt domän, ingen automatisering, känd robot eller testverktyg,
+     och först när någon rör sig på sidan. Robotar och skannrar som bara läser sidan räknas därför inte.
+     Egna besök: öppna hedbergwebb.se/?intern=1 en gång i varje webbläsare så räknas de inte (?intern=0 slår på igen). */
+  (function(){
+    var ua = navigator.userAgent || '';
+    var host = location.hostname.replace(/^www\./, '');
+    var intern = false;
+    try {
+      var iq = new URLSearchParams(location.search).get('intern');
+      if (iq === '1') localStorage.setItem('ht_intern', '1');
+      if (iq === '0') localStorage.removeItem('ht_intern');
+      intern = localStorage.getItem('ht_intern') === '1';
+    } catch (e) {}
+    var robot = intern || navigator.webdriver === true ||
+      host !== 'hedbergwebb.se' ||
+      /bot|crawl|spider|slurp|headless|lighthouse|pagespeed|gtmetrix|pingdom|prerender|phantom|selenium|puppeteer|playwright|python|curl|wget|httpclient|facebookexternalhit|ahrefs|semrush|screaming/i.test(ua) ||
+      !(navigator.languages && navigator.languages.length);
+    if (robot) return;
+    var handelser = ['pointermove', 'scroll', 'touchstart', 'keydown', 'click'], klar = false, vantande = [];
+    /* Kampanjen sparas direkt vid laddning: adressfältet rensas efter 2 s, men Analytics startar först vid första rörelsen */
+    var kampanj = {}, q = new URLSearchParams(location.search);
+    [['source', 'campaign_source'], ['medium', 'campaign_medium'], ['campaign', 'campaign_name'],
+     ['content', 'campaign_content'], ['term', 'campaign_term']].forEach(function(p){
+      if (q.get('utm_' + p[0])) kampanj[p[1]] = q.get('utm_' + p[0]);
+    });
+    function start(e){
+      if (klar || (e && e.isTrusted === false)) return;
+      klar = true;
+      handelser.forEach(function(t){ removeEventListener(t, start); });
+      gtag('js', new Date());
+      gtag('config', 'G-J9WCFJR78B', kampanj);
+      var s = document.createElement('script'); s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-J9WCFJR78B';
+      document.head.appendChild(s);
+      vantande.forEach(function(v){ gtag('event', v[0], v[1]); });
+      vantande = [];
+    }
+    handelser.forEach(function(t){ addEventListener(t, start, {passive: true}); });
+
+    /* Egna händelser. Klick på kontaktlänkar startar Analytics direkt; övriga väntar tills besökaren rört sig. */
+    function skicka(namn, par, direkt){
+      if (direkt) start();
+      if (klar) gtag('event', namn, par); else vantande.push([namn, par]);
+    }
+    function plats(el){
+      var s = el.closest && el.closest('section,header,footer');
+      return s ? (s.id || s.getAttribute('aria-label') || s.tagName.toLowerCase()) : 'sidan';
+    }
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest && e.target.closest('a[href]');
+      if (!a || e.isTrusted === false) return;
+      var h = a.getAttribute('href') || '';
+      if (/^mailto:/i.test(h)) skicka('kontakt_mejl', {plats: plats(a)}, true);
+      else if (/^tel:/i.test(h)) skicka('kontakt_tel', {plats: plats(a)}, true);
+      else if (a.hostname && a.hostname !== location.hostname) skicka('utgaende_klick', {lank_doman: a.hostname}, true);
+    }, true);
+    var djup = {25: 0, 50: 0, 75: 0, 90: 0};
+    addEventListener('scroll', function(){
+      var h = document.documentElement.scrollHeight - innerHeight;
+      if (h <= 0) return;
+      var pr = scrollY / h * 100;
+      [25, 50, 75, 90].forEach(function(t){
+        if (!djup[t] && pr >= t) { djup[t] = 1; skicka('scroll_djup', {procent: t}); }
+      });
+    }, {passive: true});
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang? | Hedbergwebb</title>
+<meta name="description" content="Vad lägger en hemsida till för en liten restaurang som redan har bra Google-recensioner? Så blev det för foodtrucken Thai Lam-Dee i Rotviksbro, Uddevalla.">
+<!-- FÖRHANDSVISNING: ta bort nästa rad först när allt i GODKANNANDE.md är avbockat -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1226">
+<meta name="format-detection" content="telephone=no, email=no, address=no, date=no">
+<link rel="canonical" href="https://hedbergwebb.se/case/thai-lam-dee/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="sv_SE">
+<meta property="og:url" content="https://hedbergwebb.se/case/thai-lam-dee/">
+<meta property="og:site_name" content="Hedbergwebb">
+<meta property="og:title" content="Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?">
+<meta property="og:description" content="Thai Lam-Dee, Rotviksbro: en enda sida med meny, priser, öppettider och ring-knapp, byggd 2026.">
+<meta property="og:image" content="https://hedbergwebb.se/og-bild.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?">
+<meta name="twitter:description" content="Thai Lam-Dee, Rotviksbro: en enda sida med meny, priser, öppettider och ring-knapp, byggd 2026.">
+<meta name="twitter:image" content="https://hedbergwebb.se/og-bild.jpg">
+<link rel="preload" href="/typsnitt/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/typsnitt/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebPage",
+   "@id": "https://hedbergwebb.se/case/thai-lam-dee/#webpage",
+   "url": "https://hedbergwebb.se/case/thai-lam-dee/",
+   "name": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+   "inLanguage": "sv-SE",
+   "isPartOf": {
+    "@id": "https://hedbergwebb.se/#website"
+   },
+   "breadcrumb": {
+    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#brodsmulor"
+   },
+   "mainEntity": {
+    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#artikel"
+   }
+  },
+  {
+   "@type": "Article",
+   "@id": "https://hedbergwebb.se/case/thai-lam-dee/#artikel",
+   "headline": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+   "inLanguage": "sv-SE",
+   "datePublished": "2026-12-07",
+   "dateModified": "2026-12-07",
+   "author": {
+    "@id": "https://hedbergwebb.se/#samuel"
+   },
+   "publisher": {
+    "@id": "https://hedbergwebb.se/#business"
+   },
+   "mainEntityOfPage": {
+    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#webpage"
+   },
+   "about": {
+    "@id": "https://thailamdee.se/#website"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://hedbergwebb.se/case/thai-lam-dee/#faq",
+   "isPartOf": {
+    "@id": "https://hedbergwebb.se/case/thai-lam-dee/#webpage"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Behöver en restaurang hemsida om den har bra recensioner på Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Det beror på restaurangen. För Thai Lam-Dee, en foodtruck vid väg 160/161 i Rotviksbro utanför Uddevalla, blev det en enda sida med menyn och priserna, öppettiderna och en ring-knapp. De hade redan många Google-recensioner. Jag kan inte säga att sidan gav fler gäster eller att recensionerna beror på den."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Vad ska stå på en restaurangs hemsida?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "På Thai Lam-Dees sida står hela menyn med priser, märken för glutenfritt och barnvänligt, hur stark varje rätt är, öppettider, en ring-knapp och vägbeskrivning. Det var vad vi bestämde för just den här foodtrucken."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Måste en restaurang ha onlinebeställning?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Nej. Hos Thai Lam-Dee ringer man eller går fram till luckan, och rätten woks när man har beställt. Sidan har ingen onlinebeställning."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Kan man ändra öppettider på hemsidan?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ja, det gick. Den 29 oktober 2026 la jag in tillfälliga Halloween-öppettider: stängt fredag 30 oktober och öppet lördag 31 oktober 11–18. De gick tillbaka automatiskt den 1 november. Jag säger inget om vem som ändrar tiderna framöver."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hur lång tid tar det att göra en hemsida för en liten restaurang?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "För Thai Lam-Dee byggdes den första versionen den 28 augusti 2026 och sidan gick live den 29 september 2026. Det är en enda kund, så det är inget mått på hur lång tid det tar för andra."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://hedbergwebb.se/case/thai-lam-dee/#brodsmulor",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Hedbergwebb",
+     "item": "https://hedbergwebb.se/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Case",
+     "item": "https://hedbergwebb.se/case/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?",
+     "item": "https://hedbergwebb.se/case/thai-lam-dee/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<style>
+@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/typsnitt/archivo.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/typsnitt/plexmono-400.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-style:normal;font-weight:500 700;font-display:swap;src:url(/typsnitt/caveat.woff2) format('woff2')}
+:root{--paper:#F6EFDF;--paper2:#FBF6EA;--ink:#1B2B52;--ink2:#4C5A7C;--graphite:#66635C;--varning:#8A3A12;--varning-bg:#FFF1D6;--rutop:.12;--g:clamp(16px,4vw,56px);--rut:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%3E%3Cpath%20d%3D%22M20%200%20Q20.9%2070%2020%20160%22/%3E%3Cpath%20d%3D%22M60%200%20Q59.2%2090%2060%20160%22/%3E%3Cpath%20d%3D%22M100%200%20Q100.7%2050%20100%20160%22/%3E%3Cpath%20d%3D%22M140%200%20Q139.3%20110%20140%20160%22/%3E%3Cpath%20d%3D%22M0%2020%20Q80%2020.8%20160%2020%22/%3E%3Cpath%20d%3D%22M0%2060%20Q70%2059.3%20160%2060%22/%3E%3Cpath%20d%3D%22M0%20100%20Q90%20100.8%20160%20100%22/%3E%3Cpath%20d%3D%22M0%20140%20Q60%20139.4%20160%20140%22/%3E%3C/g%3E%3Cg%20fill%3D%22%23000%22%20fill-opacity%3D%22.9%22%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2237%22%20r%3D%220.6%22/%3E%3Ccircle%20cx%3D%2271%22%20cy%3D%2212%22%20r%3D%220.5%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%2244%22%20r%3D%220.7%22/%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2291%22%20r%3D%220.5%22/%3E%3Ccircle%20cx%3D%2288%22%20cy%3D%2277%22%20r%3D%220.6%22/%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%2296%22%20r%3D%220.5%22/%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%22133%22%20r%3D%220.7%22/%3E%3Ccircle%20cx%3D%22109%22%20cy%3D%22121%22%20r%3D%220.5%22/%3E%3Ccircle%20cx%3D%228%22%20cy%3D%22151%22%20r%3D%220.6%22/%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22149%22%20r%3D%220.5%22/%3E%3C/g%3E%3C/svg%3E")}
+[data-tema="papper"]{--paper:#F6EFDF;--paper2:#FBF6EA;--ink:#1B2B52;--ink2:#4C5A7C;--graphite:#66635C;--varning:#8A3A12;--varning-bg:#FFF1D6;--rutop:.12}
+[data-tema="ren"]{--paper:#120E0A;--paper2:#1C1612;--ink:#E4D3B4;--ink2:#B39E7E;--graphite:#8E7D66;--varning:#F2C27A;--varning-bg:#2A2110;--rutop:.08}
+[data-tema="skymning"]{--paper:#0E1A36;--paper2:#152447;--ink:#E8E1CF;--ink2:#A8B2CA;--graphite:#8790A8;--varning:#F2C27A;--varning-bg:#2A2110;--rutop:.08}
+[data-tema="natt"]{--paper:#0B1226;--paper2:#121B36;--ink:#EFE7D4;--ink2:#A9B2C9;--graphite:#7E879E;--varning:#F2C27A;--varning-bg:#2A2110;--rutop:.08}
+*{box-sizing:border-box}
+html{background:#F6EFDF;-webkit-text-size-adjust:100%}
+body{margin:0;background:#F6EFDF;color:var(--ink);font:400 17px/1.55 'Archivo',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sida{position:relative;isolation:isolate;background:var(--paper);color:var(--ink);padding:clamp(56px,9vw,128px) var(--g)}
+.sida::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);opacity:var(--rutop);pointer-events:none;-webkit-mask:var(--rut) 0 0/160px 160px repeat;mask:var(--rut) 0 0/160px 160px repeat}
+.in{max-width:1120px;margin:0 auto}
+.etikett{font:400 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.mark{color:var(--varning);font-weight:600}
+.stage{background:#FFF1D6;color:#8A3A12;border-bottom:2px solid #8A3A12;padding:10px var(--g);font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+/* topp */
+.hjalte{padding-top:0;padding-bottom:clamp(56px,9vw,120px)}
+.topp{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:clamp(56px,8vh,80px)}
+.topp ol{display:flex;flex-wrap:wrap;gap:0 14px;list-style:none;margin:0;padding:0}
+.topp a{font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-decoration:none;padding:16px 0;min-height:44px;display:inline-flex;align-items:center}
+.topp a:hover,.topp a:focus-visible{color:var(--ink)}
+.topp li+li::before{content:"/";color:var(--ink2);margin-right:14px;font:400 12px/1 'IBM Plex Mono',monospace}
+.topp li{display:flex;align-items:center}
+h1{margin:clamp(28px,5vw,64px) 0 0;max-width:20ch;font-weight:800;font-stretch:112%;font-size:clamp(34px,5.6vw,80px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0 0 clamp(20px,3vw,36px);max-width:24ch;font-weight:800;font-stretch:112%;font-size:clamp(28px,4.2vw,56px);line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h3{margin:0 0 10px;font-weight:800;font-stretch:108%;font-size:clamp(20px,2.2vw,28px);line-height:1.15;letter-spacing:-.01em}
+p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.55}
+.u{position:relative;white-space:nowrap}
+.u::after{content:"";position:absolute;left:-.03em;bottom:-.1em;width:calc(100% + .06em);height:.24em;pointer-events:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
+@media (max-width:759px){.u{white-space:normal}.u::after{display:none}}
+/* hjälte: siffra + ingress */
+.hj-rad{display:grid;gap:clamp(20px,3vw,40px);margin-top:clamp(32px,5vw,72px);align-items:end}
+@media (min-width:900px){.hj-rad{grid-template-columns:auto minmax(0,64ch);column-gap:clamp(32px,5vw,80px)}}
+.tal{font-weight:800;font-stretch:112%;font-size:clamp(104px,30vw,150px);line-height:.8;letter-spacing:-.04em;margin:0}
+@media (min-width:900px){.tal{font-size:clamp(130px,15vw,230px)}}
+.tal small{display:block;margin-top:16px;max-width:26ch;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.ingress{font-size:clamp(19px,1.9vw,24px);line-height:1.5;margin:0}
+.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 24px;margin:clamp(32px,5vw,64px) 0 0;border-top:1.5px solid var(--ink)}
+.fakta div{padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.fakta dt{margin:0;font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.fakta dd{margin:4px 0 0;font-weight:600;font-size:17px;line-height:1.35}
+/* nyckelpunkter */
+.punkter{list-style:none;margin:0;padding:0;display:grid;gap:clamp(24px,4vw,56px)}
+@media (min-width:860px){.punkter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.punkter li{display:flex;flex-direction:column;gap:8px;border-top:1.5px solid var(--ink);padding-top:14px}
+.punkter .nr{font-weight:800;font-stretch:112%;font-size:clamp(44px,5vw,64px);line-height:1;color:var(--graphite)}
+@media (min-width:1000px){.punkter .nr{font:600 76px/1 'Caveat',cursive;margin:-6px 0 -4px;filter:url(#blyerts)}}
+.punkter p{margin:0;font-weight:600;font-stretch:104%;font-size:clamp(20px,2vw,26px);line-height:1.25;letter-spacing:-.01em;max-width:22ch}
+.punkter .liten{display:block;margin-top:8px;font:400 15px/1.45 'Archivo',sans-serif;font-stretch:100%;color:var(--ink2);max-width:34ch;letter-spacing:0}
+/* rad: etikett till vänster, text till höger */
+.rad{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:clamp(28px,4vw,56px)}.rad>*{min-width:0}
+@media (min-width:900px){.rad{grid-template-columns:clamp(160px,22%,260px) minmax(0,64ch);column-gap:clamp(32px,5vw,80px)}.rad+.rad{margin-top:clamp(40px,5vw,72px)}}
+.rad>.etikett{padding-top:.5em}
+.rad p:last-child{margin-bottom:0}
+/* bockar */
+.bock{list-style:none;margin:0 0 16px;padding:0;max-width:64ch}
+.bock li{position:relative;padding:0 0 12px 38px;font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.bock li::before{content:"";position:absolute;left:0;top:.28em;width:24px;height:24px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13 L9 19 L21 4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 13 L9 19 L21 4' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
+/* tidslinje */
+.tid{list-style:none;margin:0;padding:0 0 0 34px;position:relative;max-width:70ch}
+.tid::before{content:"";position:absolute;left:6px;top:12px;bottom:14px;border-left:1.8px solid var(--ink);opacity:.55}
+.tid li{position:relative;padding:0 0 22px}
+.tid li::before{content:"";position:absolute;left:-34px;top:.42em;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.tid li:last-child{padding-bottom:0}
+.tid time{display:block;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin-bottom:2px}
+.tid span.t{font-size:clamp(17px,1.5vw,20px);line-height:1.45;display:block}
+@media (min-width:760px){.tid li{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:20px}.tid time{margin:.5em 0 0}}
+/* figur: webbläsarram som på startsidan */
+.ram{margin:clamp(8px,2vw,24px) 0 0;border:1.5px solid var(--ink);background:#0b0907;box-shadow:0 40px 80px -30px rgba(0,0,0,.45);max-width:1000px}
+.ram-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#1b1612;border-bottom:1px solid rgba(228,211,180,.25);color:#B39E7E;font:400 11px/1 'IBM Plex Mono',monospace;white-space:nowrap;overflow:hidden}
+.ram-bar i{width:9px;height:9px;border-radius:50%;background:#B39E7E;opacity:.55;flex:none}
+.ram-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
+.ram img{display:block;width:100%;height:auto}
+figure{margin:0}
+figcaption{margin-top:14px;max-width:64ch;font-size:15px;line-height:1.5;color:var(--ink2)}
+/* tabeller */
+.tabellram{overflow-x:auto;margin:clamp(20px,3vw,36px) 0 8px;max-width:900px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+caption{text-align:left;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-bottom:10px}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent);text-align:left;vertical-align:middle}
+thead th{font:400 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);border-bottom:1.5px solid var(--ink)}
+td.n,thead th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:16px}
+tbody th{font-weight:600}
+.manad td.st{width:34%;min-width:72px;padding-right:0}
+.sp{display:block;position:relative;height:14px;border-right:1px solid color-mix(in srgb,var(--ink) 40%,transparent);background:linear-gradient(color-mix(in srgb,var(--ink) 28%,transparent),color-mix(in srgb,var(--ink) 28%,transparent)) 0 50%/100% 1px no-repeat}
+.sp i{position:absolute;left:0;top:2px;height:10px;width:calc(var(--k)*1%);background:var(--ink);border-radius:2px;filter:url(#blyerts)}
+tr.ofull th,tr.ofull td{color:var(--ink2);font-style:italic;font-weight:400}
+tr.ofull .sp i{background:transparent;border:1.5px dashed var(--ink);top:2px;height:10px}
+tr.skild th{font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);padding-top:22px;border-bottom:1.5px solid var(--ink);font-style:normal}
+.not{font-size:15px;line-height:1.5;color:var(--ink2);max-width:68ch}
+.marg{display:none}
+@media (min-width:1000px){.marg{display:block;font:600 26px/1.1 'Caveat',cursive;color:var(--graphite);transform:rotate(-2deg);margin:6px 0 10px;filter:url(#blyerts)}}
+.summor{list-style:none;padding:0;margin:clamp(24px,3vw,40px) 0 0;max-width:900px}
+.summor li{display:flex;gap:6px 24px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.summor li:first-child{border-top:1.5px solid var(--ink)}
+.summor span{max-width:46ch}
+.summor b{font-weight:800;font-stretch:108%;font-size:clamp(20px,2.2vw,28px);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stora{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin:clamp(24px,3vw,40px) 0;max-width:640px}
+.stora div{border-top:1.5px solid var(--ink);padding-top:10px}
+.stora b{display:block;font-weight:800;font-stretch:112%;font-size:clamp(56px,7vw,92px);line-height:.9;letter-spacing:-.03em}
+.stora small{display:block;margin-top:10px;font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.vantar{border:2px dashed var(--varning);background:var(--varning-bg);color:var(--varning);padding:14px 16px;margin:20px 0;font-size:16px;line-height:1.5;max-width:64ch}
+.vantar .mark{display:block;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.ruta{border:1.5px solid var(--ink);padding:clamp(18px,3vw,32px);background:color-mix(in srgb,var(--paper2) 70%,transparent);max-width:760px}
+.ruta ul{margin:0;padding-left:1.1em;max-width:64ch}.ruta li{margin-bottom:10px;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+.faq h3{margin-top:clamp(24px,3vw,36px)}.faq h3:first-of-type{margin-top:0}.faq p{margin-bottom:0}
+.ext{font-weight:700;display:inline-block;padding:10px 0;overflow-wrap:anywhere}
+
+.val{table-layout:fixed}.val th,.val td{vertical-align:top;padding:12px 16px 12px 0}.val tbody th{width:38%;font-weight:700}.val td{font-size:16px;line-height:1.5}
+.skarmar{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:end}
+@media (min-width:760px){.skarmar{grid-template-columns:minmax(0,1fr) clamp(150px,19%,200px)}}
+.skarmar .ram{margin:0}
+.telefon{margin:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#0b0907;box-shadow:0 30px 60px -28px rgba(0,0,0,.45);max-width:220px}
+.telefon img{display:block;width:100%;height:auto}
+/* kontakt */
+.kontakt h2{max-width:14ch;font-size:clamp(38px,6.2vw,92px);line-height:1}
+.klank{display:flex;flex-direction:column;gap:clamp(8px,2vw,18px);align-items:flex-start;margin-top:clamp(20px,3vw,40px)}
+.klank a{display:inline-flex;align-items:center;min-height:48px;padding:6px 0;color:var(--ink);font-size:clamp(24px,3.2vw,46px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;overflow-wrap:anywhere}
+.tillbaka{margin-top:clamp(28px,4vw,48px);font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.tillbaka a{display:inline-block;padding:12px 0;min-height:44px}
+footer{padding:clamp(40px,6vw,72px) 16px clamp(24px,4vw,40px);text-align:center;font:400 12px/1.8 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--paper)}
+footer a{color:inherit}
+/* /case/: kortet är en komponent. Kopiera hela <li class="case-kort"> för nästa case */
+.case-lista{list-style:none;margin:0;padding:0;display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.case-kort{position:relative;display:flex;flex-direction:column;gap:16px;max-width:560px}
+.case-kort .ram{margin:0}
+.case-kort h2{font-size:clamp(24px,2.8vw,36px);max-width:none;margin:4px 0 0}
+.case-kort h2 a{text-decoration:none}
+.case-kort h2 a::after{content:"";position:absolute;inset:0}
+.case-kort p{margin:0}
+.case-kort .vidare{font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.case-kort:hover h2 a,.case-kort:focus-within h2 a{text-decoration:underline;text-decoration-thickness:2px}
+.case-kort:focus-within{outline:2px solid var(--ink);outline-offset:6px}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+@keyframes stig{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+h2,.rad,.punkter li,.tid li,.ram,.stora div,.case-kort,.ruta{animation:stig linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+}}
+@media (max-width:759px){
+.manad{font-size:14px}.manad th,.manad td{padding-right:8px}.manad td.n,.manad thead th.n{padding-right:10px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="blyerts" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="brus"/><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
+<div class="stage" role="note">Förhandsvisning – inte godkänd av kunden, inte publicerad. Rutor med streckad kant och markeringar i dubbla klammrar är platshållare som måste bort före publicering.</div>
+<main>
+<header class="sida hjalte" data-tema="natt" aria-labelledby="rubrik">
+<div class="in">
+<nav class="topp" aria-label="Brödsmulor"><ol><li><a href="/">Hedbergwebb</a></li><li><a href="/case/">Case</a></li><li><a href="/case/thai-lam-dee/" aria-current="page">Thai Lam-Dee</a></li></ol></nav>
+<p class="etikett" style="margin-top:clamp(24px,4vw,48px)">Kundcase · Uddevalla</p>
+<h1 id="rubrik" style="margin-top:12px;font-size:clamp(28px,4.2vw,58px);max-width:26ch">Vi har bra recensioner på Google. Vad lägger en hemsida till för en liten restaurang?</h1>
+<div class="hj-rad">
+<p class="tal" aria-hidden="true">239<small>klick från Google Search, 29 september–5 december 2026. Källa: Google Search Console</small></p>
+<p class="ingress">För Thai Lam-Dee blev det en enda sida där en hungrig person på mobilen ser menyn med priser, öppettider och en ring-knapp direkt, och som går att ändra när öppettiderna ändras. Thai Lam-Dee är en foodtruck vid väg 160/161 i Rotviksbro utanför Uddevalla. Jag byggde sidan, och den gick live den 29 september 2026.</p>
+</div>
+<dl class="fakta">
+<div><dt>Kund</dt><dd>Thai Lam-Dee, Rotviksbro, Uddevalla <span class="mark" data-staged="kund">{{KUND_OK}}</span></dd></div>
+<div><dt>Jag gjorde</dt><dd>En enkel hemsida, strukturerad data mot Google-profilen och mätning</dd></div>
+<div><dt>Live</dt><dd>29 september 2026</dd></div>
+<div><dt>Uppdaterad</dt><dd>7 december 2026</dd></div>
+</dl>
+</div>
+</header>
+<section class="sida" data-tema="papper" aria-label="Det viktigaste i korthet">
+<div class="in">
+<p class="etikett" style="margin-bottom:24px">Det viktigaste, på tre rader</p>
+<ol class="punkter">
+<li><span class="nr" aria-hidden="true">1</span><p>De hade en Facebooksida och en Google-profil med många recensioner, men ingen hemsida.</p></li>
+<li><span class="nr" aria-hidden="true">2</span><p>Sidan visar menyn med priser, öppettider och en ring-knapp på mobilen.</p></li>
+<li><span class="nr" aria-hidden="true">3</span><p>Jag kan inte säga att sidan gav fler gäster, eller att recensionerna är mitt resultat.</p></li>
+</ol>
+</div>
+</section>
+<section class="sida" data-tema="papper" style="padding-top:0" aria-label="Skärmbilder">
+<div class="in">
+<figure data-staged="bild">
+<div class="skarmar">
+<div class="ram"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>thailamdee.se</span></div>
+<img src="/bilder/thailamdee-dator-1400.webp" srcset="/bilder/thailamdee-dator-800.webp 800w, /bilder/thailamdee-dator-1400.webp 1400w, /bilder/thailamdee-dator-2000.webp 2000w" sizes="(max-width: 760px) 92vw, 760px" width="1400" height="875" alt="Skärmbild av thailamdee.se på en dator: rubriken Nylagad thaimat, wokad medan du väntar, över ett foto av en vit foodtruck med bord framför" decoding="async"></div>
+<div class="telefon"><img src="/bilder/thailamdee-mobil-300.webp" srcset="/bilder/thailamdee-mobil-300.webp 300w, /bilder/thailamdee-mobil-600.webp 600w" sizes="200px" width="300" height="650" alt="Skärmbild av thailamdee.se på en mobil: samma rubrik över samma foto, med en meny-knapp uppe till höger" loading="lazy" decoding="async"></div>
+</div>
+<figcaption>thailamdee.se på dator och mobil. <span class="mark">{{BILD_OK}} Kontrollera före publicering: bilderna visar kundens telefonnummer (på vagnen och i menyn) och knappen Beställ nu, och caset ska inte visa nummer eller ordet beställ. Jag kunde inte heller kontrollera att de visar sajtens nuvarande utseende.</span></figcaption>
+</figure>
+</div>
+</section>
+<section class="sida" data-tema="papper" style="padding-top:0" aria-labelledby="innan">
+<div class="in">
+<h2 id="innan">Vad hade de innan?</h2>
+<div class="rad">
+<p class="etikett">Kunden</p>
+<div>
+<p>Thai Lam-Dee är en foodtruck vid väg 160/161 i Rotviksbro utanför Uddevalla. Där lagas thaimat som woks när man har beställt.</p>
+<p>Enligt sidan den 7 december 2026 är det öppet tisdag–fredag 11–20 och lördag 11–18, och stängt söndag och måndag. Menyn har 17 rätter i sex grupper. Priserna ligger mellan 109 och 169 kronor.</p></div>
+</div>
+<div class="rad">
+<p class="etikett">Läget innan</p>
+<div>
+<p>De hade en Facebooksida och en Google-företagsprofil. Profilen hade redan många recensioner: betyget var 4,8 av 5 på 63 omdömen den 7 december 2026. Det är kundens recensioner och inte mitt resultat.</p>
+<p>De hade ingen hemsida. En profil visar betyget. Jag byggde sidan för det som kommer efter betyget: vad finns, vad kostar det och när är det öppet.</p></div>
+</div>
+</div>
+</section>
+<section class="sida" data-tema="natt" aria-labelledby="val">
+<div class="in">
+<h2 id="val">Vad ska en restaurangsida göra på mobilen?</h2>
+<p>Den som söker på mobilen vid vägen vill se tre saker: vad finns, vad kostar det och när är det öppet. Så här valde vi.</p>
+<div class="tabellram"><table class="val"><caption>Valen på sidan och varför</caption><thead><tr><th scope="col">Val</th><th scope="col">Varför</th></tr></thead><tbody>
+<tr><th scope="row">Hela menyn med priser på sidan</th><td>17 rätter i sex grupper. Priset följer proteinet, 109–169 kronor. Den som står vid vägen ska kunna välja utan att behöva fråga först.</td></tr>
+<tr><th scope="row">Märken för glutenfritt och barnvänligt, fem styrkegrader</th><td>Då syns det direkt vad som passar den som är allergisk eller har barn med, och hur stark rätten är.</td></tr>
+<tr><th scope="row">Öppettider högt upp</th><td>Vagnen har öppet tisdag–fredag 11–20 och lördag 11–18. Tiden står där man ser den.</td></tr>
+<tr><th scope="row">Ring-knapp och vägbeskrivning</th><td>Man ringer eller går fram till luckan, och rätten woks när man har beställt. Det finns ingen onlinebeställning.</td></tr>
+<tr><th scope="row">En enda sida</th><td>Det finns inget att leta efter. Allt står på samma sida, på mobil och på dator.</td></tr>
+<tr><th scope="row">Strukturerad data mot Google-profilen</th><td>Den berättar för Google vad företaget är och att sidan hör till profilen. Jag lade in den den 28 augusti 2026.</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="sida" data-tema="papper" aria-labelledby="tidslinje">
+<div class="in">
+<h2 id="tidslinje">Hur gick det till, från augusti till november?</h2>
+<div class="rad"><p class="etikett">Tidslinje 2026</p>
+<ol class="tid">
+<li data-staged="berattelse"><time datetime="2026-08-26">Före 26 augusti 2026</time><span class="t">Jag gjorde en första skiss och en A4-affisch som visade hur en hemsida kunde se ut. Enligt mina anteckningar ledde det till att kunden tackade ja.</span></li>
+<li><time datetime="2026-08-28">28 augusti 2026</time><span class="t">Sidan byggs som en enkel sida. Strukturerad data kopplar den till Google-företagsprofilen.</span></li>
+<li><time datetime="2026-08-29">29 augusti 2026</time><span class="t">Jag skickade en privat förhandsvisningslänk och bad om synpunkter.</span></li>
+<li><time datetime="2026-08-30">29–30 augusti 2026</time><span class="t">Mobilmeny, snabbare laddning och teknisk SEO.</span></li>
+<li><time datetime="2026-09-29">29 september 2026</time><span class="t">Möte på plats. Sidan går live på thailamdee.se. Menyn ändras samma dag på kundens önskemål: Pad Kapao blir kockens val med ny bild, och Pad Thai ersätter Pad Medmamuang. Mätningen läggs in och fakturan skickas.</span></li>
+<li><time datetime="2026-10-02">2 oktober 2026</time><span class="t">Jag lägger till llms.txt, en textfil som beskriver företaget för AI-assistenter.</span></li>
+<li><time datetime="2026-10-29">29 oktober 2026</time><span class="t">Halloween-öppettider läggs in: stängt fredag 30 oktober, öppet lördag 31 oktober 11–18. De går tillbaka automatiskt den 1 november. Jag gör också en bild med tiderna för sociala medier.</span></li>
+<li><time datetime="2026-11-04">4 november 2026</time><span class="t">Mätningen förbättras så att egna besök och robotar filtreras bort. Ring-, vägbeskrivnings- och menyklick registreras.</span></li>
+</ol>
+</div>
+<p class="not">Datumen kommer från sidans historik på GitHub och från mina meddelanden med kunden. De första raderna, före 26 augusti, är mina egna anteckningar.</p>
+<div class="vantar" data-staged="berattelse"><span class="mark">{{BERÄTTELSE_GODKÄND}}</span>Raden om skissen och affischen visas först när kunden har godkänt hur det gick till när kunden sa ja.</div>
+</div>
+</section>
+<section class="sida" data-tema="skymning" aria-labelledby="matning">
+<div class="in">
+<h2 id="matning">Vad hände sedan?</h2>
+<div class="rad">
+<p class="etikett">Så läser du den</p>
+<div>
+<p>Siffrorna kommer från Google Search Console för thailamdee.se, hämtat den 7 december 2026. Sidan gick live den 29 september 2026. De visar när folk sökte och klickade, inte vad som orsakade det.</p></div>
+</div>
+<div class="stora" data-staged="siffror"><div><b>239</b><small>klick, 29 sep–5 dec 2026</small></div><div><b>1 295</b><small>visningar, samma period</small></div></div>
+<div class="tabellram" data-staged="siffror"><table class="manad"><caption>Google Search Console, thailamdee.se, 2026</caption><thead><tr><th scope="col">Månad</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th><th scope="col" aria-hidden="true">Klick, skala 0–150</th></tr></thead><tbody>
+<tr><th scope="row">September, från 29 sep</th><td class="n">1</td><td class="n">4</td><td class="n">3,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:1"></i></span></td></tr>
+<tr><th scope="row">Oktober</th><td class="n">93</td><td class="n">497</td><td class="n">4,9</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:62"></i></span></td></tr>
+<tr><th scope="row">November</th><td class="n">121</td><td class="n">659</td><td class="n">6,2</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:81"></i></span></td></tr>
+</tbody><tbody>
+<tr class="skild"><th scope="colgroup" colspan="5">Ofullständig månad</th></tr>
+<tr class="ofull"><th scope="row">December, t.o.m. 5 dec</th><td class="n">24</td><td class="n">135</td><td class="n">6,6</td><td class="st" aria-hidden="true"><span class="sp"><i style="--k:16"></i></span></td></tr>
+</tbody></table></div>
+<p class="marg" aria-hidden="true">alla månader har samma skala, 0–150 klick</p>
+<p class="not">Källa: Google Search Console, hämtat 7 december 2026. Snittpositionen gäller hela sajten, inte en enskild sökning. September räknas från den 29:e, då sidan gick live. December gäller till och med den 5:e och är en ofullständig månad. Det här är inget löfte och ingen kundrecension.</p>
+<h3 style="margin-top:clamp(48px,7vw,96px)">Vad skrev folk in?</h3>
+<p>De största sökningarna är en plats och ordet thai, inte bara företagets namn. Det visar vad folk skriver in. Det visar inte att jag orsakade placeringen.</p>
+<div class="tabellram" data-staged="siffror"><table><caption>Ett urval av de största sökningarna, Search Console, thailamdee.se</caption><thead><tr><th scope="col">Sökning</th><th scope="col" class="n">Klick</th><th scope="col" class="n">Visningar</th><th scope="col" class="n">Snittpos.</th></tr></thead><tbody>
+<tr><th scope="row">thai rotviksbro</th><td class="n">32</td><td class="n">95</td><td class="n">2,0</td></tr>
+<tr><th scope="row">thai rotan</th><td class="n">23</td><td class="n">80</td><td class="n">2,4</td></tr>
+<tr><th scope="row">thaimat lam dee</th><td class="n">19</td><td class="n">50</td><td class="n">2,0</td></tr>
+<tr><th scope="row">thai mat rotviksbro</th><td class="n">13</td><td class="n">39</td><td class="n">2,3</td></tr>
+<tr><th scope="row">lam dee</th><td class="n">7</td><td class="n">30</td><td class="n">–</td></tr>
+</tbody></table></div>
+<p class="not">Tabellen visar ett urval av de 25 största sökningarna, och en del klick ligger bakom anonyma sökningar. Positionen för &quot;lam dee&quot; finns inte i mitt underlag. <span class="mark">{{SIFFROR_GODKÄNDA}}</span> Sökdata är kundens, och visas bara med kundens ok.</p>
+</div>
+</section>
+<section class="sida" data-tema="papper" aria-labelledby="hjalp">
+<div class="in">
+<h2 id="hjalp">Vad gjorde jag efter lanseringen?</h2>
+<div class="rad">
+<p class="etikett">Menyn</p>
+<div>
+<p>Menyn ändrades samma dag som sidan gick live, på kundens önskemål. Kockens val bytte rätt och fick en ny bild.</p></div>
+</div>
+<div class="rad">
+<p class="etikett">Halloween</p>
+<div>
+<p>Den 29 oktober la jag in tillfälliga öppettider för Halloween: stängt fredag 30 oktober, öppet lördag 31 oktober 11–18. De gick tillbaka automatiskt den 1 november. Det är ett exempel på varför det är värt något att sidan går att ändra när öppettiderna ändras.</p></div>
+</div>
+<div class="rad">
+<p class="etikett">Mätningen</p>
+<div>
+<p>Den 4 november förbättrade jag mätningen så att egna besök och robotar filtreras bort.</p></div>
+</div>
+<div class="rad">
+<p class="etikett">Facebook</p>
+<div>
+<div class="vantar" data-staged="facebook"><span class="mark">{{FACEBOOK_UPPGIFT}}</span>Här kommer vad jag gjorde med Facebook för Thai Lam-Dee, när, vem som betalade och vilken budget, när Samuel har lämnat konkreta uppgifter. Tills dess står det ingenting.</div>
+</div>
+</div>
+<div class="rad">
+<p class="etikett">Priset</p>
+<div>
+<div class="vantar" data-staged="pris"><span class="mark">{{PRIS_OK}}</span>Priset på uppdraget visas bara om kunden har sagt ja.</div>
+</div>
+</div>
+</div>
+</section>
+<section class="sida" data-tema="papper" aria-labelledby="inte">
+<div class="in">
+<h2 id="inte">Vad kan jag inte säga?</h2>
+<div class="ruta"><ul>
+<li>Jag kan inte säga att sidan gav fler gäster. Det finns ingen mätning av det.</li>
+<li>Betyget 4,8 av 5 på 63 omdömen är kundens, inte mitt resultat.</li>
+<li>Jag vet inte hur många som ringde. Ett tryck på ring-knappen är inte ett genomfört samtal.</li>
+<li>Jag kan inte säga att sökningarna beror på mitt arbete. Jag kan visa vad folk skrev in och när.</li>
+<li>Snittpositionen låg lägre ner i sökresultatet i november (6,2) och december (6,6) än i oktober (4,9), medan visningarna ökade. Jag vet inte varför.</li>
+<li>Det här är en enda kund. Det är inget löfte om hur det går för andra, och inte en kundrecension.</li>
+</ul></div>
+<h3 style="margin-top:clamp(40px,6vw,72px)">Vad säger kunden?</h3>
+<div class="vantar" data-staged="citat"><span class="mark">{{CITAT_GODKÄNT}} {{AGARE_OK}}</span>Här kommer kundens egna ord, med namn bredvid, när kunden har godkänt exakt ordalydelse och att ägaren nämns med förnamn. Frågor att ställa: Vad var annorlunda efter att sidan kom upp, jämfört med bara Facebook och Google? Vad skulle du säga till en annan liten restaurang som funderar på en hemsida? Be om en mening.</div>
+</div>
+</section>
+<section class="sida faq" data-tema="papper" style="padding-top:0" aria-labelledby="fragor">
+<div class="in">
+<h2 id="fragor">Vanliga frågor</h2>
+<div class="rad"><p class="etikett">Kort och rakt</p><div>
+<h3>Behöver en restaurang hemsida om den har bra recensioner på Google?</h3>
+<p>Det beror på restaurangen. För Thai Lam-Dee, en foodtruck vid väg 160/161 i Rotviksbro utanför Uddevalla, blev det en enda sida med menyn och priserna, öppettiderna och en ring-knapp. De hade redan många Google-recensioner. Jag kan inte säga att sidan gav fler gäster eller att recensionerna beror på den.</p>
+<h3>Vad ska stå på en restaurangs hemsida?</h3>
+<p>På Thai Lam-Dees sida står hela menyn med priser, märken för glutenfritt och barnvänligt, hur stark varje rätt är, öppettider, en ring-knapp och vägbeskrivning. Det var vad vi bestämde för just den här foodtrucken.</p>
+<h3>Måste en restaurang ha onlinebeställning?</h3>
+<p>Nej. Hos Thai Lam-Dee ringer man eller går fram till luckan, och rätten woks när man har beställt. Sidan har ingen onlinebeställning.</p>
+<h3>Kan man ändra öppettider på hemsidan?</h3>
+<p>Ja, det gick. Den 29 oktober 2026 la jag in tillfälliga Halloween-öppettider: stängt fredag 30 oktober och öppet lördag 31 oktober 11–18. De gick tillbaka automatiskt den 1 november. Jag säger inget om vem som ändrar tiderna framöver.</p>
+<h3>Hur lång tid tar det att göra en hemsida för en liten restaurang?</h3>
+<p>För Thai Lam-Dee byggdes den första versionen den 28 augusti 2026 och sidan gick live den 29 september 2026. Det är en enda kund, så det är inget mått på hur lång tid det tar för andra.</p>
+</div></div>
+</div>
+</section>
+<section class="sida kontakt" data-tema="natt" aria-labelledby="kontakt">
+<div class="in">
+<p class="etikett">Kontakt</p>
+<h2 id="kontakt">Har du en liten restaurang?</h2>
+<p>Berätta hur dina gäster hittar dig i dag, så ser jag vad en hemsida skulle göra för just dig. Jag bygger hemsidor åt småföretag i Uddevalla och Bohuslän.</p>
+<div class="klank">
+<a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a>
+<a href="tel:+46725202993">072-520 29 93</a>
+</div>
+<p class="tillbaka"><a href="/case/">Alla case</a></p>
+</div>
+</section>
+</main>
+<footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
+</body>
+</html>
