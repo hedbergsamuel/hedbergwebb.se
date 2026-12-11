@@ -329,7 +329,7 @@
 <meta property="og:image" content="https://hedbergwebb.se/og-bild.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Hedbergwebb: hemsidor åt små företag, av Samuel Hedberg">
+<meta property="og:image:alt" content="Hedbergwebb: hemsidor åt småföretag i Uddevalla, av Samuel Hedberg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hedbergwebb – hemsidor åt småföretag i Uddevalla | Samuel Hedberg">
 <meta name="twitter:description" content="Hedbergwebb är Samuel Hedbergs webbyrå i Uddevalla. Mobilanpassade hemsidor åt småföretag, med SEO och synlighet i AI-sök. Möten på plats i Bohuslän, distans i hela Sverige.">
@@ -953,19 +953,32 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
   .sl-steg li:last-child::after{content:"\2713";width:auto;height:auto;background:none;opacity:1;font:800 clamp(34px,9vw,48px)/1 'Archivo',sans-serif;color:var(--ink);margin:clamp(12px,3vw,20px) 0 0}
   .sl-bana{display:none}
 }
-.sl-kontakt{min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:end;padding:clamp(72px,12vh,140px) 0 clamp(56px,10vh,120px)}
-.sl-k-text h2{margin:0;max-width:11ch;font-weight:800;font-stretch:108%;font-size:clamp(44px,6.6vw,104px);line-height:1;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}
-.sl-k-text p{margin:clamp(20px,2.4vw,32px) 0 0;max-width:30ch;font-size:clamp(20px,2vw,28px);line-height:1.4;color:var(--ink2)}
-.sl-k-lank{display:flex;flex-direction:column;gap:clamp(18px,2.4vw,36px);align-items:flex-start}
-.sl-k-lank a{display:inline-flex;flex-direction:column;gap:2px;padding:6px 0;color:var(--ink);text-decoration:none;font-size:clamp(26px,3.3vw,48px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;white-space:nowrap}
-.sl-k-lank a svg{display:block;width:0;min-width:100%;height:12px;overflow:visible;transform-origin:left;filter:url(#blyerts)}
+.sl-kontakt{min-height:min(88svh,860px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"rubrik rubrik" "text lank";column-gap:clamp(40px,7vw,120px);row-gap:clamp(32px,4.5vw,64px);align-content:center;align-items:start;padding:clamp(96px,14vh,168px) 0 clamp(72px,10vh,128px)}
+.sl-kontakt h2{grid-area:rubrik;margin:0;max-width:none;font-weight:800;font-stretch:108%;font-size:clamp(44px,5.4vw,84px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}
+.sl-k-text{grid-area:text}
+.sl-k-text p{margin:0;max-width:36ch;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.sl-k-text p+p{margin-top:.9em}
+.sl-k-lank{grid-area:lank;display:flex;flex-direction:column;gap:clamp(16px,2vw,28px);align-items:flex-start;margin-top:-.2em}
+.sl-k-lank a{display:inline-flex;flex-direction:column;gap:4px;padding:4px 0;color:var(--ink);text-decoration:none;font-size:clamp(24px,2.5vw,38px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
+.sl-k-lank a svg{display:block;width:0;min-width:100%;height:10px;overflow:visible;transform-origin:left;filter:url(#blyerts)}
 .sl-k-lank a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (max-width:899px){
-  .sl-kontakt{grid-template-columns:1fr;min-height:min(100svh,760px);align-content:center;justify-items:center;text-align:center;gap:clamp(32px,7vw,56px);padding:clamp(64px,12vw,120px) 0 clamp(48px,9vw,96px)}
-  .sl-k-text h2{max-width:none;font-size:clamp(44px,12.5vw,92px)}
-  .sl-k-text p{margin-inline:auto;max-width:24ch;font-size:clamp(20px,5.2vw,28px)}
-  .sl-k-lank{align-items:center;gap:clamp(14px,4vw,28px)}
-  .sl-k-lank a{align-items:center;font-size:clamp(20px,6.2vw,40px)}
+  .sl-kontakt{grid-template-columns:1fr;grid-template-areas:"rubrik" "text" "lank";min-height:min(100svh,760px);justify-items:center;text-align:center;row-gap:clamp(24px,6vw,40px);padding:clamp(72px,14vw,120px) 0 clamp(56px,10vw,96px)}
+  .sl-kontakt h2{font-size:clamp(40px,11vw,72px)}
+  .sl-k-text p{max-width:30ch;margin-inline:auto;font-size:clamp(17px,4.4vw,20px);text-wrap:balance}
+  .sl-k-lank{align-items:center;gap:clamp(12px,3.5vw,20px);margin-top:clamp(4px,2vw,12px)}
+  .sl-k-lank a{align-items:center;font-size:clamp(21px,6vw,32px)}
+}
+.sidfot{padding:clamp(48px,7vw,88px) 16px clamp(28px,4vw,44px);text-align:center;font:400 11px/1.7 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.sidfot-logo{display:block;margin:0 auto 18px;height:22px;width:auto;opacity:.85}
+.sidfot-rad{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin:0;padding:0;list-style:none}
+.sidfot-rad li{white-space:nowrap}
+.sidfot-rad li+li::before{content:"\00B7";margin:0 .9em;opacity:.7}
+.sidfot-ock{margin:10px 0 0;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.6}
+.sidfot-ock a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:559px){
+  .sidfot-rad{gap:2px 14px;max-width:22rem;margin-inline:auto}
+  .sidfot-rad li+li::before{content:none}
 }
 </style>
 <script>
@@ -1115,9 +1128,10 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   <svg class="sl-bana" viewBox="0 0 1000 64" aria-hidden="true" style="filter:url(#blyerts)"><path data-draw="path" pathLength="1" d="M8 34 C 120 30, 240 38, 360 34 S 600 31, 712 34 C 770 35, 806 36, 818 18 C 828 0, 788 -6, 784 14 C 781 32, 812 38, 852 35 S 920 33, 948 34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" vector-effect="non-scaling-stroke"></path><circle cx="8" cy="34" r="6" style="fill:var(--ink)"></circle><circle cx="360" cy="34" r="6" style="fill:var(--ink)"></circle><circle cx="712" cy="34" r="6" style="fill:var(--ink)"></circle><path data-draw="path" pathLength="1" d="M956 34 L 968 46 L 994 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"></path></svg>
 </section>
 <section class="sl-kontakt" data-tema="natt" aria-labelledby="kontakt">
+  <h2 id="kontakt">Mejla eller ring mig.</h2>
   <div class="sl-k-text">
-    <h2 id="kontakt">Mejla eller ring mig.</h2>
-    <p>Berätta om ditt företag och dina idéer. Runt Uddevalla och i Bohuslän träffas vi gärna på plats, och företag i resten av Sverige hjälper jag på distans. Jag ser fram emot att lyssna!</p>
+    <p>Berätta om ditt företag och dina idéer. Jag ser fram emot att lyssna!</p>
+    <p>Runt Uddevalla och i Bohuslän träffas vi gärna på plats. Företag i resten av Sverige hjälper jag på distans.</p>
   </div>
   <div class="sl-k-lank">
     <a href="mailto:samuel@hedbergwebb.se"><span>samuel@hedbergwebb.se</span><svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true" data-draw="line"><path d="M2 7 C 60 4.5, 140 9, 220 6 S 360 4.8, 398 7.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"></path></svg></a>
@@ -1125,7 +1139,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
   </div>
 </section>
 </main>
-<footer data-tema="natt" aria-label="Företagsuppgifter" style="padding: clamp(56px, 8vw, 96px) 16px clamp(24px, 4vw, 40px); text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; line-height: 1.8; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2);"><img src="logo/hedbergwebb-mork.svg" alt="Hedbergwebb" width="110" height="24" loading="lazy" decoding="async" style="display: block; margin: 0 auto 14px; height: 24px; width: auto; opacity: .85;"><span style="white-space: nowrap;">Samuel Hedberg</span> · <span style="white-space: nowrap;">Uddevalla</span> · <span style="white-space: nowrap;">Enskild firma</span> · <span style="white-space: nowrap;">Godkänd för F-skatt</span><br><span style="display: inline-block; margin-top: 4px; font-size: 11px; text-transform: none; letter-spacing: .02em; opacity: .6;">Jag driver också <a href="https://knivverket.se/" style="color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;">Knivverket</a>.</span></footer>
+<footer class="sidfot" data-tema="natt" aria-label="Företagsuppgifter"><img class="sidfot-logo" src="logo/hedbergwebb-mork.svg" alt="Hedbergwebb" width="101" height="22" loading="lazy" decoding="async"><ul class="sidfot-rad"><li>Samuel Hedberg</li><li>Uddevalla</li><li>Enskild firma</li><li>Godkänd för F-skatt</li></ul><p class="sidfot-ock">Jag driver också <a href="https://knivverket.se/">Knivverket</a>.</p></footer>
 </div>
 </div>
 <script>
