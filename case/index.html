@@ -74,7 +74,7 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kundcase: hemsidor åt småföretag i Uddevalla | Hedbergwebb</title>
-<meta name="description" content="Tre kundcase från Hedbergwebb i Uddevalla: att bli hittad på Google, om Facebook räcker, och vad en hemsida lägger till när man redan har bra recensioner.">
+<meta name="description" content="Tre hemsidor jag byggt åt småföretag i Uddevalla: en skomakare, en butik och en foodtruck. Vad de behövde, vad jag gjorde och hur det blev.">
 <!-- FÖRHANDSVISNING: ta bort nästa rad först när allt i GODKANNANDE.md är avbockat -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1226">
@@ -149,7 +149,7 @@
      "@type": "ListItem",
      "position": 2,
      "url": "https://hedbergwebb.se/case/renprodukter-bohuslan/",
-     "name": "Behöver en liten butik en hemsida när den redan har Facebook och en Google-profil?"
+     "name": "Behöver en butik en hemsida när den redan har Facebook?"
     },
     {
      "@type": "ListItem",
@@ -368,6 +368,35 @@ tr.skild th{padding-top:18px}
 }
 .manad tbody th small{display:block;font:400 12px/1.35 'Archivo',sans-serif;font-style:normal;color:var(--ink2)}
 
+/* berättelse: lugn hjälte */
+.hj3{padding-top:0;padding-bottom:clamp(40px,5vw,72px)}
+.hj3 h1{margin-top:clamp(20px,3.5vw,48px);max-width:21ch;font-size:clamp(34px,4.4vw,68px);line-height:1.05}
+.hj3 .ingress{margin-top:clamp(18px,2.2vw,28px);max-width:46ch;font-size:clamp(19px,1.7vw,23px)}
+.hj3 .knapp{margin-top:clamp(22px,2.6vw,32px);white-space:normal}
+.hj-bild{margin-top:clamp(36px,5vw,64px);max-width:var(--bb,1000px)}
+.hj-bild .ram{margin:0;max-width:none}
+.steg.forst{padding-top:clamp(20px,2.5vw,28px)}
+.steg.forst .byline{margin:0 0 clamp(48px,6vw,88px)}
+.byline{margin:18px 0 0;max-width:none;font:400 12px/1.7 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.byline a{display:inline-block;padding:12px 0;margin:-12px 0;color:var(--ink)}
+/* berättelse: steg */
+.steg{padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
+.steg.forts{padding-top:0}
+.steg h2{font-size:clamp(28px,3.4vw,46px);max-width:22ch;margin-bottom:clamp(16px,2vw,24px)}
+.steg p:last-child,.steg .bock:last-child{margin-bottom:0}
+.steg .bock{margin-top:4px}
+.citat{position:relative;margin:clamp(12px,1.5vw,20px) 0 clamp(28px,3.5vw,44px);padding:clamp(24px,3.2vw,44px);background:var(--paper2);color:var(--ink);box-shadow:0 24px 40px -24px rgba(0,0,0,.6);transform:rotate(-.8deg);max-width:720px}
+.citat::before{content:"";position:absolute;top:-13px;left:50%;width:96px;height:26px;margin-left:-48px;transform:rotate(-3deg);background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.citat blockquote{margin:0}
+.citat blockquote p{margin:0;max-width:none;font-weight:600;font-stretch:104%;font-size:clamp(21px,2.2vw,30px);line-height:1.35;letter-spacing:-.005em}
+.citat figcaption{margin-top:16px;font:400 12px/1.5 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.vidare-rad{margin-top:clamp(20px,2.5vw,32px)}
+.vidare-rad a{display:inline-block;padding:10px 0;min-height:44px;font-weight:700;text-decoration-thickness:2px}
+.med-tel{display:grid;gap:clamp(28px,4vw,48px);align-items:start}
+@media (min-width:900px){.med-tel{grid-template-columns:minmax(0,64ch) minmax(160px,210px);column-gap:clamp(40px,6vw,96px)}}
+.med-tel .telefon{max-width:210px}
+.steg.faq h3{font-size:clamp(19px,1.9vw,24px)}
+
 .fh{padding-bottom:clamp(56px,7vw,104px)}
 .fh h1{max-width:17ch;margin-top:clamp(32px,5vw,72px);font-size:clamp(36px,6.2vw,88px);line-height:1.02;letter-spacing:-.025em}
 .fh .ingress{margin-top:clamp(24px,3.4vw,48px);max-width:36ch;color:var(--ink2);text-wrap:pretty}
@@ -453,34 +482,34 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
      4. Ta bort data-staged först när kunden har sagt ja och Samuel har sagt publicera. Inga tomma block, inget "kommer snart". -->
 <section class="sida fraga v1" data-tema="papper" aria-labelledby="f-fast-minit" data-staged="case-fast-minit">
 <div class="in">
-<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare uddevalla</span></div><p class="nota" aria-hidden="true">det folk skriver, inte det jag tycker</p>
+<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare uddevalla</span></div>
 <h2 id="f-fast-minit"><a href="/case/fast-minit/">Hur blir jag <span class="u">hittad</span> på Google när folk söker efter det jag gör?<span class="sr"> – kundcase Fast Minit</span></a></h2>
 <div class="lapp" style="--r:-1.2deg">
-<p class="ml">Fast Minit · skomakare, Torp, Uddevalla · 2026</p>
-<p class="svar">Jag byggde hemsidan och skrev Google-profilen åt Fast Minit på Torp. Här står vad jag gjorde och när.</p>
-<p class="inb" aria-hidden="true">Läs hur jag gjorde <span>→</span></p>
+<p class="ml">Fast Minit · skomakare · Torp, Uddevalla</p>
+<p class="svar">Jag byggde hemsidan och Google-profilen åt skomakaren på Torp och gav klätterskor en egen sida.</p>
+<p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
 </section>
 <section class="sida fraga v2" data-tema="ren" aria-labelledby="f-renprodukter" data-staged="case-renprodukter">
 <div class="in">
-<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" style="--i:0" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" style="--i:1" cx="54" cy="60" r="6"/><path pathLength="1" style="--i:2" d="M54 60 C 24 44, 8 14, 34 3"/><path pathLength="1" style="--i:3" d="M84 44 C 110 41, 140 47, 170 43"/><path pathLength="1" style="--i:4" d="M84 62 C 106 60, 130 64, 152 61"/><path pathLength="1" style="--i:5" d="M84 80 C 110 78, 140 83, 166 79"/></svg></div><p class="nota" aria-hidden="true" style="left:4%;bottom:12%">allt på ett ställe</p>
-<h2 id="f-renprodukter"><a href="/case/renprodukter-bohuslan/">Vi har ju <span class="u">Facebook</span>. Behöver vi verkligen en hemsida?<span class="sr"> – kundcase Renprodukter i Bohuslän</span></a></h2>
+<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" style="--i:0" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" style="--i:1" cx="54" cy="60" r="6"/><path pathLength="1" style="--i:2" d="M54 60 C 24 44, 8 14, 34 3"/><path pathLength="1" style="--i:3" d="M84 44 C 110 41, 140 47, 170 43"/><path pathLength="1" style="--i:4" d="M84 62 C 106 60, 130 64, 152 61"/><path pathLength="1" style="--i:5" d="M84 80 C 110 78, 140 83, 166 79"/></svg></div>
+<h2 id="f-renprodukter"><a href="/case/renprodukter-bohuslan/">Behöver en butik en hemsida när den redan har <span class="u">Facebook</span>?<span class="sr"> – kundcase Renprodukter i Bohuslän</span></a></h2>
 <div class="lapp" style="--r:1deg">
-<p class="ml">Renprodukter i Bohuslän · butik, Bokenäset, Uddevalla · 2026</p>
-<p class="svar">För Renprodukter blev svaret ja. Sortimentet, öppettiderna och vägen till butiken fanns inte samlat på ett ställe.</p>
-<p class="inb" aria-hidden="true">Läs varför svaret blev ja <span>→</span></p>
+<p class="ml">Renprodukter i Bohuslän · butik · Bokenäset, Uddevalla</p>
+<p class="svar">För Renprodukter blev svaret ja. Jag byggde ett ställe där sortiment, öppettider och vägen till butiken står samlat.</p>
+<p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
 </section>
 <section class="sida fraga v3" data-tema="skymning" aria-labelledby="f-thai-lam-dee" data-staged="case-thai-lam-dee">
 <div class="in">
-<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 300 130"><path pathLength="1" style="--i:0" d="M34.0 6.0 L40.5 23.1 L58.7 24.0 L44.5 35.4 L49.3 53.0 L34.0 43.0 L18.7 53.0 L23.5 35.4 L9.3 24.0 L27.5 23.1 Z"/> <path pathLength="1" style="--i:1" d="M92.0 6.0 L98.5 23.1 L116.7 24.0 L102.5 35.4 L107.3 53.0 L92.0 43.0 L76.7 53.0 L81.5 35.4 L67.3 24.0 L85.5 23.1 Z"/> <path pathLength="1" style="--i:2" d="M150.0 6.0 L156.5 23.1 L174.7 24.0 L160.5 35.4 L165.3 53.0 L150.0 43.0 L134.7 53.0 L139.5 35.4 L125.3 24.0 L143.5 23.1 Z"/> <path pathLength="1" style="--i:3" d="M208.0 6.0 L214.5 23.1 L232.7 24.0 L218.5 35.4 L223.3 53.0 L208.0 43.0 L192.7 53.0 L197.5 35.4 L183.3 24.0 L201.5 23.1 Z"/> <path pathLength="1" style="--i:4" d="M266.0 6.0 L272.5 23.1 L290.7 24.0 L276.5 35.4 L281.3 53.0 L266.0 43.0 L250.7 53.0 L255.5 35.4 L241.3 24.0 L259.5 23.1 Z"/><path pathLength="1" style="--i:5" d="M150 72 C 138 92, 166 104, 150 124 M137 113 L150 126 L164 112"/></svg></div><p class="nota" aria-hidden="true">och sedan då?</p>
-<h2 id="f-thai-lam-dee"><a href="/case/thai-lam-dee/">Vi har bra recensioner. Vad ska en <span class="u">hemsida</span> göra mer?<span class="sr"> – kundcase Thai Lam-Dee</span></a></h2>
+<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 300 130"><path pathLength="1" style="--i:0" d="M34.0 6.0 L40.5 23.1 L58.7 24.0 L44.5 35.4 L49.3 53.0 L34.0 43.0 L18.7 53.0 L23.5 35.4 L9.3 24.0 L27.5 23.1 Z"/> <path pathLength="1" style="--i:1" d="M92.0 6.0 L98.5 23.1 L116.7 24.0 L102.5 35.4 L107.3 53.0 L92.0 43.0 L76.7 53.0 L81.5 35.4 L67.3 24.0 L85.5 23.1 Z"/> <path pathLength="1" style="--i:2" d="M150.0 6.0 L156.5 23.1 L174.7 24.0 L160.5 35.4 L165.3 53.0 L150.0 43.0 L134.7 53.0 L139.5 35.4 L125.3 24.0 L143.5 23.1 Z"/> <path pathLength="1" style="--i:3" d="M208.0 6.0 L214.5 23.1 L232.7 24.0 L218.5 35.4 L223.3 53.0 L208.0 43.0 L192.7 53.0 L197.5 35.4 L183.3 24.0 L201.5 23.1 Z"/> <path pathLength="1" style="--i:4" d="M266.0 6.0 L272.5 23.1 L290.7 24.0 L276.5 35.4 L281.3 53.0 L266.0 43.0 L250.7 53.0 L255.5 35.4 L241.3 24.0 L259.5 23.1 Z"/><path pathLength="1" style="--i:5" d="M150 72 C 138 92, 166 104, 150 124 M137 113 L150 126 L164 112"/></svg></div>
+<h2 id="f-thai-lam-dee"><a href="/case/thai-lam-dee/">Bra recensioner på Google – vad lägger en <span class="u">hemsida</span> till?<span class="sr"> – kundcase Thai Lam-Dee</span></a></h2>
 <div class="lapp" style="--r:-.6deg">
-<p class="ml">Thai Lam-Dee · foodtruck, Rotviksbro, Uddevalla · 2026</p>
-<p class="svar">För Thai Lam-Dee blev det en sida med meny, priser, öppettider och en ring-knapp. Jag har fortsatt ändra den efter lanseringen.</p>
-<p class="inb" aria-hidden="true">Läs vad sidan gör <span>→</span></p>
+<p class="ml">Thai Lam-Dee · foodtruck · Rotviksbro, Uddevalla</p>
+<p class="svar">Jag byggde en sida där menyn, priserna och öppettiderna syns direkt i mobilen, och har ändrat den efter lanseringen.</p>
+<p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
 </section>
