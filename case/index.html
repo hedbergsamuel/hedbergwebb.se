@@ -216,19 +216,59 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
 .u{position:relative;white-space:nowrap}
 .u::after{content:"";position:absolute;left:-.03em;bottom:-.1em;width:calc(100% + .06em);height:.24em;pointer-events:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
 .ingress{font-size:clamp(19px,1.9vw,24px);line-height:1.5;margin:0}
-/* kontakt */
-.kontakt h2{max-width:14ch;font-size:clamp(38px,6.2vw,92px);line-height:1}
-.klank{display:flex;flex-direction:column;gap:clamp(8px,2vw,18px);align-items:flex-start;margin-top:clamp(20px,3vw,40px)}
-.klank a{display:inline-flex;align-items:center;min-height:48px;padding:6px 0;color:var(--ink);font-size:clamp(24px,3.2vw,46px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em;overflow-wrap:anywhere}
-.tillbaka{margin-top:clamp(28px,4vw,48px);font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.tillbaka a{display:inline-block;padding:12px 0;min-height:44px}
+/* Från rutat papper till natthimmel */
+.kontakt{
+  display:grid;place-items:center;min-height:100vh;min-height:100svh;
+  padding-block:max(76px,12svh);text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 75% 50% at 50% 107%,#b8844329,transparent),
+    radial-gradient(ellipse 66% 80% at 88% 8%,#263d6a66,transparent),var(--paper)
+}
+.kontakt::before{opacity:.038;mask-image:var(--rut)}
+.kontakt .in{min-width:0;position:relative}
+.kontakt h2{margin:0 auto;font-size:clamp(44px,9vw,108px);line-height:1.04;letter-spacing:-.036em}
+.kontakt .in>p{max-width:42ch;margin:clamp(28px,5svh,54px) auto 0;color:#c5ccdd;text-wrap:balance}
+.klank{display:grid;justify-items:center;gap:8px;margin-top:clamp(32px,6svh,66px)}
+.klank a{
+  display:grid;align-items:center;min-height:48px;max-width:100%;
+  font-size:clamp(18px,6.1vw,36px);font-weight:650;letter-spacing:-.015em;
+  text-decoration-thickness:1px;text-decoration-color:#acaea9;text-underline-offset:.25em;
+  overflow-wrap:anywhere
+}
+.klank a:hover{color:#ffdc99;text-decoration-color:currentColor}
+.kontakt .in .tillbaka{margin-top:clamp(40px,8svh,94px);font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.tillbaka a{display:inline-block;padding:14px 0;text-decoration:none}
+.tillbaka a:hover{text-decoration:underline}
+.himmel{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.himmel svg{width:100%;height:100%;display:block}
+.fall{position:absolute;right:13%;top:6%;width:clamp(90px,18vw,220px);height:1.5px;opacity:0;
+  background:linear-gradient(90deg,#ffefd3,transparent);transform-origin:left;filter:drop-shadow(0 0 4px #ffdfa5)}
+.fall:last-child{right:60%;top:68%}
+@media (prefers-reduced-motion:no-preference){
+  .fh h1,.fh .ingress,.racker.ritad figure{animation:fram .9s ease-out backwards}
+  .fh .ingress{animation-delay:.15s}
+  .kontakt.ritad .in>*{animation:fram 1.15s cubic-bezier(.16,.76,.24,1) backwards}
+  .kontakt.ritad .in>p{animation-delay:.18s}
+  .kontakt.ritad .klank{animation-delay:.34s}
+  .kontakt.ritad .in .tillbaka{animation-delay:.48s}
+  .kontakt:focus-within .in>*{animation:none}
+  .kontakt.ritad .fall{animation:stjarnfall 9s .6s infinite}
+  .kontakt.ritad .fall:last-child{animation-delay:5s;animation-duration:14s}
+  .kontakt.ritad .glitter{animation:glittra 4s ease-in-out infinite alternate}
+  @keyframes fram{from{opacity:0;translate:0 28px;scale:.975}}
+  @keyframes glittra{from{opacity:.32}to{opacity:1}}
+  @keyframes stjarnfall{
+    0%{opacity:0;transform:rotate(-26deg) scaleX(.1)}
+    2%{opacity:1}
+    12%,100%{opacity:0;transform:rotate(-26deg) translateX(max(-36vw,-440px)) scaleX(1)}
+  }
+}
 footer{padding:clamp(40px,6vw,72px) 16px clamp(24px,4vw,40px);text-align:center;font:400 12px/1.8 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);background:var(--paper)}
 footer a{color:inherit}
 
 .fh{padding-bottom:clamp(56px,7vw,104px)}
 .fh h1{max-width:17ch;margin-top:clamp(32px,5vw,72px);font-size:clamp(36px,6.2vw,88px);line-height:1.02;letter-spacing:-.025em}
 .fh .ingress{margin-top:clamp(24px,3.4vw,48px);max-width:36ch;color:var(--ink2);text-wrap:pretty}
-.fh .ingress a{color:var(--ink)}
+
 .fraga{overflow:hidden;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
 .fraga h2{max-width:18ch;margin:0;font-size:clamp(28px,4.6vw,62px);line-height:1.04;letter-spacing:-.02em}
 .fraga h2 a{color:inherit;text-decoration:none}
@@ -318,7 +358,9 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
   .v1 .in,.v2 .in{max-width:580px}
   .v2 .lapp{align-self:flex-end}
   .racker figure{margin-block:42px}
-  .klank a{font-size:clamp(19px,6vw,30px)}
+}
+@media (max-width:540px){
+  .kontakt h2{font-size:clamp(44px,13.4vw,66px);max-width:10ch}
 }
 @media (prefers-reduced-motion:no-preference){
   .fh .u::after,.ritad .u::after{animation:streck .65s .25s ease-out both}
@@ -334,7 +376,7 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 <div class="in">
 <nav class="topp" aria-label="Brödsmulor"><ol><li><a href="/">Hedbergwebb</a></li><li><a href="/case/" aria-current="page">Case</a></li></ol><a href="#kontakt">Kontakt ↓</a></nav>
 <h1 id="rubrik">Tre småföretag i Uddevalla, tre <span class="u">frågor</span> om att synas på nätet</h1>
-<p class="ingress">Jag heter <a href="/">Samuel Hedberg</a>. Här berättar jag om tre hemsidor jag har byggt och hur de kom till.</p>
+<p class="ingress">Jag heter Samuel Hedberg. Här berättar jag om tre hemsidor jag har byggt och hur de kom till.</p>
 </div>
 </header>
 <section class="sida fraga v1" data-tema="papper" aria-labelledby="f-fast-minit" data-staged="case-fast-minit">
@@ -382,30 +424,47 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 <blockquote><p>”Vi har fått många nya kunder till skomakeriet på Torp sen Samuel hjälpte oss med hemsidan. Innan fanns mitt skomakeri inte på nätet alls. Nu ringer kunder från Norrland och vill ha hjälp att sula om sina klätterskor. Tack!”</p></blockquote>
 <figcaption>Fast Minit, Uddevalla</figcaption>
 </figure>
-<p>Om du inte vet vad som gäller för dig, fråga mig.</p>
+
 </div>
 </div>
 </div>
 </section>
-<section class="sida kontakt" data-tema="natt" aria-labelledby="kontakt">
+<section class="sida kontakt" id="kontakt" data-tema="natt" aria-labelledby="din-fraga">
+<div class="himmel" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="stoft" width="337" height="307" patternTransform="rotate(19)" patternUnits="userSpaceOnUse" fill="#efe9d9">
+      <path d="M17 133h1v1h-1zM112 12h1v1h-1zM280 153h1v1h-1zM186 221h1v1h-1zM81 264h1v1h-1zM200 37h1v1h-1zM312 292h1v1h-1z"/>
+      <circle cx="92" cy="96" r="1.2"/><circle cx="224" cy="277" r=".95"/><circle cx="270" cy="50" r=".7"/>
+    </pattern>
+    <pattern id="gnistor" width="493" height="413" patternTransform="rotate(-13)" patternUnits="userSpaceOnUse" fill="#fff5da">
+      <path d="M56 172q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6"/>
+      <circle cx="311" cy="92" r="1.4"/><circle cx="138" cy="378" r="1.3"/><circle cx="371" cy="297" r=".9"/>
+      <circle cx="447" cy="57" r="1"/><circle cx="187" cy="131" r=".9"/><circle cx="301" cy="364" r="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#stoft)" opacity=".55"/>
+  <rect class="glitter" width="100%" height="100%" fill="url(#gnistor)"/>
+</svg>
+<span class="fall"></span><span class="fall"></span>
+</div>
 <div class="in">
-<p class="etikett">Kontakt</p>
-<h2 id="kontakt">Vill du prata om ditt företag?</h2>
-<p>Berätta vad du gör och hur kunderna hittar dig i dag. Sedan hör jag av mig, och vi bestämmer om vi tar det på telefon eller ses.</p>
+<h2 id="din-fraga">Vad är <span class="u">din</span> fråga?</h2>
+<p>Berätta lite om ditt företag och vad du funderar på. Vi kan ta det på telefon eller ses över en kaffe.</p>
 <div class="klank">
 <a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a>
 <a href="tel:+46725202993">072-520 29 93</a>
 </div>
-<p class="tillbaka"><a href="/">Till startsidan</a></p>
+<p class="tillbaka"><a href="/">← Till startsidan</a></p>
 </div>
 </section>
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
 <script>
-(function(){var s=document.querySelectorAll(".fraga");function go(e){e.classList.add("ritad")}
+(function(){var s=document.querySelectorAll(".fraga, .racker, .kontakt");function go(e){e.classList.add("ritad")}
 function all(){for(var i=0;i<s.length;i++)go(s[i])}
 if(!("IntersectionObserver" in window)){all();return}
-var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:0});
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{rootMargin:"0px 0px -18% 0px",threshold:0});
 for(var i=0;i<s.length;i++)o.observe(s[i]);
 setTimeout(function(){var r=window.innerHeight;for(var i=0;i<s.length;i++){var b=s[i].getBoundingClientRect();if(b.top<r&&b.bottom>0)go(s[i])}},3000);
 })();
