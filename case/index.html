@@ -218,18 +218,17 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
 .ingress{font-size:clamp(19px,1.9vw,24px);line-height:1.5;margin:0}
 /* Samma kontaktlayout och blyertsstreck som på startsidan. */
 .kontakt{min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding-block:0}
-.kontakt .in{width:100%;min-width:0}
-.kontakt .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);grid-template-areas:"rubrik rubrik" "text lank";column-gap:clamp(40px,7vw,120px);row-gap:clamp(32px,4.5vw,64px);align-content:center;align-items:start;padding:clamp(96px,14vh,168px) 0 clamp(72px,10vh,128px)}
+.kontakt .in{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"rubrik" "text" "lank";justify-items:center;text-align:center;row-gap:clamp(24px,4.5svh,48px);padding-block:max(80px,12svh)}
 .kontakt .in h2{grid-area:rubrik;margin:0;max-width:none;font-weight:800;font-stretch:108%;font-size:clamp(44px,5.4vw,84px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance;color:var(--ink)}
 .k-text{grid-area:text}
-.k-text p{margin:0;max-width:36ch;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink2);text-wrap:pretty}
+.k-text p{margin:0;max-width:36ch;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:var(--ink2);text-wrap:balance}
 .k-text p+p{margin-top:.9em}
-.klank{grid-area:lank;display:flex;flex-direction:column;gap:clamp(16px,2vw,28px);align-items:flex-start;margin-top:-.2em}
-.klank a{display:inline-flex;flex-direction:column;gap:4px;min-height:44px;padding:4px 0;color:var(--ink);text-decoration:none;font-size:clamp(24px,2.5vw,38px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
-.klank a svg{display:block;width:0;min-width:100%;height:10px;overflow:visible;transform-origin:left;filter:url(#blyerts)}
+.klank{grid-area:lank;display:flex;flex-direction:column;gap:clamp(16px,2vw,28px);align-items:center}
+.klank a{display:inline-flex;align-items:center;flex-direction:column;gap:4px;min-height:44px;padding:4px 0;color:var(--ink);text-decoration:none;font-size:clamp(24px,2.5vw,38px);font-weight:700;font-stretch:106%;letter-spacing:-.015em;line-height:1.15;white-space:nowrap}
+.klank a svg{display:block;width:0;min-width:100%;height:10px;overflow:visible;transform-origin:center;filter:url(#blyerts)}
 .klank a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 @media (max-width:899px){
-  .kontakt .in{grid-template-columns:1fr;grid-template-areas:"rubrik" "text" "lank";justify-items:center;text-align:center;row-gap:clamp(24px,6vw,40px);padding:clamp(72px,14vw,120px) 0 clamp(56px,10vw,96px)}
+  .kontakt .in{row-gap:clamp(24px,6vw,40px)}
   .kontakt .in h2{font-size:clamp(40px,11vw,72px)}
   .k-text p{max-width:30ch;margin-inline:auto;font-size:clamp(17px,4.4vw,20px);text-wrap:balance}
   .klank{align-items:center;gap:clamp(12px,3.5vw,20px);margin-top:clamp(4px,2vw,12px)}
@@ -239,7 +238,7 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
 .kontakt .tillbaka{position:absolute;bottom:2svh;margin:0;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
 .tillbaka a{display:inline-block;padding:15px;text-decoration:none}
 .tillbaka a:hover{text-decoration:underline}
-.kontakt .in{padding-bottom:max(100px,13svh)}
+
 .klank a:hover svg{transform:scaleX(1.035)}
 .klank svg{transition:transform .35s ease}
 .himmel{position:absolute;inset:0;pointer-events:none;z-index:-1}
