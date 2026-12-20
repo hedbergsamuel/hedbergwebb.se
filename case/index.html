@@ -217,29 +217,42 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
 .u::after{content:"";position:absolute;left:-.03em;bottom:-.1em;width:calc(100% + .06em);height:.24em;pointer-events:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0/100% 100%}
 .ingress{font-size:clamp(19px,1.9vw,24px);line-height:1.5;margin:0}
 /* Från rutat papper till natthimmel */
+@font-face{font-family:Newsreader;src:url(/typsnitt/newsreader-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
 .kontakt{
-  display:grid;place-items:center;min-height:100vh;min-height:100svh;
-  padding-block:max(76px,12svh);text-align:center;overflow:hidden;
-  background:radial-gradient(ellipse 75% 50% at 50% 107%,#b8844329,transparent),
-    radial-gradient(ellipse 66% 80% at 88% 8%,#263d6a66,transparent),var(--paper)
+  min-height:100vh;min-height:100svh;display:grid;place-items:center;
+  text-align:center;overflow:hidden;padding-block:max(105px,16svh) max(132px,19svh);
+  background:radial-gradient(ellipse 96% 58% at 50% 103%,#7183bc 0%,#304980 35%,#132447 68%,transparent 100%),
+    linear-gradient(#060d20,#0b1632 68%,#14234a)
 }
-.kontakt::before{opacity:.038;mask-image:var(--rut)}
-.kontakt .in{min-width:0;position:relative}
-.kontakt h2{margin:0 auto;font-size:clamp(44px,9vw,108px);line-height:1.04;letter-spacing:-.036em}
-.kontakt .in>p{max-width:42ch;margin:clamp(28px,5svh,54px) auto 0;color:#c5ccdd;text-wrap:balance}
-.klank{display:grid;justify-items:center;gap:8px;margin-top:clamp(32px,6svh,66px)}
-.klank a{
-  display:grid;align-items:center;min-height:48px;max-width:100%;
-  font-size:clamp(18px,6.1vw,36px);font-weight:650;letter-spacing:-.015em;
-  text-decoration-thickness:1px;text-decoration-color:#acaea9;text-underline-offset:.25em;
-  overflow-wrap:anywhere
+.kontakt::before{display:none}
+.kontakt .in{position:relative;min-width:0;width:100%}
+.brev{display:block;width:clamp(154px,32vw,228px);margin:0 auto clamp(20px,4svh,48px);overflow:visible;color:#f6d69d}
+.kontakt h2{margin:auto;max-width:none;font-size:clamp(62px,min(20vw,17svh),174px);line-height:1;
+  letter-spacing:-.06em;font-stretch:104%;font-weight:760}
+.kontakt h2 em{margin-left:.06em;font:italic 500 1.12em/.85 Newsreader,serif;letter-spacing:-.065em}
+.kontakt .in>p{margin:clamp(24px,4svh,46px) auto 0;color:#ced6e8;text-wrap:balance;max-width:34ch;line-height:1.55}
+.klank{display:grid;justify-items:center;gap:4px;margin-top:clamp(25px,5svh,56px)}
+.klank a{display:flex;align-items:center;min-height:46px;max-width:100%;
+  font-size:clamp(18px,5.75vw,32px);font-weight:600;letter-spacing:-.018em;
+  text-decoration:none;overflow-wrap:anywhere;transition:color .25s}
+.klank a:first-child{border-bottom:1px solid #efe7d48c;padding-bottom:4px}
+.klank a:last-child{font-size:clamp(17px,4.6vw,22px);font-weight:400;letter-spacing:.025em;color:#d4dced}
+.klank svg{width:.82em;margin-left:.5em;transition:transform .35s}
+.klank a:hover,.klank a:focus-visible{color:#ffdc99}
+.klank a:hover svg{transform:translate(3px,-3px)}
+.horisont{
+  position:absolute;z-index:-1;pointer-events:none;left:50%;transform:translateX(-50%);
+  top:89%;width:max(170%,1480px);height:90%;border-radius:50% 50% 0 0;
+  background:linear-gradient(#121d3a,var(--paper) 11%);
+  box-shadow:0 -1px 1px #ffedc5,0 -4px 13px #f4ba8499,0 -14px 45px #faa68255,0 -32px 85px #979efe80
 }
-.klank a:hover{color:#ffdc99;text-decoration-color:currentColor}
-.kontakt .in .tillbaka{margin-top:clamp(40px,8svh,94px);font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.tillbaka a{display:inline-block;padding:14px 0;text-decoration:none}
+.horisont::before{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);
+  width:min(80vw,780px);height:clamp(32px,6svh,68px);background:radial-gradient(ellipse,#fff5d5 0%,#ffd192ab 8%,#fcac7352 33%,transparent 70%)}
+.kontakt .tillbaka{position:absolute;bottom:2svh;margin:0;font:400 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#c3cae0}
+.tillbaka a{display:inline-block;padding:15px;text-decoration:none}
 .tillbaka a:hover{text-decoration:underline}
 .himmel{position:absolute;inset:0;pointer-events:none;z-index:-1}
-.himmel svg{width:100%;height:100%;display:block}
+.himmel svg{width:100%;height:100%;display:block;mask-image:radial-gradient(ellipse 42% 32% at 50% 53%,transparent 50%,#000)}
 .fall{position:absolute;right:13%;top:6%;width:clamp(90px,18vw,220px);height:1.5px;opacity:0;
   background:linear-gradient(90deg,#ffefd3,transparent);transform-origin:left;filter:drop-shadow(0 0 4px #ffdfa5)}
 .fall:last-child{right:60%;top:68%}
@@ -247,10 +260,15 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
   .fh h1,.fh .ingress,.racker.ritad figure{animation:fram .9s ease-out backwards}
   .fh .ingress{animation-delay:.15s}
   .kontakt.ritad .in>*{animation:fram 1.15s cubic-bezier(.16,.76,.24,1) backwards}
-  .kontakt.ritad .in>p{animation-delay:.18s}
-  .kontakt.ritad .klank{animation-delay:.34s}
-  .kontakt.ritad .in .tillbaka{animation-delay:.48s}
-  .kontakt:focus-within .in>*{animation:none}
+  .kontakt.ritad .in>p{animation-delay:.26s}
+  .kontakt.ritad .klank{animation-delay:.39s}
+  .kontakt.ritad .brev .spar{animation:flyg 1.45s ease-out both}
+  .kontakt.ritad .brev .plan{animation:segla 1.4s cubic-bezier(.16,.76,.24,1) both}
+  .kontakt.ritad .horisont{animation:gryning 2.2s ease-out backwards}
+  @keyframes flyg{from{stroke-dashoffset:1}}
+  @keyframes segla{from{opacity:0;transform:translate(-54px,22px) rotate(-8deg)}}
+  @keyframes gryning{from{opacity:.3;translate:0 4svh}}
+  .kontakt.ritad:focus-within .in>*{animation:none}
   .kontakt.ritad .fall{animation:stjarnfall 9s .6s infinite}
   .kontakt.ritad .fall:last-child{animation-delay:5s;animation-duration:14s}
   .kontakt.ritad .glitter{animation:glittra 4s ease-in-out infinite alternate}
@@ -359,9 +377,7 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
   .v2 .lapp{align-self:flex-end}
   .racker figure{margin-block:42px}
 }
-@media (max-width:540px){
-  .kontakt h2{font-size:clamp(44px,13.4vw,66px);max-width:10ch}
-}
+
 @media (prefers-reduced-motion:no-preference){
   .fh .u::after,.ritad .u::after{animation:streck .65s .25s ease-out both}
   @keyframes streck{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
@@ -448,15 +464,23 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 </svg>
 <span class="fall"></span><span class="fall"></span>
 </div>
+<div class="horisont" aria-hidden="true"></div>
 <div class="in">
-<h2 id="din-fraga">Vad är <span class="u">din</span> fråga?</h2>
-<p>Berätta lite om ditt företag och vad du funderar på. Vi kan ta det på telefon eller ses över en kaffe.</p>
+<svg class="brev" viewBox="0 0 200 76" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path class="spar" pathLength="1" stroke-dasharray="1" stroke-width="1.25" d="M-9 58C25 84 78 61 74 42C70 23 43 44 66 54Q89 64 119 35"/>
+  <g class="plan" stroke-width="1.8">
+    <path d="M109 22 174 1 152 51 134 32 124 44 125 29Z" fill="#0c1730"/>
+    <path d="M125 29 174 1 134 32M124 44 138 37"/>
+  </g>
+</svg>
+<h2 id="din-fraga">Säg <em>hej.</em></h2>
+<p>Har du en idé eller en fråga om din hemsida? Jag lyssnar gärna.</p>
 <div class="klank">
-<a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a>
+<a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20 20 4M5 4H20V19"/></svg></a>
 <a href="tel:+46725202993">072-520 29 93</a>
 </div>
-<p class="tillbaka"><a href="/">← Till startsidan</a></p>
 </div>
+<p class="tillbaka"><a href="/">← Till startsidan</a></p>
 </section>
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
