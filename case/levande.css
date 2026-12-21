@@ -128,6 +128,9 @@ html.levande :is(main>.sida,footer.sidfot)::before{-webkit-mask-position:0 var(-
    om natten. Lagren tonar över i varandra, så ljuset aldrig får någon kant. Rutnätet ligger
    längre bak och glider långsammare än innehållet. */
 .lv-ljus{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+/* Safari på iPhone fyller fältet runt adressraden vitt om ett fast, genomskinligt lager når skärmens
+   underkant. Därför slutar ljuset strax ovanför och tonar ut. */
+@supports (-webkit-touch-callout:none){.lv-ljus{bottom:24px;-webkit-mask:linear-gradient(#000 calc(100% - 180px),transparent);mask:linear-gradient(#000 calc(100% - 180px),transparent)}}
 .lv-ljus.lampa{background:radial-gradient(ellipse 85% 70% at 22% 8%,transparent 35%,rgba(150,108,48,.11) 100%)}
 /* Glöden hör till sina sektioner och slutar vid sektionens kant. */
 html.levande main>.sida[data-tema=ren]{background-image:

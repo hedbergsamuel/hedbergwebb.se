@@ -47,8 +47,8 @@ html.hm-oppen .hm-ord:focus-visible,html.hm-oppen .hm-namn:focus-visible{color:v
 
 /* Meny / Stäng: orden byter plats i en smal lucka */
 .hm-knapp{height:44px}
-.hm-glid{display:block;height:1em;overflow:hidden;line-height:1}
-.hm-glid span{display:block;height:1em;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+.hm-glid{display:block;height:1.7em;overflow:hidden;line-height:1.7}
+.hm-glid span{display:block;height:1.7em;transition:transform .55s cubic-bezier(.7,0,.2,1)}
 html.hm-oppen .hm-glid span{transform:translateY(-100%)}
 
 html.hm-oppen .hm,html.hm-stanger .hm{color:var(--kram2)}
