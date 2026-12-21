@@ -105,9 +105,9 @@ html.levande .ram,html.levande .telefon{overflow:clip}
 }}
 
 /* ---------- Sidfoten ligger kvar under samma natthimmel som avslutningen, med loggan som på startsidan ---------- */
-html.levande footer.sidfot{background:transparent}
-html.levande .kontakt{overflow:visible;overflow-x:clip}
-html.levande .kontakt::before,html.levande .kontakt .himmel{bottom:calc(-1 * var(--fot,0px))}
+html.levande footer.sidfot{position:relative;isolation:isolate;margin-top:-1px;background:var(--paper)}
+html.levande footer.sidfot::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ink);opacity:var(--rutop);pointer-events:none;
+  -webkit-mask:var(--rut) 0 var(--rutstart,0px)/160px 160px repeat;mask:var(--rut) 0 var(--rutstart,0px)/160px 160px repeat}
 .sidfot{padding:clamp(48px,7vw,88px) 16px clamp(28px,4vw,44px);text-align:center;font:400 11px/1.7 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
 .sidfot-logo{display:block;margin:0 auto 18px;height:22px;width:auto;opacity:.85}
 .sidfot-rad{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin:0;padding:0;list-style:none}
@@ -120,7 +120,7 @@ html.levande .kontakt::before,html.levande .kontakt .himmel{bottom:calc(-1 * var
 /* Sektionerna överlappar en pixel, så att sidans mörka underlag aldrig lyser igenom en skarv. */
 html.levande main>.sida+.sida{margin-top:-1px}
 /* Rutnätet löper obrutet från sektion till sektion, utan dubbla linjer i skarvarna. */
-html.levande main>.sida::before{-webkit-mask-position:0 var(--rutstart,0px);mask-position:0 var(--rutstart,0px)}
+html.levande :is(main>.sida,footer.sidfot)::before{-webkit-mask-position:0 var(--rutstart,0px);mask-position:0 var(--rutstart,0px)}
 
 /* ---------- Levande bakgrund, som på startsidan ----------
    Ett ljuslager ligger fast över skärmen och följer temat på sektionen mitt på skärmen: en varm
@@ -144,6 +144,6 @@ html[data-ljus=natt] .lv-ljus.stjarnor{opacity:.6;visibility:visible;transition:
   html[data-ljus=natt] .lv-ljus.stjarnor{animation:lv-glitter2 4.6s ease-in-out infinite}
   @supports (animation-timeline:scroll()){
     @keyframes lv-rutnat{from{-webkit-mask-position:0 var(--rutstart,0px);mask-position:0 var(--rutstart,0px)}to{-webkit-mask-position:0 calc(var(--rutstart,0px) + var(--rutglid,0px));mask-position:0 calc(var(--rutstart,0px) + var(--rutglid,0px))}}
-    html.levande main>.sida::before{animation:lv-rutnat linear both;animation-timeline:scroll(root)}
+    html.levande :is(main>.sida,footer.sidfot)::before{animation:lv-rutnat linear both;animation-timeline:scroll(root)}
   }
 }

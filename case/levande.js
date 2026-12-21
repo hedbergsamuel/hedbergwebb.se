@@ -78,19 +78,10 @@
   // Rutnätet glider med 30 % av scrollningen, så att det ligger längre bak än innehållet.
   const rutnat = () => {
     rot.style.setProperty('--rutglid', Math.round((rot.scrollHeight - innerHeight) * .3) + 'px');
-    sidor.forEach(s => s.style.setProperty('--rutstart', -Math.round((s.getBoundingClientRect().top + scrollY) % 160) + 'px'));
+    [...sidor, document.querySelector('footer.sidfot')].filter(Boolean).forEach(s => s.style.setProperty('--rutstart', -Math.round((s.getBoundingClientRect().top + scrollY) % 160) + 'px'));
   };
   rutnat(); addEventListener('resize', rutnat, {passive: true}); addEventListener('load', rutnat);
   if ('ResizeObserver' in window) new ResizeObserver(rutnat).observe(document.body);
-
-  // Avslutningens himmel och rutnät fortsätter in under sidfoten.
-  const fot = document.querySelector('footer.sidfot');
-  if (natt && fot) {
-    const mat = () => natt.style.setProperty('--fot', fot.offsetHeight + 'px');
-    mat();
-    if ('ResizeObserver' in window) new ResizeObserver(mat).observe(fot);
-    else addEventListener('resize', mat, {passive: true});
-  }
 
   // Avslutningen spelas upp först när den fyller en bra bit av skärmen.
   const kontakt = document.querySelector('.kontakt');
