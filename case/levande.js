@@ -42,22 +42,36 @@
     ).join(' ');
   }
 
-  // Natten faller: när avslutningen når mitten av skärmen byter sektionen ovanför till natt,
-  // så att hela skärmen glider över utan kant. Tillbaka till sitt eget tema när man scrollar upp.
+  // Natten faller, som på startsidan: avslutningen bär först samma tema som sektionen ovanför.
+  // När den når mitten av skärmen byter alla sektioner till natt samtidigt, så att allt som syns
+  // glider över tillsammans och ingen kant uppstår. Tillbaka när man scrollar upp.
   const natt = document.querySelector('main > .kontakt');
   const ovan = natt && natt.previousElementSibling;
   if (natt && ovan && ovan.dataset.tema) {
-    const egen = ovan.dataset.tema;
-    let vantar = 0;
+    const nattTema = natt.dataset.tema;
+    const egna = sidor.map(s => s.dataset.tema);
+    const ovanTema = ovan.dataset.tema;
+    natt.dataset.tema = ovanTema;
+    let vantar = 0, nu = null;
     const kolla = () => {
       vantar = 0;
-      const tema = natt.getBoundingClientRect().top < innerHeight * .5 ? natt.dataset.tema : egen;
-      if (ovan.dataset.tema !== tema) ovan.dataset.tema = tema;
+      const ner = natt.getBoundingClientRect().top < innerHeight * .5;
+      if (ner === nu) return;
+      nu = ner;
+      rot.classList.toggle('natten', ner);
+      sidor.forEach((s, n) => { s.dataset.tema = ner ? nattTema : s === natt ? ovanTema : egna[n]; });
     };
     const fraga = () => { if (!vantar) vantar = requestAnimationFrame(kolla); };
     addEventListener('scroll', fraga, {passive: true});
     addEventListener('resize', fraga, {passive: true});
     kolla();
+  }
+
+  // Avslutningens himmel och rutnät fortsätter in under sidfoten.
+  const fot = document.querySelector('footer.sidfot');
+  if (natt && fot) {
+    const mat = () => natt.style.setProperty('--fot', fot.offsetHeight + 'px');
+    mat(); addEventListener('resize', mat, {passive: true});
   }
 
   // Avslutningen spelas upp först när den fyller en bra bit av skärmen.

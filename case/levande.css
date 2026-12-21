@@ -23,7 +23,7 @@ html[data-kant=markis] .skarv::after{-webkit-mask-position:0 0;mask-position:0 0
 .rull-dator{min-height:0}
 .rull>.rull-bana{display:block;width:100%;height:auto;max-width:none}
 .rull>.rull-topp{position:absolute;inset:0 0 auto;width:100%;height:auto;z-index:1}
-html.levande .ram,html.levande .telefon,html.levande .kontakt{overflow:clip}
+html.levande .ram,html.levande .telefon{overflow:clip}
 
 /* ---------- Avslutningen: natten faller över hela skärmen, som på hedbergwebb.se ----------
    När avslutningen når mitten av skärmen byter sektionen ovanför tema till natt. Färgerna är
@@ -34,7 +34,9 @@ html.levande .ram,html.levande .telefon,html.levande .kontakt{overflow:clip}
 @property --ink2{syntax:'<color>';inherits:true;initial-value:#4C5A7C}
 @property --graphite{syntax:'<color>';inherits:true;initial-value:#66635C}
 @property --rutop{syntax:'<number>';inherits:true;initial-value:.12}
+html.natten .skarv::after{opacity:0}
 @media (prefers-reduced-motion:no-preference){
+  html.levande .skarv::after{transition:opacity .6s ease}
   html.levande main>.sida{transition:--paper 1.2s ease,--paper2 1.2s ease,--ink 1.2s ease,--ink2 1.2s ease,--graphite 1.2s ease,--rutop 1.2s ease}
 }
 .kontakt h2 .ord{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .02em .12em;margin:-.06em -.02em -.12em}
@@ -111,3 +113,16 @@ html.levande .ram,html.levande .telefon,html.levande .kontakt{overflow:clip}
   html.levande main>.hjalte>.in{animation:lv-sjunk linear both;animation-timeline:view();animation-range:exit 8% exit 100%}
   html.levande main>.hjalte .ram img{animation:lv-dag linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
 }}
+
+/* ---------- Sidfoten ligger kvar under samma natthimmel som avslutningen, med loggan som på startsidan ---------- */
+html.levande footer.sidfot{background:transparent}
+html.levande .kontakt{overflow:visible;overflow-x:clip}
+html.levande .kontakt::before,html.levande .kontakt .himmel{bottom:calc(-1 * var(--fot,0px))}
+.sidfot{padding:clamp(48px,7vw,88px) 16px clamp(28px,4vw,44px);text-align:center;font:400 11px/1.7 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.sidfot-logo{display:block;margin:0 auto 18px;height:22px;width:auto;opacity:.85}
+.sidfot-rad{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin:0;padding:0;list-style:none}
+.sidfot-rad li{white-space:nowrap}
+.sidfot-rad li+li::before{content:"\00B7";margin:0 .9em;opacity:.7}
+.sidfot-ock{margin:10px 0 0;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.6}
+.sidfot-ock a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+@media (max-width:759px){.sidfot-rad{gap:2px 14px;max-width:22rem;margin-inline:auto}.sidfot-rad li+li::before{content:none}}
