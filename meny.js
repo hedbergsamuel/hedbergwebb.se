@@ -19,7 +19,6 @@
   hm.className='hm hm-stilla';hm.dataset.lage='topp';
   if(start)hm.style.setProperty('--hm-max','1680px');
   hm.innerHTML='<div class="hm-rad"><a class="hm-namn" href="/">Hedbergwebb</a><div class="hm-hoger">'+
-    '<a class="hm-ord hm-kontakt" href="#kontakt">Kontakt</a>'+
     '<button class="hm-ord hm-knapp" type="button" aria-expanded="false" aria-controls="hm-meny" aria-label="Meny"><span class="hm-glid"><span>Meny</span><span aria-hidden="true">Stäng</span></span></button></div></div>';
 
   var meny=d.createElement('div');
