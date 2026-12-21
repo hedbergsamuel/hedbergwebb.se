@@ -1,0 +1,125 @@
+/* Sidhuvud och meny för hela hedbergwebb.se. Samma fil på alla sidor. */
+(function(){
+  var d=document,rot=d.documentElement;
+  if(!d.querySelector||!('classList' in rot))return;
+  var stig=location.pathname.replace(/index\.html$/,'');
+  var start=stig==='/';
+  var lugn=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var KUNDER=[['/case/fast-minit/','Fast Minit'],['/case/renprodukter-bohuslan/','Renprodukter'],['/case/thai-lam-dee/','Thai Lam-Dee']];
+  var RADER=[
+    [start?'#hero':'/','Start',start],
+    ['/case/','Case',stig.indexOf('/case/')===0],
+    [start?'#om':'/#om','Om mig',false],
+    ['#kontakt','Kontakt',false]
+  ];
+  var FARG={papper:['#F6EFDF','#4C5A7C','#1B2B52'],ren:['#120E0A','#B39E7E','#E4D3B4'],skymning:['#0E1A36','#A8B2CA','#E8E1CF'],natt:['#0B1226','#A9B2C9','#EFE7D4']};
+  var STRECK='<svg class="hm-streck" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1.5 6.4 C 18 4.6, 34 7.2, 52 5.6 S 84 4.4, 98.5 5.1"/></svg>';
+
+  var hm=d.createElement('header');
+  hm.className='hm hm-stilla';hm.dataset.lage='topp';
+  if(start)hm.style.setProperty('--hm-max','1680px');
+  hm.innerHTML='<div class="hm-rad"><a class="hm-namn" href="/">Hedbergwebb</a><div class="hm-hoger">'+
+    '<a class="hm-ord hm-kontakt" href="#kontakt">Kontakt</a>'+
+    '<button class="hm-ord hm-knapp" type="button" aria-expanded="false" aria-controls="hm-meny" aria-label="Meny"><span class="hm-glid"><span>Meny</span><span aria-hidden="true">Stäng</span></span></button></div></div>';
+
+  var meny=d.createElement('div');
+  meny.className='hm-meny';meny.id='hm-meny';meny.hidden=true;
+  meny.setAttribute('role','dialog');meny.setAttribute('aria-modal','true');meny.setAttribute('aria-label','Meny');
+  if(start)meny.style.setProperty('--hm-max','1680px');
+  var lista=RADER.map(function(r,i){
+    return '<li><a href="'+r[0]+'" style="--i:'+i+'"'+(r[2]?' aria-current="page"':'')+'><span class="hm-nr" aria-hidden="true">0'+(i+1)+'</span><span class="hm-ordet">'+r[1]+STRECK+'</span></a></li>';
+  }).join('');
+  var kunder=KUNDER.map(function(k){return '<a href="'+k[0]+'"'+(stig===k[0]?' aria-current="page"':'')+'>'+k[1]+'</a>'}).join('');
+  meny.innerHTML='<nav class="hm-in" aria-label="Huvudmeny"><ol class="hm-lista">'+lista+'</ol>'+
+    '<div class="hm-fot"><div><span class="hm-etikett">Kundcase</span><div class="hm-kunder">'+kunder+'</div></div>'+
+    '<div class="hm-nas"><p class="hm-hand">Hör av dig!</p><a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a><a href="tel:+46725202993">072-520 29 93</a></div></div></nav>';
+
+  d.body.insertBefore(meny,d.body.firstChild);
+  d.body.insertBefore(hm,d.body.firstChild);
+  rot.classList.add('har-meny');
+
+  var knapp=hm.querySelector('.hm-knapp'),oppen=false,stang;
+
+  function oppna(){
+    if(oppen)return;oppen=true;clearTimeout(stang);
+    var spalt=innerWidth-rot.clientWidth;
+    meny.hidden=false;meny.scrollTop=0;
+    rot.style.overflow='hidden';if(spalt>0)rot.style.paddingRight=spalt+'px';
+    void meny.offsetWidth;
+    rot.classList.add('hm-oppen');hm.dataset.lage='syns';
+    knapp.setAttribute('aria-expanded','true');knapp.setAttribute('aria-label','Stäng menyn');
+    setTimeout(function(){var f=meny.querySelector('a[aria-current]')||meny.querySelector('a');if(oppen&&f)f.focus({preventScroll:true})},lugn?0:350);
+  }
+  function stang_(tillbaka){
+    if(!oppen)return;oppen=false;
+    rot.classList.remove('hm-oppen');
+    knapp.setAttribute('aria-expanded','false');knapp.setAttribute('aria-label','Meny');
+    stang=setTimeout(function(){meny.hidden=true;rot.style.overflow='';rot.style.paddingRight='';rull(true)},lugn?60:760);
+    if(tillbaka)knapp.focus({preventScroll:true});
+  }
+  knapp.addEventListener('click',function(){oppen?stang_(true):oppna()});
+  d.addEventListener('keydown',function(e){
+    if(!oppen)return;
+    if(e.key==='Escape'){e.preventDefault();stang_(true);return}
+    if(e.key==='Tab'){
+      var f=[knapp].concat([].slice.call(meny.querySelectorAll('a')));
+      var i=f.indexOf(d.activeElement);
+      if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}
+      else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}
+    }
+  });
+
+  /* länkar till något på samma sida: stäng först, glid sedan dit */
+  function hopp(e){
+    var a=e.target.closest('a');if(!a)return;
+    var url=new URL(a.href,location.href);
+    if(url.pathname.replace(/index\.html$/,'')!==stig||!url.hash)return;
+    var mal=d.getElementById(url.hash.slice(1));if(!mal)return;
+    e.preventDefault();
+    var bort=oppen;
+    stang_(false);
+    setTimeout(function(){
+      rot.style.overflow='';
+      mal.scrollIntoView({behavior:lugn?'auto':'smooth',block:'start'});
+      if(history.replaceState)history.replaceState(null,'',url.hash==='#hero'?stig:url.hash);
+    },bort?(lugn?60:420):0);
+  }
+  meny.addEventListener('click',hopp);
+  hm.addEventListener('click',function(e){if(!e.target.closest('.hm-knapp'))hopp(e)});
+
+  /* färgen följer sektionen under sidhuvudet */
+  function tema(){
+    var y=Math.min(hm.offsetHeight/2,40),x=innerWidth/2,el=d.elementsFromPoint?d.elementsFromPoint(x,y):[];
+    for(var i=0;i<el.length;i++){
+      if(hm.contains(el[i]))continue;
+      var t=el[i].closest('[data-tema]');
+      if(t&&t!==rot&&FARG[t.getAttribute('data-tema')])return t.getAttribute('data-tema');
+    }
+    return 'papper';
+  }
+  var sist=-1;
+  function farg(){
+    var t=tema();if(t===sist)return;sist=t;
+    var f=FARG[t];hm.style.setProperty('--hm-bg',f[0]);hm.style.setProperty('--hm-fg',f[1]);hm.style.setProperty('--hm-hi',f[2]);
+  }
+
+  /* högst upp följer sidhuvudet med sidan; nedåt gömmer det sig, uppåt kommer det tillbaka */
+  var forra=scrollY,ram=0;
+  function rull(tvinga){
+    ram=0;if(oppen)return;
+    var y=Math.max(0,scrollY),h=hm.offsetHeight,l=hm.dataset.lage,ny=l;
+    if(y<=2)ny='topp';
+    else if(y>forra+3)ny=l==='topp'?'topp':'gomd';
+    else if(y<forra-3)ny=y<h&&l!=='syns'?'topp':'syns';
+    if(ny==='topp')hm.style.setProperty('--dy',(-Math.min(y,h+30))+'px');else hm.style.removeProperty('--dy');
+    if(ny!==l)hm.dataset.lage=ny;
+    if(tvinga===true||Math.abs(y-forra)>3)forra=y;
+    farg();
+  }
+  addEventListener('scroll',function(){if(!ram)ram=requestAnimationFrame(rull)},{passive:true});
+  addEventListener('resize',function(){sist=-1;rull(true)});
+  addEventListener('load',function(){sist=-1;rull(true)});
+  rull(true);
+  requestAnimationFrame(function(){requestAnimationFrame(function(){hm.classList.remove('hm-stilla')})});
+})();

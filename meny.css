@@ -1,0 +1,130 @@
+/* ================= Sidhuvud och meny =================
+   Samma språk som resten av sajten: små mono-versaler, stora Archivo-ord,
+   handritat rutpapper och ett blyertsstreck under den sida man är på.
+   Sidhuvudet har ingen egen list: högst upp följer det med sidan, längre ner
+   glider det fram i samma färg som sektionen under, med en mjuk kant. */
+
+.hm{
+  --hm-g:var(--g,clamp(16px,4vw,56px));
+  --hm-h:clamp(56px,8vh,80px);
+  --hm-bg:#F6EFDF;--hm-fg:#4C5A7C;--hm-hi:#1B2B52;
+  --kram:#EFE7D4;--kram2:#A9B2C9;--natt:#0B1226;
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  color:var(--hm-fg);
+  transform:translate3d(0,var(--dy,0px),0);
+  transition:transform .5s cubic-bezier(.2,.75,.2,1),color .5s ease;
+  pointer-events:none;
+}
+.hm::before{
+  content:"";position:absolute;inset:0 0 -28px;z-index:-1;pointer-events:none;
+  background-color:var(--hm-bg);opacity:0;
+  -webkit-mask:linear-gradient(#000 calc(100% - 28px),transparent);mask:linear-gradient(#000 calc(100% - 28px),transparent);
+  transition:opacity .4s ease,background-color .5s ease;
+}
+.hm[data-lage="topp"]{transition:color .5s ease}
+.hm.hm-stilla,.hm.hm-stilla::before{transition:none}
+.hm[data-lage="syns"]::before{opacity:1}
+.hm[data-lage="gomd"]{transform:translate3d(0,calc(-100% - 30px),0)}
+
+.hm-rad{
+  width:min(100% - 2*var(--hm-g),var(--hm-max,1120px));margin:0 auto;
+  height:var(--hm-h);display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.hm-ord,.hm-namn{
+  pointer-events:auto;
+  font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;
+  min-height:44px;display:inline-flex;align-items:center;
+  transition:color .25s ease,opacity .35s ease;
+}
+.hm-ord:hover,.hm-namn:hover,.hm-ord:focus-visible,.hm-namn:focus-visible{color:var(--hm-hi)}
+.hm-namn{opacity:0;visibility:hidden;transition:color .25s ease,opacity .35s ease,visibility 0s .35s}
+.hm[data-lage="syns"] .hm-namn,html.hm-oppen .hm-namn{opacity:1;visibility:visible;transition:color .25s ease,opacity .35s ease}
+.hm-hoger{display:flex;align-items:center;gap:clamp(20px,3vw,36px)}
+.hm-kontakt{display:none}
+@media (min-width:700px){.hm-kontakt{display:inline-flex}}
+
+/* Meny / Stäng: orden byter plats i en smal lucka */
+.hm-knapp{height:44px}
+.hm-glid{display:block;height:1em;overflow:hidden;line-height:1}
+.hm-glid span{display:block;height:1em;transition:transform .55s cubic-bezier(.7,0,.2,1)}
+html.hm-oppen .hm-glid span{transform:translateY(-100%)}
+
+html.hm-oppen .hm{color:var(--kram2);--hm-hi:var(--kram)}
+html.hm-oppen .hm::before{opacity:0}
+
+/* ================= Själva menyn ================= */
+.hm-meny{
+  position:fixed;inset:0;z-index:90;color:var(--kram,#EFE7D4);
+  background:#0B1226;isolation:isolate;
+  clip-path:inset(0 0 100% 0);
+  transition:clip-path .75s cubic-bezier(.76,0,.24,1);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.hm-meny[hidden]{display:none}
+html.hm-oppen .hm-meny{clip-path:inset(0 0 0 0)}
+/* rutpapperet, i ljusare marin, som i Hej!-delen */
+.hm-meny::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#1B2750;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%3E%3Cpath%20d%3D%22M20%200%20Q20.9%2070%2020%20160%22/%3E%3Cpath%20d%3D%22M60%200%20Q59.2%2090%2060%20160%22/%3E%3Cpath%20d%3D%22M100%200%20Q100.7%2050%20100%20160%22/%3E%3Cpath%20d%3D%22M140%200%20Q139.3%20110%20140%20160%22/%3E%3Cpath%20d%3D%22M0%2020%20Q80%2020.8%20160%2020%22/%3E%3Cpath%20d%3D%22M0%2060%20Q70%2059.3%20160%2060%22/%3E%3Cpath%20d%3D%22M0%20100%20Q90%20100.8%20160%20100%22/%3E%3Cpath%20d%3D%22M0%20140%20Q60%20139.4%20160%20140%22/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px repeat;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%220.7%22%3E%3Cpath%20d%3D%22M20%200%20Q20.9%2070%2020%20160%22/%3E%3Cpath%20d%3D%22M60%200%20Q59.2%2090%2060%20160%22/%3E%3Cpath%20d%3D%22M100%200%20Q100.7%2050%20100%20160%22/%3E%3Cpath%20d%3D%22M140%200%20Q139.3%20110%20140%20160%22/%3E%3Cpath%20d%3D%22M0%2020%20Q80%2020.8%20160%2020%22/%3E%3Cpath%20d%3D%22M0%2060%20Q70%2059.3%20160%2060%22/%3E%3Cpath%20d%3D%22M0%20100%20Q90%20100.8%20160%20100%22/%3E%3Cpath%20d%3D%22M0%20140%20Q60%20139.4%20160%20140%22/%3E%3C/g%3E%3C/svg%3E") 0 0/160px 160px repeat;
+}
+.hm-in{
+  width:min(100% - 2*var(--hm-g,clamp(16px,4vw,56px)),var(--hm-max,1120px));margin:0 auto;
+  min-height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(40px,7vh,80px);
+  padding:calc(clamp(56px,8vh,80px) + clamp(16px,5vh,56px)) 0 clamp(28px,5vh,48px);box-sizing:border-box;
+}
+.hm-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.hm-lista li{overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em}
+.hm-lista a{
+  display:inline-flex;align-items:flex-start;gap:clamp(12px,1.6vw,22px);
+  color:inherit;text-decoration:none;
+  font:800 min(clamp(52px,17vw,136px),12vh)/.95 'Archivo',system-ui,sans-serif;font-stretch:100%;letter-spacing:-.025em;
+  transform:translateY(110%);
+  transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .35s ease;
+  transition-delay:calc(.12s + var(--i,0)*.06s),0s;
+}
+html.hm-oppen .hm-lista a{transform:translateY(0)}
+.hm-nr{font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;color:var(--kram2,#A9B2C9);padding-top:.5em}
+.hm-ordet{position:relative;white-space:nowrap}
+/* blyertsstrecket, samma som under "småföretag" */
+.hm-streck{position:absolute;left:-.02em;bottom:-.1em;width:calc(100% + .06em);height:.16em;overflow:visible;pointer-events:none}
+.hm-streck path{fill:none;stroke:#D8CBAE;stroke-opacity:.9;stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hm-streck{clip-path:inset(-50% 100% -50% 0);transition:clip-path .6s cubic-bezier(.55,.1,.35,1)}
+html.hm-oppen .hm-lista a[aria-current] .hm-streck{clip-path:inset(-50% 0 -50% 0);transition-delay:.75s}
+@media (hover:hover){
+  .hm-lista:hover a{opacity:.38}
+  .hm-lista a:hover,.hm-lista a:focus-visible{opacity:1}
+  .hm-lista a:hover .hm-streck,.hm-lista a:focus-visible .hm-streck{clip-path:inset(-50% 0 -50% 0);transition-delay:0s}
+}
+.hm-lista a:focus-visible{outline:none}
+.hm-lista a:focus-visible .hm-streck{clip-path:inset(-50% 0 -50% 0)}
+
+/* foten: kunderna och hur man når mig */
+.hm-fot{display:grid;gap:28px 48px;align-items:end;
+  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.hm-oppen .hm-fot{opacity:1;transform:none;transition-delay:.5s}
+@media (min-width:760px){.hm-fot{grid-template-columns:1fr auto}}
+.hm-etikett{display:block;margin-bottom:10px;font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--kram2,#A9B2C9);opacity:.7}
+.hm-kunder{display:flex;flex-wrap:wrap;gap:0 22px}
+@media (max-width:759px){.hm-kunder{gap:0 16px}.hm-kunder a{letter-spacing:.09em}}
+.hm-kunder a,.hm-nas a{
+  font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--kram2,#A9B2C9);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:color .25s}
+.hm-kunder a:hover,.hm-nas a:hover,.hm-kunder a:focus-visible,.hm-nas a:focus-visible,.hm-kunder a[aria-current]{color:var(--kram,#EFE7D4)}
+.hm-kunder a[aria-current]{text-decoration:underline;text-decoration-color:#D8CBAE;text-underline-offset:6px;text-decoration-thickness:1px}
+.hm-nas{display:flex;flex-direction:column;align-items:flex-start}
+@media (min-width:760px){.hm-nas{align-items:flex-end;text-align:right}}
+.hm-nas a{text-transform:none;letter-spacing:.02em;font-size:14px}
+.hm-hand{font:600 clamp(24px,3vw,30px)/1 'Caveat',cursive;color:#D8CBAE;transform:rotate(-3deg);margin:0 0 6px}
+
+/* sidans egna kontaktlänk uppe till höger ersätts av sidhuvudets */
+html.har-meny .h3-topp .h3-kontaktord[href="#kontakt"]{visibility:hidden}
+html.har-meny .tkontakt,html.har-meny .topp>a[href="#kontakt"]{display:none}
+html.har-meny .toppr,html.har-meny .in>.topp{padding-right:clamp(64px,14vw,170px)}
+
+@media (prefers-reduced-motion:reduce){
+  .hm,.hm-meny,.hm-lista a,.hm-fot,.hm-glid span{transition-duration:.01s!important;transition-delay:0s!important}
+  .hm-meny{clip-path:none;opacity:0;transition:opacity .2s!important}
+  html.hm-oppen .hm-meny{opacity:1}
+}
