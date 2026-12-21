@@ -365,7 +365,6 @@ figure,blockquote{margin:0}
 .sok .in{display:grid;align-items:center;gap:clamp(36px,6vw,84px);padding-top:clamp(68px,9vw,120px);border-top:1px solid #1b2b5238}
 .sok h2{font-size:clamp(36px,9vw,64px);max-width:14ch}
 .sok p{max-width:39ch}
-.original{display:inline-block;padding:12px 0;font-weight:650;text-underline-offset:5px}
 .exempel{width:100%;max-width:510px;margin:auto}
 .exempel .sokruta{width:100%;font-size:clamp(14px,4.2vw,22px);margin-bottom:24px}
 .traff{padding-inline:6px}
@@ -373,8 +372,9 @@ figure,blockquote{margin:0}
 .traff a{display:block;max-width:22ch;font-size:clamp(22px,6vw,30px);font-weight:650;line-height:1.14;margin:8px 0 12px;text-decoration:none}
 .traff a:hover{text-decoration:underline}
 .traff p{font-size:clamp(16px,1.4vw,18px);color:var(--ink2)}
-.exempel figcaption{display:flex;align-items:end;justify-content:center;gap:12px;font:600 clamp(24px,6vw,32px)/1 Caveat,cursive;transform:rotate(-4deg)}
-.exempel figcaption svg{width:20%;max-width:78px;margin-bottom:8px}
+.exempel figcaption{display:flex;align-items:center;gap:clamp(16px,4vw,25px);margin:28px 0 0 6px;font:600 clamp(21px,5.8vw,29px)/1.07 Caveat,cursive;transform:rotate(-3deg)}
+.placering{position:relative;flex:none;display:grid;place-items:center;width:2em;height:1.55em;font:700 clamp(38px,10vw,54px)/1 Caveat,cursive}
+.placering svg{position:absolute;inset:0;width:100%;height:100%}
 .resultat{display:grid;place-items:center;min-height:90svh;padding-block:clamp(84px,12svh,148px);text-align:center}
 .resultat .in{width:100%;min-width:0}
 .resultat h2{font-size:clamp(24px,6.1vw,48px);line-height:1.13;max-width:21ch;margin:0 auto 24px;font-stretch:104%}
@@ -476,7 +476,7 @@ figure,blockquote{margin:0}
 <p>Jag berättade om det i klätterklubben, och sedan har klättrare kommit in till butiken med sina skor.</p>
 <p>Jag gjorde också en egen sida om omsulning på fastminit.se, så att klättrare som söker kan hitta dit även långt från Uddevalla.</p>
 <p>Under tre månader visades just den sidan <strong>410 gånger</strong> i Google Sök och fick <strong>10 klick</strong>.</p>
-<p class="period">Google Search Console · 20 sep–19 dec 2026</p>
+<p class="period">Google Search Console</p>
 </div>
 </div>
 <figure class="fm-skarm" data-staged="bild">
@@ -493,8 +493,7 @@ figure,blockquote{margin:0}
 <div class="in">
   <div>
     <h2 id="hittar">Men hittar folk <span class="u">dit?</span></h2>
-    <p>Den 21 december 2026 sökte jag på ”skomakare bohuslän”. På skärmbilden ligger Fast Minit först bland webbträffarna under kartan, före Eniro.</p>
-    <a class="original" href="/bilder/fastminit-sok-2026-12-21.jpg" target="_blank" rel="noopener">Se skärmbilden från Google <span aria-hidden="true">↗</span></a>
+    <p>Den 21 december 2026 sökte jag på ”skomakare bohuslän”. Direkt under kartan kom Fast Minit upp som första webbträff, före Eniro.</p>
   </div>
   <figure class="exempel" aria-label="Illustration av sökningen den 21 december 2026">
     <div class="sokruta" ><svg class="teckn" aria-hidden="true" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare bohuslän</span></div>
@@ -503,7 +502,10 @@ figure,blockquote{margin:0}
       <a href="https://fastminit.se/">Fast Minit – Skomakare i Uddevalla</a>
       <p>Skomakare i Uddevalla på Torp Köpcentrum. Vi lagar skor, väskor, klockor och nycklar – och sular om klätterskor för dig som klättrar i Bohuslän.</p>
     </div>
-    <figcaption><svg class="teckn" aria-hidden="true" viewBox="0 0 86 55"><path pathLength="1" d="M81 47 Q16 52 11 6 M4 22 L11 5 26 17"/></svg>Här är Fast Minit!</figcaption>
+    <figcaption>
+      <strong class="placering">1:a<svg class="teckn" aria-hidden="true" viewBox="0 0 100 76"><path pathLength="1" d="M75 9 C42 -3 2 17 4 43 S52 82 85 60 C111 40 95 5 61 5 Q35 5 19 18"/></svg></strong>
+      <span>bland webbträffarna<br>under kartan</span>
+    </figcaption>
   </figure>
 </div>
 </section>
@@ -511,7 +513,7 @@ figure,blockquote{margin:0}
 <div class="in">
   <h2 id="antal"><span class="tal"><span aria-hidden="true" id="raknare">2 373</span><span class="sr">2 373</span></span> gånger visades fastminit.se i Googles sökresultat.</h2>
   <p>Det ledde till <strong class="u">271 klick</strong> till hemsidan.</p>
-  <p class="period">Google Search Console<br>20 september–19 december 2026</p>
+  <p class="period">Google Search Console · Tre månader</p>
   <details>
     <summary>Se fler sökresultat</summary>
     <div class="lapp" data-tema="papper">
@@ -524,13 +526,13 @@ figure,blockquote{margin:0}
           <tr><th scope="row">skomakare uddevalla</th><td>2,11</td></tr>
         </tbody>
       </table>
-      <p>Placeringarna är genomsnitt för hela perioden. En enskild sökning kan ge ett annat resultat.</p>
+      <p>Placeringarna är genomsnitt för tre månader. En enskild sökning kan ge ett annat resultat.</p>
     </div>
   </details>
   <div class="statistik">
     <h3>Vad har man för nytta av siffrorna?</h3>
-    <p>Jag hjälper också mina kunder att installera statistikverktyg. Då kan vi se vad folk faktiskt googlar för att hitta till hemsidan.</p>
-    <p>Ta klätterskorna till exempel. Om många ser sidan på Google men få klickar, skulle jag börja med att kika på rubriken. Förstår man direkt att man kan lämna in sina skor för omsulning?</p>
+    <p>Det är lätt att ha åsikter om vad som gör en hemsida bra. Jag tycker det är roligare att ta reda på det.</p>
+    <p>Därför hjälper jag också mina kunder att installera statistikverktyg. Då kan vi se hur besökarna hittar dit, vad de gör på sidan och om förändringarna vi gör faktiskt ger resultat.</p>
   </div>
 </div>
 </section>
