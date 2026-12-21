@@ -12,6 +12,7 @@
     if (fore && fore !== farg) {
       sida.classList.add('skarv');
       sida.style.setProperty('--fore', fore);
+      sida.style.setProperty('--egen', farg);
     }
     fore = farg;
   });

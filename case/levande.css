@@ -6,8 +6,8 @@
 html.levande{background:linear-gradient(var(--topp,#F6EFDF) 50%,#0B1226 50%)}
 html.levande body{background:transparent}
 .skarv::after{content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
-  height:clamp(64px,11svh,128px);
-  background:linear-gradient(var(--fore),color-mix(in srgb,var(--fore) 62%,transparent) 28%,color-mix(in srgb,var(--fore) 22%,transparent) 62%,transparent)}
+  height:clamp(72px,12svh,140px);
+  background:linear-gradient(in oklab,var(--fore),color-mix(in oklab,color-mix(in oklab,var(--fore),var(--egen)) 84%,#E8A04E) 46%,color-mix(in oklab,var(--egen) 70%,transparent) 78%,transparent)}
 
 /* ---------- Avslutningen: signatur och teckning ---------- */
 .halsning{grid-column:1;margin:clamp(4px,1.5svh,14px) 0 0;text-align:center;
@@ -19,6 +19,9 @@ html.levande body{background:transparent}
 .kontakt h2 .ord>span{display:inline-block}
 
 @media (prefers-reduced-motion:no-preference){
+  /* Thai Lam-Dee: öppetskylten tänds med ett par blink, som en lysskylt. */
+  @keyframes lv-neon{0%{opacity:0}6%{opacity:1}10%{opacity:.25}16%{opacity:1}21%{opacity:.45}30%,100%{opacity:1;filter:drop-shadow(0 0 6px #ffb45c) drop-shadow(0 0 18px #ff9a3c88)}}
+  html.levande .oppet .ritad.skylt text{animation:lv-neon 1.8s .9s both}
   @keyframes lv-fram{from{opacity:0;translate:0 28px;scale:.975}}
   @keyframes lv-streck{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   @keyframes lv-penna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -73,15 +76,19 @@ html.levande body{background:transparent}
   @keyframes lv-dag{from{scale:1.12}to{translate:0 4%;scale:1.12}}
 
   /* Rubriker och text i kapitlen. */
-  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat) h2{animation:lv-fokus linear both;animation-timeline:view();animation-range:entry 4% cover 30%}
-  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat) :is(p,.etikett,.butikslank,.menylank,.fm-ga,dl,h3):not(.lapp *):not(figure *){animation:lv-text linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat):not(.fraga) h2{animation:lv-fokus linear both;animation-timeline:view();animation-range:entry 4% cover 24%}
+  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat) :is(p,.etikett,.butikslank,.menylank,.fm-ga,dl,h3):not(.lapp *):not(figure *){animation:lv-text linear both;animation-timeline:view();animation-range:entry 0% cover 12%}
 
   /* Bilder, lappar och skärmar lyfts upp ur papperet. */
-  html.levande main>.sida:not(.hjalte) :is(.visning,.sortiment,.fm-skarm,.exempel,.kalender,.vecka,.citat,.fm-citat,.sula,.lapp,.foto){animation:lv-lyft linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  html.levande main>.sida:not(.hjalte) :is(.visning,.sortiment,.fm-skarm,.exempel,.kalender,.vecka:not(ul),.citat,.fm-citat,.sula,.lapp,.foto){animation:lv-lyft linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
   html.levande main>.sida:not(.hjalte) .lapp::before{animation:lv-tejp linear both;animation-timeline:view();animation-range:entry 22% cover 36%}
 
   /* Telefonen svävar en aning framför datorskärmen. */
   html.levande .telefon{animation:lv-svav linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+
+  /* Renprodukter: skylten gungar på sin spik när man scrollar förbi. */
+  @keyframes lv-gunga{from{rotate:5deg}50%{rotate:-3deg}to{rotate:2deg}}
+  html.levande :is(.kapitel,.fraga) .skylt:not(svg){transform-origin:17% 3%;animation:lv-gunga linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
 
   /* Toppen sjunker undan när nästa sida glider över den. */
   html.levande main>.hjalte>.in{animation:lv-sjunk linear both;animation-timeline:view();animation-range:exit 8% exit 100%}
