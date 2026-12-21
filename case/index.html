@@ -233,9 +233,6 @@ p{margin:0 0 16px;max-width:64ch;font-size:clamp(18px,1.6vw,21px);line-height:1.
   .klank a{align-items:center;font-size:clamp(18px,6vw,32px)}
 }
 
-.kontakt .tillbaka{position:absolute;bottom:2svh;margin:0;font:400 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
-.tillbaka a{display:inline-block;padding:15px;text-decoration:none}
-.tillbaka a:hover{text-decoration:underline}
 
 .klank a:hover svg{transform:scaleX(1.035)}
 .klank svg{transition:transform .35s ease}
@@ -271,7 +268,7 @@ footer a{color:inherit}
 .fh h1{max-width:17ch;margin-top:clamp(32px,5vw,72px);font-size:clamp(36px,6.2vw,88px);line-height:1.02;letter-spacing:-.025em}
 .fh .ingress{margin-top:clamp(24px,3.4vw,48px);max-width:36ch;color:var(--ink2);text-wrap:pretty}
 
-.fraga{overflow:hidden;padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+.fraga{overflow:hidden;padding-top:clamp(64px,9vw,128px);padding-bottom:clamp(64px,9vw,128px)}
 .fraga h2{max-width:18ch;margin:0;font-size:clamp(28px,4.6vw,62px);line-height:1.04;letter-spacing:-.02em}
 .fraga h2 a{color:inherit;text-decoration:none}
 .fraga h2 a::after{content:"";position:absolute;inset:0;z-index:3}
@@ -349,8 +346,8 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
   .topp a{letter-spacing:.08em}
   .fh h1{font-size:clamp(32px,9.8vw,60px);line-height:1.07}
   .fh .ingress{margin-top:32px}
-  .fh,.fraga{padding-bottom:clamp(72px,12vw,98px)}
-  .fraga{padding-top:clamp(64px,12vw,96px)}
+  .fh{padding-bottom:clamp(72px,12vw,98px)}
+  .fraga,.fraga+.fraga+.fraga+.sida{padding-top:clamp(96px,28vw,128px);padding-bottom:clamp(96px,28vw,128px)}
   .fraga h2{font-size:clamp(28px,8.5vw,46px);line-height:1.09}
   .fraga .lapp{margin-top:42px}
   .sokruta,.skylt,.stjarnor{margin:0 0 32px}
@@ -472,7 +469,6 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
   </div>
   
 </div>
-<p class="tillbaka"><a href="/">← Till startsidan</a></p>
 </section>
 </main>
 <footer class="sidfot" data-tema="natt" aria-label="Företagsuppgifter"><img class="sidfot-logo" src="/logo/hedbergwebb-mork.svg" alt="Hedbergwebb" width="101" height="22" loading="lazy" decoding="async"><ul class="sidfot-rad"><li>Samuel Hedberg</li><li>Enskild firma</li><li>Godkänd för F-skatt</li></ul><p class="sidfot-ock">Jag driver också <a href="https://knivverket.se/">Knivverket</a>.</p></footer>
