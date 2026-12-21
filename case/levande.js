@@ -12,7 +12,7 @@
   let fore = null;
   sidor.forEach(sida => {
     const farg = getComputedStyle(sida).backgroundColor;
-    if (fore && fore !== farg) {
+    if (fore && fore !== farg && !sida.classList.contains('kontakt')) {
       sida.classList.add('skarv');
       sida.style.setProperty('--fore', fore);
       sida.style.setProperty('--egen', farg);
@@ -40,6 +40,24 @@
     rubrik.innerHTML = ord.map((o, n) =>
       '<span class="ord" aria-hidden="true"><span style="--n:' + n + '">' + o + '</span></span>'
     ).join(' ');
+  }
+
+  // Natten faller: när avslutningen når mitten av skärmen byter sektionen ovanför till natt,
+  // så att hela skärmen glider över utan kant. Tillbaka till sitt eget tema när man scrollar upp.
+  const natt = document.querySelector('main > .kontakt');
+  const ovan = natt && natt.previousElementSibling;
+  if (natt && ovan && ovan.dataset.tema) {
+    const egen = ovan.dataset.tema;
+    let vantar = 0;
+    const kolla = () => {
+      vantar = 0;
+      const tema = natt.getBoundingClientRect().top < innerHeight * .5 ? natt.dataset.tema : egen;
+      if (ovan.dataset.tema !== tema) ovan.dataset.tema = tema;
+    };
+    const fraga = () => { if (!vantar) vantar = requestAnimationFrame(kolla); };
+    addEventListener('scroll', fraga, {passive: true});
+    addEventListener('resize', fraga, {passive: true});
+    kolla();
   }
 
   // Avslutningen spelas upp först när den fyller en bra bit av skärmen.
