@@ -368,6 +368,17 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
   .fh .u::after,.ritad .u::after{animation:streck .65s .25s ease-out both}
   @keyframes streck{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 }
+.sokruta .etta{width:32%;margin:8px auto 0;transform:rotate(-6deg)}
+.sokruta{font-size:clamp(13px,4vw,19px)}
+.teckn text{font:700 45px Caveat,cursive;fill:currentColor;filter:none}
+.skylt text{font-size:48px}
+.stjarnor .teckn{color:#f2c27a}
+.stjarnor .teckn path{stroke-width:3}
+@media(min-width:900px){.sokruta{font-size:clamp(13px,1.42vw,19px)}}
+@media(prefers-reduced-motion:no-preference){
+ .ritad .etta text{animation:fram .55s 1.55s backwards}
+ .ritad .stjarnor text{animation:fram .6s .6s backwards}
+}
 </style>
 </head>
 <body>
@@ -383,33 +394,34 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 </header>
 <section class="sida fraga v1" data-tema="papper" aria-labelledby="f-fast-minit" data-staged="case-fast-minit">
 <div class="in">
-<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>sula om klätterskor</span></div>
+<div class="sokruta" aria-hidden="true"><div style="position:relative"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare bohuslän</span></div>
+<svg class="etta teckn" viewBox="0 0 116 78"><path pathLength="1" style="--i:11" d="M89 9C31 -6 2 26 10 51S87 80 105 45Q121 11 61 6Q35 6 22 17"/><text x="54" y="52" text-anchor="middle">1:a</text></svg></div>
 <h2 id="f-fast-minit"><a href="/case/fast-minit/">Hur når jag kunder som inte vet att jag <span class="u">finns</span>?<span class="sr"> – kundcase Fast Minit</span></a></h2>
 <div class="lapp" style="--r:-1.2deg">
 <p class="ml">Fast Minit · skomakare · Torp, Uddevalla</p>
-<p class="svar">Jag gjorde en Google-profil och en hemsida åt Fast Minit. Sedan fick omsulning av klätterskor en egen sida.</p>
+<p class="svar">Jag byggde en hemsida åt Hassan på Torp. När jag sökte på ”skomakare bohuslän” kom Fast Minit först bland webbträffarna.</p>
 <p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
 </section>
 <section class="sida fraga v2" data-tema="ren" aria-labelledby="f-renprodukter" data-staged="case-renprodukter">
 <div class="in">
-<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" style="--i:0" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" style="--i:1" cx="54" cy="60" r="6"/><path pathLength="1" style="--i:2" d="M54 60 C 24 44, 8 14, 34 3"/><path pathLength="1" style="--i:3" d="M84 44 C 110 41, 140 47, 170 43"/><path pathLength="1" style="--i:4" d="M84 62 C 106 60, 130 64, 152 61"/><path pathLength="1" style="--i:5" d="M84 80 C 110 78, 140 83, 166 79"/></svg></div>
+<div class="skylt" aria-hidden="true"><svg class="teckn" viewBox="0 0 200 120"><path pathLength="1" style="--i:0" d="M22 60 L54 14 H182 Q192 14 192 24 V96 Q192 106 182 106 H54 Z"/><circle pathLength="1" style="--i:1" cx="54" cy="60" r="6"/><path pathLength="1" style="--i:2" d="M54 60 C 24 44, 8 14, 34 3"/><text x="124" y="77" text-anchor="middle"><tspan id="andel">47</tspan> %</text></svg></div>
 <h2 id="f-renprodukter"><a href="/case/renprodukter-bohuslan/">Behöver en butik en hemsida när den redan har <span class="u">Facebook</span>?<span class="sr"> – kundcase Renprodukter i Bohuslän</span></a></h2>
 <div class="lapp" style="--r:1deg">
 <p class="ml">Renprodukter i Bohuslän · butik · Bokenäset, Uddevalla</p>
-<p class="svar">För Renprodukter blev svaret ja. Jag samlade sortimentet, öppettiderna och vägen till butiken på en sida.</p>
+<p class="svar">För Renprodukter blev svaret ja. Nästan hälften av besöken på hemsidan kom från obetalda sökresultat.</p>
 <p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
 </section>
 <section class="sida fraga v3" data-tema="skymning" aria-labelledby="f-thai-lam-dee" data-staged="case-thai-lam-dee">
 <div class="in">
-<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 300 130"><path pathLength="1" style="--i:0" d="M34.0 6.0 L40.5 23.1 L58.7 24.0 L44.5 35.4 L49.3 53.0 L34.0 43.0 L18.7 53.0 L23.5 35.4 L9.3 24.0 L27.5 23.1 Z"/> <path pathLength="1" style="--i:1" d="M92.0 6.0 L98.5 23.1 L116.7 24.0 L102.5 35.4 L107.3 53.0 L92.0 43.0 L76.7 53.0 L81.5 35.4 L67.3 24.0 L85.5 23.1 Z"/> <path pathLength="1" style="--i:2" d="M150.0 6.0 L156.5 23.1 L174.7 24.0 L160.5 35.4 L165.3 53.0 L150.0 43.0 L134.7 53.0 L139.5 35.4 L125.3 24.0 L143.5 23.1 Z"/> <path pathLength="1" style="--i:3" d="M208.0 6.0 L214.5 23.1 L232.7 24.0 L218.5 35.4 L223.3 53.0 L208.0 43.0 L192.7 53.0 L197.5 35.4 L183.3 24.0 L201.5 23.1 Z"/> <path pathLength="1" style="--i:4" d="M266.0 6.0 L272.5 23.1 L290.7 24.0 L276.5 35.4 L281.3 53.0 L266.0 43.0 L250.7 53.0 L255.5 35.4 L241.3 24.0 L259.5 23.1 Z"/><path pathLength="1" style="--i:5" d="M150 72 C 138 92, 166 104, 150 124 M137 113 L150 126 L164 112"/></svg></div>
+<div class="stjarnor" aria-hidden="true"><svg class="teckn" viewBox="0 0 296 125"><text x="34" y="50" transform="rotate(-7 34 50)">+105 %</text><path pathLength="1" d="M8 102.54 L13 101.6 L18 98.78 L23 95.96000000000001 L28 96.9 L33 95.02000000000001 L38 79.98 L43 79.98 L48 79.04 L53 78.10000000000001 L58 77.16000000000001 L63 73.4 L68 73.4 L73 71.52000000000001 L78 72.46000000000001 L83 70.58 L88 69.64 L93 68.7 L98 68.7 L103 61.18000000000001 L108 60.24000000000001 L113 59.30000000000001 L118 59.30000000000001 L123 51.78 L128 48.96000000000001 L133 48.02000000000001 L138 49.900000000000006 L143 48.96000000000001 L148 47.08000000000001 L153 46.14 L158 46.14 L163 42.38000000000001 L168 39.56 L173 34.860000000000014 L178 45.2 L183 46.14 L188 46.14 L193 45.2 L198 43.32000000000001 L203 45.2 L208 40.5 L213 38.620000000000005 L218 38.620000000000005 L223 37.68000000000001 L228 40.5 L233 37.68000000000001 L238 36.74000000000001 L243 33.92 L248 32.980000000000004 L253 31.10000000000001 L258 31.10000000000001 L263 37.68000000000001 L268 38.620000000000005 L273 38.620000000000005 L278 40.5 L283 44.260000000000005"/><circle pathLength="1" style="--i:5" cx="283" cy="44.26" r="5"/></svg></div>
 <h2 id="f-thai-lam-dee"><a href="/case/thai-lam-dee/">Bra recensioner på Google – vad lägger en <span class="u">hemsida</span> till?<span class="sr"> – kundcase Thai Lam-Dee</span></a></h2>
 <div class="lapp" style="--r:-.6deg">
 <p class="ml">Thai Lam-Dee · foodtruck · Rotviksbro, Uddevalla</p>
-<p class="svar">Jag byggde en sida där gästerna kan läsa menyn, se priserna och hitta öppettiderna direkt i mobilen.</p>
+<p class="svar">Jag byggde en sida där du kan kika på menyn innan du står vid luckan. Klicken från Google ökade med 105 %.</p>
 <p class="inb" aria-hidden="true">Läs hela caset <span>→</span></p>
 </div>
 </div>
@@ -465,7 +477,15 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
 <script>
-(function(){var s=document.querySelectorAll(".fraga, .racker, .kontakt");function go(e){e.classList.add("ritad")}
+(function(){var s=document.querySelectorAll(".fraga, .racker, .kontakt");function go(e){
+if(e.classList.contains('ritad'))return;
+e.classList.add('ritad');
+if(e.classList.contains('v2') && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const t=performance.now();
+ function steg(n){let a=Math.min(1,Math.max(0,(n-t)/1300));document.getElementById('andel').textContent=Math.round(47*(1-(1-a)**3));if(a<1)requestAnimationFrame(steg)}
+ requestAnimationFrame(steg);
+}
+}
 function all(){for(var i=0;i<s.length;i++)go(s[i])}
 if(!("IntersectionObserver" in window)){all();return}
 var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){go(x.target);o.unobserve(x.target)}})},{rootMargin:"0px 0px -18% 0px",threshold:0});
