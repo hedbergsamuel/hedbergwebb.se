@@ -384,18 +384,6 @@ figure,blockquote{margin:0}
 .resultat .statistik{max-width:42ch;margin:clamp(44px,7vw,80px) auto 0;color:var(--ink2)}
 .statistik h3{margin:0 auto 16px;font-size:clamp(23px,5.8vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance}
 .statistik p+p{margin-top:16px}
-.resultat details{max-width:530px;margin:18px auto 0}
-.resultat summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
-.resultat summary::-webkit-details-marker{display:none}
-.resultat summary::after{content:"+";font:400 24px/1 "IBM Plex Mono",monospace}
-.resultat details[open] summary::after{content:"−"}
-.resultat .lapp{text-align:left;color:var(--ink);margin-top:32px;padding:clamp(18px,5vw,36px)}
-.resultat table{border-collapse:collapse;width:100%;font-size:clamp(15px,4vw,18px)}
-.resultat caption{text-align:left;font-size:1.2em;line-height:1.2;font-weight:750;margin:10px 0 18px}
-.resultat th,.resultat td{padding:10px 0;border-bottom:1px solid #1b2b5240}
-.resultat tbody th{font-weight:400}
-.resultat tr>:last-child{text-align:right;font-weight:700;padding-left:8px;font-variant-numeric:tabular-nums}
-.resultat .lapp p{font-size:15px;margin-top:22px;color:var(--ink2)}
 @media(min-width:900px){.sok .in{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:no-preference){
   .exempel.ritad .traff{animation:fram .65s 1.15s backwards}
@@ -514,21 +502,6 @@ figure,blockquote{margin:0}
   <h2 id="antal"><span class="tal"><span aria-hidden="true" id="raknare">2 373</span><span class="sr">2 373</span></span> gånger visades fastminit.se i Googles sökresultat.</h2>
   <p>Det ledde till <strong class="u">271 klick</strong> till hemsidan.</p>
   <p class="period">Google Search Console · Tre månader</p>
-  <details>
-    <summary>Se fler sökresultat</summary>
-    <div class="lapp" data-tema="papper">
-      <table>
-        <caption>Genomsnittlig position på Google</caption>
-        <thead><tr><th scope="col">Sökning</th><th scope="col">Position</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">skomakare uddevalla torp</th><td>1,18</td></tr>
-          <tr><th scope="row">skomakare torp</th><td>1,57</td></tr>
-          <tr><th scope="row">skomakare uddevalla</th><td>2,11</td></tr>
-        </tbody>
-      </table>
-      <p>Placeringarna är genomsnitt för tre månader. En enskild sökning kan ge ett annat resultat.</p>
-    </div>
-  </details>
   <div class="statistik">
     <h3>Vad har man för nytta av siffrorna?</h3>
     <p>Det är lätt att ha åsikter om vad som gör en hemsida bra. Jag tycker det är roligare att ta reda på det.</p>
