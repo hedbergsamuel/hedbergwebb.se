@@ -335,7 +335,14 @@ figure,blockquote{margin:0}
 .butikslank{display:inline-block;font-weight:650;padding:12px 0;overflow-wrap:anywhere}
 .resultat p{max-width:35ch}
 .resultat .period{max-width:48ch;letter-spacing:.02em}
-.forts .citat{max-width:640px;transform:rotate(-1.5deg)}
+.omdome{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin:6px 0 16px}
+.omdome svg{width:158px;fill:#efa91b;stroke:#aa6208;stroke-width:1.2;stroke-linejoin:round}
+.omdome a.etikett{display:inline-flex;align-items:center;min-height:44px;margin:0;text-underline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+  .ritad .omdome use{animation:tand .4s ease-out backwards;animation-delay:calc(.3s + .09s * var(--i))}
+  @keyframes tand{from{opacity:0}}
+}
+.forts .citat{scroll-margin-top:12vh;max-width:640px;transform:rotate(-1.5deg)}
 .citat blockquote p{font-size:clamp(25px,6.5vw,39px)}
 .forts h2{margin-bottom:28px}
 .forts .in>p{margin:0 auto 20px;max-width:44ch;text-wrap:pretty}
@@ -424,9 +431,20 @@ figure,blockquote{margin:0}
   <h2 id="blev">Och Facebook då?</h2>
   <p>Jag tycker att Facebook och hemsidan fyller olika funktioner. På Facebook kan butiken berätta vad som är nytt. På hemsidan kan du hitta öppettiderna utan att behöva leta bland gamla inlägg.</p>
   <p>Det fina med att synas på Google är att du inte behöver känna till butiken för att hitta dit. Du kanske bara vet att du vill köpa torkat renkött. Då har Renprodukter chansen att komma med i bilden redan när du väljer var du ska handla.</p>
-  <figure class="citat lapp">
-<blockquote><p>”Kul att besökare hittar till hemsidan. Den är så fin!”</p></blockquote>
-<figcaption class="etikett">Amanda, Renprodukter i Bohuslän</figcaption>
+  <figure class="citat lapp" id="recension">
+    <div class="omdome">
+      <svg viewBox="0 0 168 32" role="img" aria-label="5 av 5 stjärnor">
+        <defs><path id="stjarna" d="M16 2 Q18 6 20 11 L30 12 22 19 24.5 29 15.5 24 7 29 9 19 2 12 12 11Z"/></defs>
+        <use href="#stjarna" transform="rotate(-6 16 16)" style="--i:0"/>
+        <use href="#stjarna" transform="translate(34) rotate(4 16 16)" style="--i:1"/>
+        <use href="#stjarna" transform="translate(68) rotate(-3 16 16)" style="--i:2"/>
+        <use href="#stjarna" transform="translate(102) rotate(6 16 16)" style="--i:3"/>
+        <use href="#stjarna" transform="translate(136) rotate(-4 16 16)" style="--i:4"/>
+      </svg>
+      <a class="etikett" href="https://www.google.com/maps?cid=16345674444108887919">Google-recension ↗</a>
+    </div>
+    <blockquote><p>”Så duktig och engagerad! Hjälpte oss med vår hemsida och vi är så nöjda! ✨️”</p></blockquote>
+    <figcaption class="etikett">Amanda, Renprodukter i Bohuslän</figcaption>
 
   </figure>
 </div>
