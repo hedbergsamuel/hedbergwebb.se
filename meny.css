@@ -37,7 +37,10 @@
   min-height:44px;display:inline-flex;align-items:center;
   transition:color .25s ease,opacity .35s ease;
 }
-.hm-ord:hover,.hm-namn:hover,.hm-ord:focus-visible,.hm-namn:focus-visible{color:var(--hm-hi)}
+@media (hover:hover){.hm-ord:hover,.hm-namn:hover{color:var(--hm-hi)}}
+.hm-ord:focus-visible,.hm-namn:focus-visible{color:var(--hm-hi)}
+@media (hover:hover){html.hm-oppen .hm-ord:hover,html.hm-oppen .hm-namn:hover{color:var(--kram)}}
+html.hm-oppen .hm-ord:focus-visible,html.hm-oppen .hm-namn:focus-visible{color:var(--kram)}
 .hm-namn{opacity:0;visibility:hidden;transition:color .25s ease,opacity .35s ease,visibility 0s .35s}
 .hm[data-lage="syns"] .hm-namn,html.hm-oppen .hm-namn{opacity:1;visibility:visible;transition:color .25s ease,opacity .35s ease}
 .hm-hoger{display:flex;align-items:center;gap:clamp(20px,3vw,36px)}
@@ -48,8 +51,9 @@
 .hm-glid span{display:block;height:1em;transition:transform .55s cubic-bezier(.7,0,.2,1)}
 html.hm-oppen .hm-glid span{transform:translateY(-100%)}
 
-html.hm-oppen .hm{color:var(--kram2);--hm-hi:var(--kram)}
-html.hm-oppen .hm::before{opacity:0}
+html.hm-oppen .hm,html.hm-stanger .hm{color:var(--kram2)}
+html.hm-stanger .hm-namn{opacity:1;visibility:visible}
+html.hm-oppen .hm::before,html.hm-stanger .hm::before{opacity:0;transition:none}
 
 /* ================= Själva menyn ================= */
 .hm-meny{
@@ -105,7 +109,7 @@ html.hm-oppen .hm-fot{opacity:1;transform:none;transition-delay:.5s}
 .hm-nas a{font:400 14px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;
   color:var(--kram2,#A9B2C9);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:color .25s}
 .hm-nas a:hover,.hm-nas a:focus-visible{color:var(--kram,#EFE7D4)}
-.hm-hand{font:600 clamp(24px,3vw,30px)/1 'Caveat',cursive;color:#D8CBAE;transform:rotate(-3deg);margin:0 0 6px}
+.hm-hand{font:600 clamp(24px,3vw,30px)/1.2 'Caveat',cursive;color:#D8CBAE;transform:rotate(-3deg);margin:0 0 6px;padding:0 .25em 0 0}
 
 /* sidans egna kontaktlänk uppe till höger ersätts av sidhuvudets */
 html.har-meny .h3-topp .h3-kontaktord[href="#kontakt"]{visibility:hidden}

@@ -39,7 +39,7 @@
   var knapp=hm.querySelector('.hm-knapp'),oppen=false,stang;
 
   function oppna(){
-    if(oppen)return;oppen=true;stanger=false;clearTimeout(stang);
+    if(oppen)return;oppen=true;stanger=false;rot.classList.remove('hm-stanger');clearTimeout(stang);
     var spalt=innerWidth-rot.clientWidth;
     meny.hidden=false;meny.scrollTop=0;
     rot.style.overflow='hidden';if(spalt>0)rot.style.paddingRight=spalt+'px';
@@ -51,9 +51,9 @@
   function stang_(tillbaka){
     if(!oppen)return;oppen=false;stanger=true;
     takGardin(false);
-    rot.classList.remove('hm-oppen');
+    rot.classList.add('hm-stanger');rot.classList.remove('hm-oppen');
     knapp.setAttribute('aria-expanded','false');knapp.setAttribute('aria-label','Meny');
-    stang=setTimeout(function(){stanger=false;meny.hidden=true;rot.style.overflow='';rot.style.paddingRight='';rull(true);puls()},lugn?60:760);
+    stang=setTimeout(function(){stanger=false;rot.classList.remove('hm-stanger');meny.hidden=true;rot.style.overflow='';rot.style.paddingRight='';rull(true);puls()},lugn?60:760);
     if(tillbaka)knapp.focus({preventScroll:true});
   }
   knapp.addEventListener('click',function(){oppen?stang_(true):oppna()});
@@ -126,16 +126,32 @@
   /* Medan menyn öppnas eller stängs animeras remsan i samma takt som gardinen.
      Under en animation läser Safari färgen varje bildruta, så fältet under klockan
      blir mörkt när gardinen når toppen och ljust först när den har lämnat den. */
+  var gardin=null,omTid=[];
+  function slutfarg(){var m=under(1);return m?FARG[m.getAttribute('data-tema')][0]:FARG.papper[0]}
+  function utRutor(c){return [{backgroundColor:FARG.natt[0],offset:0},{backgroundColor:FARG.natt[0],offset:.82},{backgroundColor:c,offset:.88},{backgroundColor:c,offset:1}]}
   function takGardin(in_){
-    clearTimeout(vanta);
-    var natt=FARG.natt[0],fran=in_?(nuTak||natt):natt,till=in_?natt:farge(under(1));
+    clearTimeout(vanta);omTid.forEach(clearTimeout);omTid=[];
+    if(gardin){gardin.cancel();gardin=null}
+    var natt=FARG.natt[0],fran=nuTak||natt,
+      /* sektionens slutfärg, inte färgen mitt i en toning (efter ett hopp tonar sidan fortfarande) */
+      till=in_?natt:slutfarg();
     nuTak=till;tak.style.backgroundColor=till;
     if(lugn||!tak.animate){puls();return}
-    tak.animate(in_?
-      [{backgroundColor:fran,offset:0},{backgroundColor:natt,offset:.04},{backgroundColor:natt,offset:1}]:
-      [{backgroundColor:natt,offset:0},{backgroundColor:natt,offset:.94},{backgroundColor:till,offset:1}],
+    gardin=tak.animate(in_?
+      [{backgroundColor:fran,offset:0},{backgroundColor:natt,offset:.04},{backgroundColor:natt,offset:1}]:utRutor(till),
       {duration:in_?750:760,easing:'linear'});
+    if(!in_){
+      /* sidans egna skript kan byta tema en bildruta efter ett hopp: läs om slutfärgen
+         medan gardinen ännu täcker toppen */
+      var omsikta=function(){
+        if(!stanger||!gardin||!gardin.effect||!gardin.effect.setKeyframes)return;
+        var c=slutfarg();if(c===nuTak)return;
+        nuTak=c;tak.style.backgroundColor=c;gardin.effect.setKeyframes(utRutor(c));
+      };
+      omTid=[80,250,450].map(function(t){return setTimeout(omsikta,t)});
+    }
   }
+
   function takfarg(s){
     if(oppen||stanger)return;
     satt(farge(s));
