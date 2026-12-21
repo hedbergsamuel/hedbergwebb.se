@@ -1,0 +1,91 @@
+/* Gemensamt rörelselager för caseöversikten och kundcasen.
+   Laddas efter sidans egen stil. Allt rörligt ligger bakom prefers-reduced-motion,
+   och det scrollstyrda bara där webbläsaren stöder animation-timeline. */
+
+/* ---------- Färgskarvar: varje sektion tonar in från färgen ovanför ---------- */
+html.levande{background:linear-gradient(var(--topp,#F6EFDF) 50%,#0B1226 50%)}
+html.levande body{background:transparent}
+.skarv::after{content:"";position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;
+  height:clamp(64px,11svh,128px);
+  background:linear-gradient(var(--fore),color-mix(in srgb,var(--fore) 62%,transparent) 28%,color-mix(in srgb,var(--fore) 22%,transparent) 62%,transparent)}
+
+/* ---------- Avslutningen: signatur och teckning ---------- */
+.halsning{grid-column:1;margin:clamp(4px,1.5svh,14px) 0 0;text-align:center;
+  font:600 clamp(24px,6.4vw,34px)/1.02 Caveat,cursive;color:var(--ink2);transform:rotate(-3deg)}
+.halsning .skrift{display:inline-block}
+.halsning .teckn{display:inline-block;vertical-align:-.28em;width:clamp(54px,15vw,76px);height:auto;margin-left:.3em;color:var(--varning)}
+.halsning .teckn path{stroke-width:calc(2.3px * var(--s,1))}
+.kontakt h2 .ord{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .02em .12em;margin:-.06em -.02em -.12em}
+.kontakt h2 .ord>span{display:inline-block}
+
+@media (prefers-reduced-motion:no-preference){
+  @keyframes lv-fram{from{opacity:0;translate:0 28px;scale:.975}}
+  @keyframes lv-streck{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+  @keyframes lv-penna{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes lv-glitter{from{opacity:.32}to{opacity:1}}
+  @keyframes lv-fall{
+    0%{opacity:0;transform:rotate(-26deg) scaleX(.1)}
+    2%{opacity:1}
+    12%,100%{opacity:0;transform:rotate(-26deg) translateX(max(-36vw,-440px)) scaleX(1)}
+  }
+  /* Sidans egna intoningar ersätts av koreografin nedan. */
+  html.levande .kontakt .in>*{animation:none}
+  html.levande .kontakt:not(.framme) :is(.fall,.glitter){animation:none}
+  /* Natten faller: himlen tänds först när man når fram. */
+  html.levande .kontakt .himmel{transition:opacity 2.4s cubic-bezier(.3,.6,.2,1),scale 3.2s cubic-bezier(.2,.7,.2,1)}
+  html.levande .kontakt:not(.framme) .himmel{opacity:0;scale:1.08}
+  html.levande .kontakt.framme .glitter{animation:lv-glitter 4s 2.2s ease-in-out infinite alternate backwards}
+
+  /* Rubriken stiger ord för ord ur en osynlig kant. */
+  html.levande .kontakt.framme .in>h2{animation:none}
+  html.levande .kontakt h2 .ord>span{translate:0 108%;rotate:4deg;transition:translate 1s cubic-bezier(.16,.84,.24,1),rotate 1s cubic-bezier(.16,.84,.24,1);transition-delay:calc(.35s + .075s * var(--n))}
+  html.levande .kontakt.framme h2 .ord>span{translate:0;rotate:0deg}
+
+  /* Texten, länkarna och pennstrecken kommer i tur och ordning. */
+  html.levande .kontakt.framme .k-text{animation:lv-fram 1.1s .85s cubic-bezier(.16,.76,.24,1) backwards}
+  html.levande .kontakt.framme .klank{animation:none}
+  html.levande .kontakt.framme .klank a{animation:lv-fram 1s 1.1s cubic-bezier(.16,.76,.24,1) backwards}
+  html.levande .kontakt.framme .klank a+a{animation-delay:1.22s}
+  html.levande .kontakt.framme .klank path{animation:lv-streck .75s 1.5s ease-out backwards}
+  html.levande .kontakt.framme .klank a+a path{animation-delay:1.7s}
+
+  /* Signaturen skrivs fram och teckningen ritas sist. */
+  html.levande .kontakt .halsning .skrift{display:inline-block;clip-path:inset(-20% 100% -30% -6%);transition:clip-path 1.25s steps(16,end) 2.05s}
+  html.levande .kontakt.framme .halsning .skrift{clip-path:inset(-20% -6% -30% -6%)}
+  html.levande .kontakt.framme .halsning .teckn path{stroke-dasharray:1;animation:lv-penna 1.1s cubic-bezier(.45,0,.2,1) backwards;animation-delay:calc(3s + .2s * var(--i,0))}
+  html.levande .kontakt.framme .in>.halsning{animation:none}
+
+  /* Första stjärnfallet kommer när allt har landat, sedan med jämna mellanrum. */
+  html.levande .kontakt.framme .fall{animation:lv-fall 10s 3.4s infinite}
+  html.levande .kontakt.framme .fall:last-child{animation-delay:8.5s;animation-duration:15s}
+  html.levande .kontakt.framme:focus-within *{transition:none!important}
+}
+
+/* ---------- Scrollstyrd rörelse ---------- */
+@media (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+  @keyframes lv-fokus{from{opacity:0;translate:0 34px}}
+  @keyframes lv-text{from{opacity:0;translate:0 18px}}
+  @keyframes lv-lyft{from{opacity:0;translate:0 84px;scale:.94}}
+  @keyframes lv-tejp{from{opacity:0;scale:1.35 1.6;translate:0 -10px}}
+  @keyframes lv-svav{from{translate:0 34px}to{translate:0 -34px}}
+  @keyframes lv-sjunk{to{translate:0 9svh;opacity:.5;scale:.98}}
+  @keyframes lv-dag{from{scale:1.12}to{translate:0 4%;scale:1.12}}
+
+  /* Rubriker och text i kapitlen. */
+  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat) h2{animation:lv-fokus linear both;animation-timeline:view();animation-range:entry 4% cover 30%}
+  html.levande main>.sida:not(.hjalte):not(.kontakt):not(.resultat) :is(p,.etikett,.butikslank,.menylank,.fm-ga,dl,h3):not(.lapp *):not(figure *){animation:lv-text linear both;animation-timeline:view();animation-range:entry 0% cover 16%}
+
+  /* Bilder, lappar och skärmar lyfts upp ur papperet. */
+  html.levande main>.sida:not(.hjalte) :is(.visning,.sortiment,.fm-skarm,.exempel,.kalender,.vecka,.citat,.fm-citat,.sula,.lapp,.foto){animation:lv-lyft linear both;animation-timeline:view();animation-range:entry 0% cover 34%}
+  html.levande main>.sida:not(.hjalte) .lapp::before{animation:lv-tejp linear both;animation-timeline:view();animation-range:entry 22% cover 36%}
+
+  /* Telefonen svävar en aning framför datorskärmen. */
+  html.levande .telefon{animation:lv-svav linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+
+  /* Toppen sjunker undan när nästa sida glider över den. */
+  html.levande main>.hjalte>.in{animation:lv-sjunk linear both;animation-timeline:view();animation-range:exit 8% exit 100%}
+  @keyframes lv-skymning{to{opacity:0}}
+  html.levande .kontakt.skarv::after{animation:lv-skymning linear both;animation-timeline:view();animation-range:cover 55% cover 100%}
+  html.levande main>.hjalte .ram img{animation:lv-dag linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+}}
