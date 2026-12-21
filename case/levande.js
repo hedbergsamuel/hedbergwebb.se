@@ -69,7 +69,7 @@
     const ut = t => 1 - Math.pow(1 - t, 4);
     // Står still, accelererar mjukt under de första sekunderna, glider i jämn fart och bromsar in mot botten.
     const fart = t => {
-      const a = .22, b = .16, v = 1 / (1 - a / 2 - b / 2);
+      const a = .3, b = .25, v = 1 / (1 - a / 2 - b / 2);
       if (t < a) return v * t * t / (2 * a);
       if (t > 1 - b) return 1 - v * (1 - t) * (1 - t) / (2 * b);
       return v * (t - a / 2);
@@ -82,14 +82,14 @@
     // Bläddrandet: stanna, svep, stanna … ner till botten, vila, och glid tillbaka upp.
     const steg = [];
     [0, .15, .31, .48, .65, .83, 1].reduce((fran, till) => {
-      if (till > fran) steg.push({fran, till, tid: 1100, kurva: ut}, {fran: till, till, tid: 1500});
+      if (till > fran) steg.push({fran, till, tid: 650, kurva: ut}, {fran: till, till, tid: 750});
       return till;
     });
-    steg.unshift({fran: 0, till: 0, tid: 1400});
-    steg.push({fran: 1, till: 1, tid: 900}, {fran: 1, till: 0, tid: 1700, kurva: inUt});
+    steg.unshift({fran: 0, till: 0, tid: 700});
+    steg.push({fran: 1, till: 1, tid: 1200}, {fran: 1, till: 0, tid: 1100, kurva: inUt});
     const glid = [
-      {fran: 0, till: 0, tid: 1800}, {fran: 0, till: 1, tid: 16000, kurva: fart},
-      {fran: 1, till: 1, tid: 2200}, {fran: 1, till: 0, tid: 2600, kurva: inUt}
+      {fran: 0, till: 0, tid: 700}, {fran: 0, till: 1, tid: 4800, kurva: fart},
+      {fran: 1, till: 1, tid: 1500}, {fran: 1, till: 0, tid: 1100, kurva: inUt}
     ];
     const lopp = {bladdra: steg, glid};
     const varv = {};
