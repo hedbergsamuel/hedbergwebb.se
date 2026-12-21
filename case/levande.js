@@ -56,6 +56,8 @@
   // Skärmar som scrollar igenom kundens riktiga sida.
   // data-rull="scroll": följer läsarens egen scrollning, med lite eftersläp som en riktig tumme.
   // data-rull="bladdra": någon bläddrar i lugn takt när skärmen syns, och börjar om från toppen.
+  // data-rull="glid": sidan glider mjukt och obrutet nedåt av sig själv när den syns. Skärmar i
+  // samma figur delar klocka, så datorn och mobilen glider i takt.
   const rullar = [...document.querySelectorAll('.rull[data-rull]')];
   const rorlig = matchMedia('(prefers-reduced-motion: no-preference)');
   if (rullar.length && rorlig.matches && 'IntersectionObserver' in window) {
@@ -78,10 +80,16 @@
     });
     steg.unshift({fran: 0, till: 0, tid: 1400});
     steg.push({fran: 1, till: 1, tid: 900}, {fran: 1, till: 0, tid: 1700, kurva: inUt});
-    const varv = steg.reduce((s, x) => s + x.tid, 0);
+    const glid = [
+      {fran: 0, till: 0, tid: 900}, {fran: 0, till: 1, tid: 18000, kurva: mjuk},
+      {fran: 1, till: 1, tid: 2200}, {fran: 1, till: 0, tid: 2600, kurva: inUt}, {fran: 0, till: 0, tid: 1200}
+    ];
+    const lopp = {bladdra: steg, glid};
+    const varv = {};
+    for (const k in lopp) varv[k] = lopp[k].reduce((s, x) => s + x.tid, 0);
     const bladdra = (r, tid) => {
-      let t = (tid - r.start) % varv;
-      for (const x of steg) {
+      let t = (tid - r.start) % varv[r.typ];
+      for (const x of lopp[r.typ]) {
         if (t <= x.tid) { r.nu = x.fran + (x.till - x.fran) * (x.kurva ? x.kurva(t / x.tid) : 1); return; }
         t -= x.tid;
       }
@@ -97,8 +105,8 @@
       let mer = false;
       for (const r of lagen) {
         if (!r.syns) continue;
-        if (r.typ === 'bladdra') {
-          if (!r.start) r.start = tid;
+        if (lopp[r.typ]) {
+          if (!r.start) r.start = (lagen.find(x => x !== r && x.ref === r.ref && x.start) || {}).start || tid;
           bladdra(r, tid); mer = true;
         } else {
           r.mal = malFor(r);
@@ -114,8 +122,11 @@
       poster.forEach(p => {
         const r = lagen.find(x => x.el === p.target);
         r.syns = p.isIntersecting;
-        if (r.syns && r.typ === 'bladdra' && r.start) r.start = performance.now() - r.stopp;
-        if (!r.syns && r.typ === 'bladdra' && r.start) r.stopp = performance.now() - r.start;
+        if (r.syns && lopp[r.typ] && r.start) {
+          const gang = lagen.find(x => x !== r && x.ref === r.ref && x.syns && x.start);
+          r.start = gang ? gang.start : performance.now() - r.stopp;
+        }
+        if (!r.syns && lopp[r.typ] && r.start) r.stopp = performance.now() - r.start;
       });
       kor();
     }, {rootMargin: '80px 0px'});
