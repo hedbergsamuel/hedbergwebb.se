@@ -2,23 +2,9 @@
 (function () {
   const rot = document.documentElement;
   rot.classList.add('levande');
-  // Varje sida klipper sina skarvar med en egen sax, se levande.css.
-  const sax = {'fast-minit': 'sula', 'renprodukter-bohuslan': 'fjall', 'thai-lam-dee': 'markis'};
-  rot.dataset.kant = sax[location.pathname.split('/')[2]] || 'riven';
   const sidor = [...document.querySelectorAll('main > .sida')];
   if (!sidor.length) return;
 
-  // Färgskarvar: varje sektion tonar in från färgen på sektionen ovanför.
-  let fore = null;
-  sidor.forEach(sida => {
-    const farg = getComputedStyle(sida).backgroundColor;
-    if (fore && fore !== farg && !sida.classList.contains('kontakt')) {
-      sida.classList.add('skarv');
-      sida.style.setProperty('--fore', fore);
-      sida.style.setProperty('--egen', farg);
-    }
-    fore = farg;
-  });
   rot.style.setProperty('--topp', getComputedStyle(sidor[0]).backgroundColor);
 
   // Webbläsarens färg följer sektionen högst upp på skärmen.

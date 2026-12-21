@@ -2,19 +2,9 @@
    Laddas efter sidans egen stil. Allt rörligt ligger bakom prefers-reduced-motion,
    och det scrollstyrda bara där webbläsaren stöder animation-timeline. */
 
-/* ---------- Skarvar: en skarp, klippt papperskant mellan sektioner i olika färg ----------
-   Varje sida har sin egen sax: rivet papper på översikten, sicksack som en sulas mönster hos
-   Fast Minit, en fjällkant hos Renprodukter och en markis med bågar hos Thai Lam-Dee. */
+/* ---------- Skarvar: sektionerna möts i en spikrak kant ---------- */
 html.levande{background:linear-gradient(var(--topp,#F6EFDF) 50%,#0B1226 50%)}
 html.levande body{background:transparent}
-html{--kant:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V8.6C222 10.4 206 5.9 186 8.1S150 12.6 128 9.4 94 4.8 72 7.6 36 12.2 18 9.3 4 7.9 0 8.6Z'/%3E%3C/svg%3E");--kant-b:clamp(220px,40vw,420px);--kant-h:clamp(12px,2.2vw,22px)}
-html[data-kant=sula]{--kant:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V9L234 15L228 9L222 15L216 9L210 15L204 9L198 15L192 9L186 15L180 9L174 15L168 9L162 15L156 9L150 15L144 9L138 15L132 9L126 15L120 9L114 15L108 9L102 15L96 9L90 15L84 9L78 15L72 9L66 15L60 9L54 15L48 9L42 15L36 9L30 15L24 9L18 15L12 9L6 15L0 9Z'/%3E%3C/svg%3E");--kant-b:clamp(200px,24vw,260px);--kant-h:clamp(9px,1.2vw,12px)}
-html[data-kant=fjall]{--kant:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V20L226 17L214 19L200 12L190 15L176 6L166 10L156 8L142 15L128 18L114 13L104 15L92 9L80 4L70 9L58 13L44 11L32 16L18 14L8 18L0 20Z'/%3E%3C/svg%3E");--kant-b:clamp(340px,60vw,680px);--kant-h:clamp(18px,3.4vw,38px)}
-html[data-kant=markis]{--kant:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H240V5A15 10 0 0 1 210 5A15 10 0 0 1 180 5A15 10 0 0 1 150 5A15 10 0 0 1 120 5A15 10 0 0 1 90 5A15 10 0 0 1 60 5A15 10 0 0 1 30 5A15 10 0 0 1 0 5Z'/%3E%3C/svg%3E");--kant-b:clamp(240px,36vw,400px);--kant-h:clamp(14px,2.4vw,24px)}
-.skarv::after{content:"";position:absolute;inset:-1px 0 auto;z-index:-1;pointer-events:none;height:var(--kant-h);background:var(--fore);
-  -webkit-mask:var(--kant) 0 0/var(--kant-b) 100% repeat-x;mask:var(--kant) 0 0/var(--kant-b) 100% repeat-x}
-.skarv:nth-child(odd)::after{-webkit-mask-position:-37% 0;mask-position:-37% 0}
-html[data-kant=markis] .skarv::after{-webkit-mask-position:0 0;mask-position:0 0}
 
 /* ---------- Skärmar som scrollar: en remsa av kundens riktiga sida bakom en fast meny ---------- */
 .rull{overflow:hidden;overflow:clip}
@@ -34,9 +24,7 @@ html.levande .ram,html.levande .telefon{overflow:clip}
 @property --ink2{syntax:'<color>';inherits:true;initial-value:#4C5A7C}
 @property --graphite{syntax:'<color>';inherits:true;initial-value:#66635C}
 @property --rutop{syntax:'<number>';inherits:true;initial-value:.12}
-html.natten .skarv::after{opacity:0}
 @media (prefers-reduced-motion:no-preference){
-  html.levande .skarv::after{transition:opacity .6s ease}
   html.levande main>.sida{transition:--paper 1.2s ease,--paper2 1.2s ease,--ink 1.2s ease,--ink2 1.2s ease,--graphite 1.2s ease,--rutop 1.2s ease}
 }
 .kontakt h2 .ord{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .02em .12em;margin:-.06em -.02em -.12em}
