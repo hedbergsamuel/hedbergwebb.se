@@ -44,7 +44,7 @@
     meny.hidden=false;meny.scrollTop=0;
     rot.style.overflow='hidden';if(spalt>0)rot.style.paddingRight=spalt+'px';
     void meny.offsetWidth;
-    rot.classList.add('hm-oppen');hm.dataset.lage='syns';
+    rot.classList.add('hm-oppen');hm.dataset.lage='syns';clearTimeout(vanta);satt(FARG.natt[0]);
     knapp.setAttribute('aria-expanded','true');knapp.setAttribute('aria-label','Stäng menyn');
     setTimeout(function(){var f=meny.querySelector('a[aria-current]')||meny.querySelector('a');if(oppen&&f)f.focus({preventScroll:true})},lugn?0:350);
   }
@@ -86,19 +86,40 @@
   hm.addEventListener('click',function(e){if(!e.target.closest('.hm-knapp'))hopp(e)});
 
   /* färgen följer sektionen under sidhuvudet */
-  function tema(){
-    var y=Math.min(hm.offsetHeight/2,40),x=innerWidth/2,el=d.elementsFromPoint?d.elementsFromPoint(x,y):[];
+  function under(y){
+    var el=d.elementsFromPoint?d.elementsFromPoint(innerWidth/2,y):[];
     for(var i=0;i<el.length;i++){
-      if(hm.contains(el[i]))continue;
+      if(el[i]===tak||hm.contains(el[i])||meny.contains(el[i]))continue;
       var t=el[i].closest('[data-tema]');
-      if(t&&t!==rot&&FARG[t.getAttribute('data-tema')])return t.getAttribute('data-tema');
+      if(t&&t!==rot&&FARG[t.getAttribute('data-tema')])return t;
     }
-    return 'papper';
+    return null;
   }
   var sist=-1;
   function farg(){
-    var t=tema();if(t===sist)return;sist=t;
-    var f=FARG[t];hm.style.setProperty('--hm-bg',f[0]);hm.style.setProperty('--hm-fg',f[1]);hm.style.setProperty('--hm-hi',f[2]);
+    var s=under(Math.min(hm.offsetHeight/2,40)),t=s?s.getAttribute('data-tema'):'papper';
+    if(t!==sist){sist=t;var f=FARG[t];hm.style.setProperty('--hm-bg',f[0]);hm.style.setProperty('--hm-fg',f[1]);hm.style.setProperty('--hm-hi',f[2])}
+    takfarg(under(1));
+  }
+
+  /* Safari i iOS 26 färgar fältet under klockan efter det fasta element som ligger överst
+     i kanten. Remsan är 11 px hög (Safari hoppar över allt som är 10 px eller lägre),
+     har sektionens färg men målar ingenting, eftersom bakgrunden klipps till text den inte har. */
+  var tak=d.createElement('i');tak.className='hm-tak';tak.setAttribute('aria-hidden','true');
+  d.body.appendChild(tak);
+  var nuTak='',vanta=0;
+  function satt(c){
+    if(c===nuTak)return;nuTak=c;tak.style.backgroundColor=c;
+    /* en bildruta med 12 px får Safari att läsa om färgen */
+    tak.classList.add('hm-prov');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){tak.classList.remove('hm-prov')})});
+  }
+  function takfarg(s){
+    if(!s){satt(FARG.papper[0]);return}
+    var c=getComputedStyle(s).backgroundColor,m=c.match(/[\d.]+/g);
+    satt(m&&(m.length<4||+m[3]>=1)?c:FARG[s.getAttribute('data-tema')][0]);
+    /* sektionernas färger tonar över i drygt en sekund: läs igen när tonen är klar */
+    clearTimeout(vanta);vanta=setTimeout(function(){if(!oppen)takfarg(under(1))},1300);
   }
 
   /* högst upp följer sidhuvudet med sidan; nedåt gömmer det sig, uppåt kommer det tillbaka */
@@ -117,6 +138,7 @@
   addEventListener('scroll',function(){if(!ram)ram=requestAnimationFrame(rull)},{passive:true});
   addEventListener('resize',function(){sist=-1;rull(true)});
   addEventListener('load',function(){sist=-1;rull(true)});
+  addEventListener('pageshow',function(e){if(e.persisted){nuTak='';sist=-1;rull(true)}});
   rull(true);
   requestAnimationFrame(function(){requestAnimationFrame(function(){hm.classList.remove('hm-stilla')})});
 })();
