@@ -367,10 +367,10 @@ figure,blockquote{margin:0}
 .diagram svg{color:var(--varning)}
 .diagram input{opacity:0;cursor:ew-resize;touch-action:pan-y}
 .diagram:focus-within{outline:2px solid currentColor;outline-offset:8px}
-.axel,.datum,.avlas{font:12px/1.4 'IBM Plex Mono',monospace;color:var(--ink2);display:flex;justify-content:space-between}
+.axel,.andpunkter,.avlas{font:12px/1.4 'IBM Plex Mono',monospace;color:var(--ink2);display:flex;justify-content:space-between}
 .axel{position:absolute;inset:0;flex-direction:column}
 .axel span{display:flex;align-items:center;height:0;border-top:1px dashed #a8b2ca55;text-indent:-34px}
-.datum{margin:14px 0 0 22px}
+.andpunkter{margin:14px 0 0 22px}
 .avlas{justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:26px auto 8px;font-size:14px}
 .avlas strong{color:var(--varning);font:700 22px Archivo,sans-serif}
 .kurva figcaption{font-size:15px;color:var(--ink2)}
@@ -475,14 +475,14 @@ figure,blockquote{margin:0}
   <h2 id="mobil"><span class="andel"><span aria-hidden="true" id="rakna">91</span><span class="sr">91</span> %</span>av klicken kom från <span class="u">mobilen.</span></h2>
   <p>När jag bygger en hemsida börjar jag med mobilen. Här är ett ganska bra exempel på varför.</p>
   <p>Av 295 klick från Google till Thai Lam-Dees hemsida kom 268 från en mobil.</p>
-  <p class="kalla">Google Search Console · 28 sep–19 dec 2026</p>
+  <p class="kalla">Google Search Console</p>
 </section>
 <section class="sida kapitel sok kurva" data-tema="skymning" aria-labelledby="okning">
 <div class="in">
   <h2 id="okning">Mer än <span class="u">dubbelt</span> så många klick från Google.</h2>
-  <p>De första fyra veckorna fick hemsidan 59 klick från Google. De sista fyra blev det 121.</p>
+  <p>Från 59 till 121 klick. Det är en ökning med 105 %.</p>
   <figure>
-    <div class="etikett">Klick per 28 dagar</div>
+    <div class="etikett">Klick från Google</div>
     <div class="diagram">
       <div class="axel" aria-hidden="true"><span>150</span><span>100</span><span>50</span><span>0</span></div>
       <svg aria-hidden="true">
@@ -502,13 +502,13 @@ figure,blockquote{margin:0}
           <circle r="6" stroke="var(--paper)" stroke-width="2"/>
         </g>
       </svg>
-      <input type="range" min="0" max="55" value="55" aria-label="Klick från Google under 28 dagar">
+      <input type="range" min="0" max="55" value="55" aria-label="Klick från Google">
     </div>
-    <div class="datum" aria-hidden="true"><span>25 okt</span><span>22 nov</span><span>19 dec</span></div>
-    <div class="avlas"><span></span><strong></strong></div>
-    <figcaption>Dra längs kurvan. Varje punkt visar de senaste 28 dagarna.</figcaption>
+    <div class="andpunkter" aria-hidden="true"><span>Start</span><span>Slut</span></div>
+    <div class="avlas"><strong></strong></div>
+    <figcaption>Dra längs kurvan för att se antalet klick.</figcaption>
   </figure>
-  <p class="kalla">Google Search Console · 28 sep–19 dec 2026</p>
+  <p class="kalla">Google Search Console</p>
 </div>
 </section>
 <section class="sida kapitel sok helg" data-tema="papper" aria-labelledby="helgen">
@@ -526,7 +526,7 @@ figure,blockquote{margin:0}
     <figcaption>Klick från Google per veckodag</figcaption>
   </figure>
   <p>Bara fredagar och lördagar stod för <strong class="u">56 % av klicken.</strong> Det är fler än resten av veckan tillsammans.</p>
-  <p class="kalla">Google Search Console · 28 sep–19 dec 2026</p>
+  <p class="kalla">Google Search Console</p>
 </section>
 <section class="sida kontakt" id="kontakt" data-tema="natt" aria-labelledby="din-fraga">
 <div class="himmel" aria-hidden="true">
@@ -570,16 +570,11 @@ const val = diagram.querySelector('input');
 const punkter = klick.map((n,i) => i + ',' + (150-n)).join(' ');
 diagram.querySelector('polyline').setAttribute('points',punkter);
 diagram.querySelector('.spar path').setAttribute('d','M' + punkter + ' V150 H0 Z');
-const datum = new Intl.DateTimeFormat('sv-SE',{day:'numeric', month:'short'});
-function visaPeriod() {
+function visaKlick() {
   const i = val.valueAsNumber;
-  const start = new Date(2026,8,28+i);
-  const slut = new Date(2026,8,28+i+27);
-  const period = datum.formatRange ? datum.formatRange(start,slut) : datum.format(start)+'–'+datum.format(slut);
   const antal = klick[i] + ' klick';
-  document.querySelector('.avlas span').textContent = period;
   document.querySelector('.avlas strong').textContent = antal;
-  val.setAttribute('aria-valuetext',period + ', ' + antal);
+  val.setAttribute('aria-valuetext','Punkt ' + (i+1) + ' av ' + klick.length + ', ' + antal);
   const x = 100*i/(klick.length-1) + '%';
   const y = 100*(1-klick[i]/150) + '%';
   const linje = diagram.querySelector('line');
@@ -591,8 +586,8 @@ function visaPeriod() {
     p.setAttribute('cy',y);
   });
 }
-val.addEventListener('input',visaPeriod);
-visaPeriod();
+val.addEventListener('input',visaKlick);
+visaKlick();
 
 function raknaAndel() {
   const tal = document.getElementById('rakna');
