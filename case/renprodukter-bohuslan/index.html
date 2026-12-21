@@ -414,16 +414,16 @@ figure,blockquote{margin:0}
 </section>
 <section class="sida resultat" data-tema="natt" id="resultat" aria-labelledby="antal">
 <div class="in">
-  <h2 id="antal"><span class="tal"><span aria-hidden="true" id="raknare">122</span><span class="sr">122</span></span> klick från Google på 28 dagar.</h2>
-  <p>Under de dagarna visades hemsidan <strong class="u">839 gånger</strong> i Googles sökresultat.</p>
-  <p class="period">Google Search Console<br>Sista 28 dagarna i tremånadersrapporten</p>
+  <h2 id="antal"><span class="tal"><span aria-hidden="true" id="raknare">137</span><span class="sr">137</span></span> besök från organisk sökning på 28 dagar.</h2>
+  <p>Det är <strong class="u">nästan hälften</strong> av alla besök på hemsidan.</p>
+  <p class="period">Google Analytics · 137 av 291 besök</p>
 </div>
 </section>
 <section class="sida kapitel forts" data-tema="papper" aria-labelledby="blev">
 <div class="in">
   <h2 id="blev">Och Facebook då?</h2>
   <p>Jag tycker att Facebook och hemsidan fyller olika funktioner. På Facebook kan butiken berätta vad som är nytt. På hemsidan kan du hitta öppettiderna utan att behöva leta bland gamla inlägg.</p>
-  <p>Under fyra veckor registrerade Google Analytics 291 besök på sidan. Av dem kom <strong>137 från obetalda sökresultat</strong> och 55 från sociala medier utan annonser. Hur många som sedan åkte ut till butiken vet jag inte.</p>
+  <p>Det fina med att synas på Google är att du inte behöver känna till butiken för att hitta dit. Du kanske bara vet att du vill köpa torkat renkött. Då har Renprodukter chansen att komma med i bilden redan när du väljer var du ska handla.</p>
   <figure class="citat lapp">
 <blockquote><p>”Kul att besökare hittar till hemsidan. Den är så fin!”</p></blockquote>
 <figcaption class="etikett">Amanda, Renprodukter i Bohuslän</figcaption>
@@ -465,7 +465,7 @@ figure,blockquote{margin:0}
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
 <script>
-function raknaKlick() {
+function raknaBesok() {
   const tal = document.getElementById('raknare');
   const slut = Number(tal.textContent.replace(/\s/g, ''));
   const start = performance.now();
@@ -482,7 +482,7 @@ if ('IntersectionObserver' in window) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('ritad');
       if (entry.target.id === 'resultat' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-        raknaKlick();
+        raknaBesok();
       }
       observer.unobserve(entry.target);
     }
