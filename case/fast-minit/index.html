@@ -332,7 +332,8 @@ figure,blockquote{margin:0}
 .fm-skarm .ram img{aspect-ratio:1.9;object-fit:cover;object-position:left}
 .fm-skarm .ram-bar{background:var(--ink);color:var(--paper)}
 .fm-skarm .telefon{display:none}
-.forts{padding-top:0;text-align:center}
+.forts{text-align:center}
+.forts h2{margin:0 auto clamp(48px,6vw,80px)}
 .fm-citat.lapp{max-width:740px;text-align:left;margin:0 auto;padding:clamp(24px,5vw,58px)}
 .fm-citat blockquote p{font-size:clamp(20px,4.8vw,32px);font-weight:650;line-height:1.4;letter-spacing:-.01em}
 .fm-citat blockquote p::before,.fm-citat blockquote p::after{content:"”"}
@@ -358,6 +359,48 @@ figure,blockquote{margin:0}
   .sula.ritad .nytt{animation:streck .85s .95s ease-in-out backwards}
   .ritad.sokruta span{animation:streck 1s steps(19) .6s backwards}
   @keyframes pennan{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+/* Sökningen den 21 december är skild från periodens mätvärden. */
+.period,.fm-av .period{color:var(--ink2);font:400 12px/1.65 "IBM Plex Mono",monospace;letter-spacing:.045em}
+.sok{padding-top:0;padding-bottom:clamp(74px,10vw,140px)}
+.sok .in{display:grid;align-items:center;gap:clamp(36px,6vw,84px);padding-top:clamp(68px,9vw,120px);border-top:1px solid #1b2b5238}
+.sok h2{font-size:clamp(36px,9vw,64px);max-width:14ch}
+.sok p{max-width:39ch}
+.original{display:inline-block;padding:12px 0;font-weight:650;text-underline-offset:5px}
+.exempel{width:100%;max-width:510px;margin:auto}
+.exempel .sokruta{width:100%;font-size:clamp(14px,4.2vw,22px);margin-bottom:24px}
+.traff{padding-inline:6px}
+.doman{display:block;font:400 14px/1.5 "IBM Plex Mono",monospace}
+.traff a{display:block;max-width:22ch;font-size:clamp(22px,6vw,30px);font-weight:650;line-height:1.14;margin:8px 0 12px;text-decoration:none}
+.traff a:hover{text-decoration:underline}
+.traff p{font-size:clamp(16px,1.4vw,18px);color:var(--ink2)}
+.exempel figcaption{display:flex;align-items:end;justify-content:center;gap:12px;font:600 clamp(24px,6vw,32px)/1 Caveat,cursive;transform:rotate(-4deg)}
+.exempel figcaption svg{width:20%;max-width:78px;margin-bottom:8px}
+.resultat{display:grid;place-items:center;min-height:90svh;padding-block:clamp(84px,12svh,148px);text-align:center}
+.resultat .in{width:100%;min-width:0}
+.resultat h2{font-size:clamp(24px,6.1vw,48px);line-height:1.13;max-width:21ch;margin:0 auto 24px;font-stretch:104%}
+.tal{display:block;font-size:clamp(76px,25vw,216px);font-weight:800;line-height:1;letter-spacing:-.055em;font-stretch:106%;margin-bottom:clamp(18px,4vw,46px)}
+.resultat p{margin:0 auto;text-wrap:balance}
+.resultat .period{margin-top:42px}
+.resultat details{max-width:530px;margin:18px auto 0}
+.resultat summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+.resultat summary::-webkit-details-marker{display:none}
+.resultat summary::after{content:"+";font:400 24px/1 "IBM Plex Mono",monospace}
+.resultat details[open] summary::after{content:"−"}
+.resultat .lapp{text-align:left;color:var(--ink);margin-top:32px;padding:clamp(18px,5vw,36px)}
+.resultat table{border-collapse:collapse;width:100%;font-size:clamp(15px,4vw,18px)}
+.resultat caption{text-align:left;font-size:1.2em;line-height:1.2;font-weight:750;margin:10px 0 18px}
+.resultat th,.resultat td{padding:10px 0;border-bottom:1px solid #1b2b5240}
+.resultat tbody th{font-weight:400}
+.resultat tr>:last-child{text-align:right;font-weight:700;padding-left:8px;font-variant-numeric:tabular-nums}
+.resultat .lapp p{font-size:15px;margin-top:22px;color:var(--ink2)}
+@media(min-width:900px){.sok .in{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){
+  .exempel.ritad .traff{animation:fram .65s 1.15s backwards}
+  .exempel.ritad figcaption{animation:fram .65s 1.65s backwards}
+  .exempel.ritad figcaption path{animation-delay:1.65s}
+  .resultat.ritad .u::after{animation-delay:1.15s}
 }
 </style>
 </head>
@@ -426,12 +469,13 @@ figure,blockquote{margin:0}
 <div class="in">
 <div class="fm-topp">
 <div>
-<div class="sokruta" aria-hidden="true"><svg class="teckn" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>sula om klätterskor</span></div>
 <h2 id="klattrarna">Sen började klättrarna komma</h2>
 </div>
 <div>
 <p>Jag berättade om det i klätterklubben, och sedan har klättrare kommit in till butiken med sina skor.</p>
 <p>Jag gjorde också en egen sida om omsulning på fastminit.se, så att klättrare som söker kan hitta dit även långt från Uddevalla.</p>
+<p>Under tre månader visades just den sidan <strong>410 gånger</strong> i Google Sök och fick <strong>10 klick</strong>.</p>
+<p class="period">Google Search Console · 20 sep–19 dec 2026</p>
 </div>
 </div>
 <figure class="fm-skarm" data-staged="bild">
@@ -444,9 +488,49 @@ figure,blockquote{margin:0}
 <a class="fm-ga" href="https://fastminit.se/omsulning-klatterskor/">Se sidan på fastminit.se →</a>
 </div>
 </section>
+<section class="sida sok" id="sokresultat" data-tema="papper" aria-labelledby="hittar">
+<div class="in">
+  <div>
+    <h2 id="hittar">Men hittar folk <span class="u">dit?</span></h2>
+    <p>Den 21 december 2026 sökte jag på ”skomakare bohuslän”. På skärmbilden ligger Fast Minit först bland webbträffarna under kartan, före Eniro.</p>
+    <a class="original" href="/bilder/fastminit-sok-2026-12-21.jpg" target="_blank" rel="noopener">Se skärmbilden från Google <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="exempel" aria-label="Illustration av sökningen den 21 december 2026">
+    <div class="sokruta" ><svg class="teckn" aria-hidden="true" viewBox="0 0 360 64"><path pathLength="1" style="--i:0" d="M38 6 H322 A26 26 0 0 1 322 58 H38 A26 26 0 0 1 38 6 Z"/><circle pathLength="1" style="--i:1" cx="46" cy="31" r="9"/><path pathLength="1" style="--i:2" d="M53 38 L62 47"/></svg><span>skomakare bohuslän</span></div>
+    <div class="traff">
+      <span class="doman">fastminit.se</span>
+      <a href="https://fastminit.se/">Fast Minit – Skomakare i Uddevalla</a>
+      <p>Skomakare i Uddevalla på Torp Köpcentrum. Vi lagar skor, väskor, klockor och nycklar – och sular om klätterskor för dig som klättrar i Bohuslän.</p>
+    </div>
+    <figcaption><svg class="teckn" aria-hidden="true" viewBox="0 0 86 55"><path pathLength="1" d="M81 47 Q16 52 11 6 M4 22 L11 5 26 17"/></svg>Här är Fast Minit!</figcaption>
+  </figure>
+</div>
+</section>
+<section class="sida resultat" data-tema="natt" id="resultat" aria-labelledby="antal">
+<div class="in">
+  <h2 id="antal"><span class="tal"><span aria-hidden="true" id="raknare">2 373</span><span class="sr">2 373</span></span> gånger visades fastminit.se i Googles sökresultat.</h2>
+  <p>Det ledde till <strong class="u">271 klick</strong> till hemsidan.</p>
+  <p class="period">Google Search Console<br>20 september–19 december 2026</p>
+  <details>
+    <summary>Se fler sökresultat</summary>
+    <div class="lapp" data-tema="papper">
+      <table>
+        <caption>Genomsnittlig position på Google</caption>
+        <thead><tr><th scope="col">Sökning</th><th scope="col">Position</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">skomakare uddevalla torp</th><td>1,18</td></tr>
+          <tr><th scope="row">skomakare torp</th><td>1,57</td></tr>
+          <tr><th scope="row">skomakare uddevalla</th><td>2,11</td></tr>
+        </tbody>
+      </table>
+      <p>Placeringarna är genomsnitt för hela perioden. En enskild sökning kan ge ett annat resultat.</p>
+    </div>
+  </details>
+</div>
+</section>
 <section class="sida fm-av forts" data-tema="papper" aria-labelledby="kunden">
 <div class="in">
-<h2 id="kunden" class="sr">Från Fast Minit</h2>
+<h2 id="kunden">Och vad säger Hassan?</h2>
 <figure class="fm-citat lapp">
 <blockquote><p>Vi har fått många nya kunder till skomakeriet på Torp sen Samuel hjälpte oss med hemsidan. Innan fanns mitt skomakeri inte på nätet alls. Nu ringer kunder från Norrland och vill ha hjälp att sula om sina klätterskor. Tack!</p></blockquote>
 <figcaption class="etikett">Fast Minit, Uddevalla</figcaption>
@@ -488,15 +572,29 @@ figure,blockquote{margin:0}
 </main>
 <footer data-tema="natt" aria-label="Företagsuppgifter"><span style="white-space:nowrap">Samuel Hedberg</span> · <span style="white-space:nowrap">Enskild firma</span> · <span style="white-space:nowrap">Godkänd för F-skatt</span><br><span style="display:inline-block;margin-top:4px;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.7">Jag driver också <a href="https://knivverket.se/" style="text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px">Knivverket</a>.</span></footer>
 <script>
+function raknaVisningar() {
+  const tal = document.getElementById('raknare');
+  const slut = Number(tal.textContent.replace(/\s/g, ''));
+  const start = performance.now();
+  function steg(nu) {
+    const t = Math.min(1, Math.max(0, (nu - start) / 1250));
+    tal.textContent = Math.round(slut * (1 - (1 - t) ** 3)).toString().replace(/(\d)(\d{3})$/, '$1 $2');
+    if (t < 1) requestAnimationFrame(steg);
+  }
+  requestAnimationFrame(steg);
+}
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('ritad');
+      if (entry.target.id === 'resultat' && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        raknaVisningar();
+      }
       observer.unobserve(entry.target);
     }
   }, {rootMargin:'0px 0px -14% 0px'});
-  document.querySelectorAll('.visning,.fm-ide,.sula,.sokruta,.lapp,.kontakt').forEach(el => observer.observe(el));
+  document.querySelectorAll('.visning,.fm-ide,.sula,.sokruta,.fm-citat,.kontakt,.sok,.exempel,.resultat').forEach(el => observer.observe(el));
 }
 </script>
 </body>
