@@ -6,7 +6,6 @@
   var start=stig==='/';
   var lugn=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var KUNDER=[['/case/fast-minit/','Fast Minit'],['/case/renprodukter-bohuslan/','Renprodukter'],['/case/thai-lam-dee/','Thai Lam-Dee']];
   var RADER=[
     [start?'#hero':'/','Start',start],
     ['/case/','Case',stig.indexOf('/case/')===0],
@@ -30,9 +29,8 @@
   var lista=RADER.map(function(r,i){
     return '<li><a href="'+r[0]+'" style="--i:'+i+'"'+(r[2]?' aria-current="page"':'')+'><span class="hm-nr" aria-hidden="true">0'+(i+1)+'</span><span class="hm-ordet">'+r[1]+STRECK+'</span></a></li>';
   }).join('');
-  var kunder=KUNDER.map(function(k){return '<a href="'+k[0]+'"'+(stig===k[0]?' aria-current="page"':'')+'>'+k[1]+'</a>'}).join('');
   meny.innerHTML='<nav class="hm-in" aria-label="Huvudmeny"><ol class="hm-lista">'+lista+'</ol>'+
-    '<div class="hm-fot"><div><span class="hm-etikett">Kundcase</span><div class="hm-kunder">'+kunder+'</div></div>'+
+    '<div class="hm-fot">'+
     '<div class="hm-nas"><p class="hm-hand">Hör av dig!</p><a href="mailto:samuel@hedbergwebb.se">samuel@hedbergwebb.se</a><a href="tel:+46725202993">072-520 29 93</a></div></div></nav>';
 
   d.body.insertBefore(meny,d.body.firstChild);
@@ -85,7 +83,7 @@
       if(history.replaceState)history.replaceState(null,'',url.hash==='#hero'?stig:url.hash);
     },bort?(lugn?60:420):0);
   }
-  meny.addEventListener('click',hopp);
+  meny.addEventListener('click',function(e){if(e.target.closest('a'))hopp(e);else stang_(true)});
   hm.addEventListener('click',function(e){if(!e.target.closest('.hm-knapp'))hopp(e)});
 
   /* färgen följer sektionen under sidhuvudet */

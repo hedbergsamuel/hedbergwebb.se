@@ -100,22 +100,13 @@ html.hm-oppen .hm-lista a[aria-current] .hm-streck{clip-path:inset(-50% 0 -50% 0
 .hm-lista a:focus-visible{outline:none}
 .hm-lista a:focus-visible .hm-streck{clip-path:inset(-50% 0 -50% 0)}
 
-/* foten: kunderna och hur man når mig */
-.hm-fot{display:grid;gap:28px 48px;align-items:end;
-  opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+/* foten: hur man når mig */
+.hm-fot{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 html.hm-oppen .hm-fot{opacity:1;transform:none;transition-delay:.5s}
-@media (min-width:760px){.hm-fot{grid-template-columns:1fr auto}}
-.hm-etikett{display:block;margin-bottom:10px;font:400 11px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--kram2,#A9B2C9);opacity:.7}
-.hm-kunder{display:flex;flex-wrap:wrap;gap:0 22px}
-@media (max-width:759px){.hm-kunder{gap:0 16px}.hm-kunder a{letter-spacing:.09em}}
-.hm-kunder a,.hm-nas a{
-  font:400 12px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--kram2,#A9B2C9);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:color .25s}
-.hm-kunder a:hover,.hm-nas a:hover,.hm-kunder a:focus-visible,.hm-nas a:focus-visible,.hm-kunder a[aria-current]{color:var(--kram,#EFE7D4)}
-.hm-kunder a[aria-current]{text-decoration:underline;text-decoration-color:#D8CBAE;text-underline-offset:6px;text-decoration-thickness:1px}
 .hm-nas{display:flex;flex-direction:column;align-items:flex-start}
-@media (min-width:760px){.hm-nas{align-items:flex-end;text-align:right}}
-.hm-nas a{text-transform:none;letter-spacing:.02em;font-size:14px}
+.hm-nas a{font:400 14px/1 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.02em;
+  color:var(--kram2,#A9B2C9);text-decoration:none;min-height:40px;display:inline-flex;align-items:center;transition:color .25s}
+.hm-nas a:hover,.hm-nas a:focus-visible{color:var(--kram,#EFE7D4)}
 .hm-hand{font:600 clamp(24px,3vw,30px)/1 'Caveat',cursive;color:#D8CBAE;transform:rotate(-3deg);margin:0 0 6px}
 
 /* sidans egna kontaktlänk uppe till höger ersätts av sidhuvudets */
