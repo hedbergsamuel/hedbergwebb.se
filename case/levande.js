@@ -67,6 +67,13 @@
     }));
     const mjuk = t => t * t * (3 - 2 * t);
     const ut = t => 1 - Math.pow(1 - t, 4);
+    // Står still, accelererar mjukt under de första sekunderna, glider i jämn fart och bromsar in mot botten.
+    const fart = t => {
+      const a = .22, b = .16, v = 1 / (1 - a / 2 - b / 2);
+      if (t < a) return v * t * t / (2 * a);
+      if (t > 1 - b) return 1 - v * (1 - t) * (1 - t) / (2 * b);
+      return v * (t - a / 2);
+    };
     const inUt = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const satt = r => {
       const langd = Math.max(0, r.bana.offsetHeight - r.el.clientHeight);
@@ -81,8 +88,8 @@
     steg.unshift({fran: 0, till: 0, tid: 1400});
     steg.push({fran: 1, till: 1, tid: 900}, {fran: 1, till: 0, tid: 1700, kurva: inUt});
     const glid = [
-      {fran: 0, till: 0, tid: 900}, {fran: 0, till: 1, tid: 18000, kurva: mjuk},
-      {fran: 1, till: 1, tid: 2200}, {fran: 1, till: 0, tid: 2600, kurva: inUt}, {fran: 0, till: 0, tid: 1200}
+      {fran: 0, till: 0, tid: 1800}, {fran: 0, till: 1, tid: 16000, kurva: fart},
+      {fran: 1, till: 1, tid: 2200}, {fran: 1, till: 0, tid: 2600, kurva: inUt}
     ];
     const lopp = {bladdra: steg, glid};
     const varv = {};
@@ -129,7 +136,7 @@
         if (!r.syns && lopp[r.typ] && r.start) r.stopp = performance.now() - r.start;
       });
       kor();
-    }, {rootMargin: '80px 0px'});
+    }, {threshold: .6});
     lagen.forEach(r => {
       syn.observe(r.el);
       r.bana.addEventListener('load', () => satt(r));
