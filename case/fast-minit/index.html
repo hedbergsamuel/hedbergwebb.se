@@ -329,9 +329,10 @@ figure,blockquote{margin:0}
 .fm-ga{display:block;width:fit-content;margin-inline:auto;margin-top:22px;padding:12px 0;font-weight:650}
 .fm-skarm{max-width:960px;margin:auto}
 .fm-skarm .ram{max-width:600px;margin:auto}
-.fm-skarm .ram img{aspect-ratio:1.9;object-fit:cover;object-position:left}
+.fm-skarm .skarmar{position:relative;padding:0 15% 34% 0}
+.fm-skarm .rull-dator{aspect-ratio:1.55}
 .fm-skarm .ram-bar{background:var(--ink);color:var(--paper)}
-.fm-skarm .telefon{display:none}
+.fm-skarm .telefon{width:32%}
 .forts{text-align:center}
 .forts h2{margin:0 auto clamp(48px,6vw,80px)}
 .fm-citat.lapp{max-width:740px;text-align:left;margin:0 auto;padding:clamp(24px,5vw,58px)}
@@ -340,8 +341,9 @@ figure,blockquote{margin:0}
 .fm-citat figcaption{margin-top:24px}
 @media(min-width:760px){
   .fm-skarm .ram{max-width:none}
-  .fm-skarm .ram img{aspect-ratio:auto}
-  .fm-skarm .telefon{display:block;position:static;width:100%;border-radius:16px}
+  .fm-skarm .skarmar{padding:0}
+  .fm-skarm .rull-dator{aspect-ratio:1400/580}
+  .fm-skarm .telefon{position:relative;width:100%;border-radius:16px}
   .skarmar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,1fr);align-items:center;gap:4%}
 }
 @media(min-width:900px){
@@ -420,7 +422,7 @@ figure,blockquote{margin:0}
 <figure class="visning" data-staged="bild">
 <div class="ram skarm"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>fastminit.se</span></div>
 <img src="/bilder/fastminit-dator-2026-12-800.webp" srcset="/bilder/fastminit-dator-2026-12-800.webp 800w, /bilder/fastminit-dator-2026-12-1400.webp 1400w" sizes="(min-width:900px) 550px, 80vw" width="1400" height="875" loading="lazy" alt="Fast Minits startsida med verkstadsfoto och länkar till butikens tjänster och vägbeskrivning"></div>
-<div class="telefon"><img src="/bilder/fastminit-mobil-2026-12-300.webp" width="300" height="650" alt="Fast Minits startsida i mobilformat" loading="lazy"></div>
+<div class="telefon rull" data-rull="bladdra"><img class="rull-bana" src="/bilder/rull/fastminit-start-mobil-rull.webp" width="600" height="4482" alt="Fast Minits startsida i mobilformat"><img class="rull-topp" src="/bilder/rull/fastminit-start-mobil-topp.webp" width="600" height="134" alt=""></div>
 </figure>
 </div>
 </div>
@@ -471,8 +473,8 @@ figure,blockquote{margin:0}
 <figure class="fm-skarm" data-staged="bild">
 <div class="skarmar">
 <div class="ram skarm"><div class="ram-bar" aria-hidden="true"><i></i><i></i><i></i><span>fastminit.se/omsulning-klatterskor/</span></div>
-<img src="/bilder/fastminit-klattersida-dator-2026-12-800.webp" srcset="/bilder/fastminit-klattersida-dator-2026-12-800.webp 800w, /bilder/fastminit-klattersida-dator-2026-12-1400.webp 1400w, /bilder/fastminit-klattersida-dator-2026-12-2000.webp 2000w" sizes="(min-width: 1100px) 800px, 100vw" width="1400" height="470" alt="Fast Minits sida om omsulning av klätterskor i Uddevalla och Bohuslän" loading="lazy"></div>
-<div class="telefon"><img src="/bilder/fastminit-klattersida-mobil-2026-12-600.webp" srcset="/bilder/fastminit-klattersida-mobil-2026-12-300.webp 300w, /bilder/fastminit-klattersida-mobil-2026-12-600.webp 600w, /bilder/fastminit-klattersida-mobil-2026-12-900.webp 900w" sizes="200px" width="300" height="649" alt="Samma sida på en mobil: avsnittet När ska du sula om klätterskorna? med fyra tecken att hålla koll på" loading="lazy" decoding="async"></div>
+<div class="rull rull-dator" data-rull="scroll"><img class="rull-bana" src="/bilder/rull/fastminit-klattersida-dator-rull.webp" width="1400" height="2326" alt="Fast Minits sida om omsulning av klätterskor i Uddevalla och Bohuslän" loading="lazy"><img class="rull-topp" src="/bilder/rull/fastminit-klattersida-dator-topp.webp" width="1400" height="74" alt="" loading="lazy"></div></div>
+<div class="telefon rull" data-rull="scroll"><img class="rull-bana" src="/bilder/rull/fastminit-klattersida-mobil-rull.webp" width="600" height="4963" alt="Samma sida på en mobil, från toppen ner genom tecknen på att det är dags att sula om" loading="lazy"><img class="rull-topp" src="/bilder/rull/fastminit-klattersida-mobil-topp.webp" width="600" height="114" alt="" loading="lazy"></div>
 </div>
 </figure>
 <a class="fm-ga" href="https://fastminit.se/omsulning-klatterskor/">Se sidan på fastminit.se →</a>

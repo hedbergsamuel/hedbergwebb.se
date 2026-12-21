@@ -2,6 +2,9 @@
 (function () {
   const rot = document.documentElement;
   rot.classList.add('levande');
+  // Varje sida klipper sina skarvar med en egen sax, se levande.css.
+  const sax = {'fast-minit': 'sula', 'renprodukter-bohuslan': 'fjall', 'thai-lam-dee': 'markis'};
+  rot.dataset.kant = sax[location.pathname.split('/')[2]] || 'riven';
   const sidor = [...document.querySelectorAll('main > .sida')];
   if (!sidor.length) return;
 
@@ -48,5 +51,80 @@
       kontakt.classList.add('framme');
       iakttagare.disconnect();
     }, {threshold: .5}).observe(kontakt);
+  }
+
+  // Skärmar som scrollar igenom kundens riktiga sida.
+  // data-rull="scroll": följer läsarens egen scrollning, med lite eftersläp som en riktig tumme.
+  // data-rull="bladdra": någon bläddrar i lugn takt när skärmen syns, och börjar om från toppen.
+  const rullar = [...document.querySelectorAll('.rull[data-rull]')];
+  const rorlig = matchMedia('(prefers-reduced-motion: no-preference)');
+  if (rullar.length && rorlig.matches && 'IntersectionObserver' in window) {
+    const lagen = rullar.map(el => ({
+      el, bana: el.querySelector('.rull-bana'), typ: el.dataset.rull,
+      ref: el.closest('figure, .visning') || el, nu: 0, mal: 0, syns: false, start: 0
+    }));
+    const mjuk = t => t * t * (3 - 2 * t);
+    const ut = t => 1 - Math.pow(1 - t, 4);
+    const inUt = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const satt = r => {
+      const langd = Math.max(0, r.bana.offsetHeight - r.el.clientHeight);
+      r.bana.style.translate = '0 ' + (-r.nu * langd).toFixed(1) + 'px';
+    };
+    // Bläddrandet: stanna, svep, stanna … ner till botten, vila, och glid tillbaka upp.
+    const steg = [];
+    [0, .15, .31, .48, .65, .83, 1].reduce((fran, till) => {
+      if (till > fran) steg.push({fran, till, tid: 1100, kurva: ut}, {fran: till, till, tid: 1500});
+      return till;
+    });
+    steg.unshift({fran: 0, till: 0, tid: 1400});
+    steg.push({fran: 1, till: 1, tid: 900}, {fran: 1, till: 0, tid: 1700, kurva: inUt});
+    const varv = steg.reduce((s, x) => s + x.tid, 0);
+    const bladdra = (r, tid) => {
+      let t = (tid - r.start) % varv;
+      for (const x of steg) {
+        if (t <= x.tid) { r.nu = x.fran + (x.till - x.fran) * (x.kurva ? x.kurva(t / x.tid) : 1); return; }
+        t -= x.tid;
+      }
+    };
+    const malFor = r => {
+      const b = r.ref.getBoundingClientRect(), h = innerHeight;
+      const p = (h * .9 - (b.top + b.height / 2)) / (h * .75);
+      return mjuk(Math.min(1, Math.max(0, p)));
+    };
+    let ruta = 0;
+    const bild = tid => {
+      ruta = 0;
+      let mer = false;
+      for (const r of lagen) {
+        if (!r.syns) continue;
+        if (r.typ === 'bladdra') {
+          if (!r.start) r.start = tid;
+          bladdra(r, tid); mer = true;
+        } else {
+          r.mal = malFor(r);
+          r.nu += (r.mal - r.nu) * .12;
+          if (Math.abs(r.mal - r.nu) < .0004) r.nu = r.mal; else mer = true;
+        }
+        satt(r);
+      }
+      if (mer) ruta = requestAnimationFrame(bild);
+    };
+    const kor = () => { if (!ruta && !document.hidden) ruta = requestAnimationFrame(bild); };
+    const syn = new IntersectionObserver(poster => {
+      poster.forEach(p => {
+        const r = lagen.find(x => x.el === p.target);
+        r.syns = p.isIntersecting;
+        if (r.syns && r.typ === 'bladdra' && r.start) r.start = performance.now() - r.stopp;
+        if (!r.syns && r.typ === 'bladdra' && r.start) r.stopp = performance.now() - r.start;
+      });
+      kor();
+    }, {rootMargin: '80px 0px'});
+    lagen.forEach(r => {
+      syn.observe(r.el);
+      r.bana.addEventListener('load', () => satt(r));
+    });
+    addEventListener('scroll', kor, {passive: true});
+    addEventListener('resize', () => lagen.forEach(satt), {passive: true});
+    document.addEventListener('visibilitychange', kor);
   }
 })();
