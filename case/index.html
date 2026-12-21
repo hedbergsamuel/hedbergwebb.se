@@ -200,7 +200,6 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .in{max-width:1120px;margin:0 auto}
 .etikett{font:400 12px/1.4 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
 .mark{color:var(--varning);font-weight:600}
-.stage{background:#FFF1D6;color:#8A3A12;border-bottom:2px solid #8A3A12;padding:10px var(--g);font:400 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
 /* topp */
 .hjalte{padding-top:0;padding-bottom:clamp(56px,9vw,120px)}
 .topp{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;min-height:clamp(56px,8vh,80px)}
@@ -345,7 +344,6 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 .racker .text>.svar{font-size:clamp(36px,4vw,56px);font-weight:800;line-height:1.1}
 @media (max-width:899px){
   :root{--g:clamp(20px,6vw,48px)}
-  .stage{font-size:11px;padding-block:8px}
   .topp{gap:6px}
   .topp ol{column-gap:8px}
   .topp li+li::before{margin-right:8px}
@@ -384,7 +382,6 @@ html.js .fraga.ritad .sokruta span{animation:skriv 1s steps(19) .7s forwards;cli
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute;width:0;height:0"><defs><filter id="blyerts" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="brus"/><feDisplacementMap in="SourceGraphic" in2="brus" scale="2.2" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
-<div class="stage" role="note">Förhandsvisning – inte godkänd för publicering. Sidan är inte publicerad.</div>
 <main>
 <header class="sida hjalte fh" data-tema="natt" aria-labelledby="rubrik">
 <div class="in">
