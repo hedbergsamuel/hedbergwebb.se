@@ -453,7 +453,7 @@ figure,blockquote{margin:0}
 </section>
 <section class="sida trafik" data-tema="natt" id="trafik" aria-labelledby="utveckling">
 <div class="in">
-  <div class="etikett">Renprodukter · 13 veckor</div>
+  <div class="etikett">Renprodukter</div>
   <h2 id="utveckling"><span class="u">2 035</span> visningar på Google.</h2>
   <p id="jamforelse">Hemsidan syntes 568 gånger i Googles sökresultat de första fyra veckorna och 839 gånger de sista. En ökning med <strong>48 %</strong>.</p>
   <figure hidden>
@@ -483,11 +483,11 @@ figure,blockquote{margin:0}
       </svg>
       <input type="range" min="0" max="9" value="9" aria-label="Visningar på Google under 28 dagar">
     </div>
-    <div class="datum" aria-hidden="true"><span>17 okt</span><span>7 nov</span><span>28 nov</span><span>19 dec</span></div>
-    <div class="avlas"><span></span><strong></strong></div>
+    <div class="datum" aria-hidden="true"><span>Start</span><span>Slut</span></div>
+    <div class="avlas"><strong></strong></div>
     <figcaption>Dra längs kurvan för att jämföra perioder.</figcaption>
   </figure>
-  <p class="period">Google Search Console · 20 sep–19 dec 2026</p>
+  <p class="period">Google Search Console</p>
 </div>
 </section>
 <section class="sida resultat" data-tema="natt" id="resultat" aria-labelledby="antal">
@@ -598,16 +598,11 @@ function valj(index) {
   graf.querySelector('.yta').setAttribute('d', kurva + ' V40 H0 Z');
   visaVecka();
 }
-const datum = new Intl.DateTimeFormat('sv-SE', {day:'numeric', month:'short'});
 function visaVecka() {
   const i = reglage.valueAsNumber;
-  const start = new Date(2026,8,20 + 7*i);
-  const slut = new Date(2026,8,47 + 7*i);
-  const vecka = datum.formatRange ? datum.formatRange(start,slut) : datum.format(start) + '–' + datum.format(slut);
   const antal = varden[i] + ' ' + matt.namn;
-  graf.querySelector('.avlas span').textContent = vecka;
   graf.querySelector('.avlas strong').textContent = antal;
-  reglage.setAttribute('aria-valuetext', vecka + ', ' + antal);
+  reglage.setAttribute('aria-valuetext', 'Punkt ' + (i+1) + ' av ' + varden.length + ', ' + antal);
   const x = 100*i/(varden.length-1) + '%';
   const y = 100*(1-varden[i]/matt.max) + '%';
   const linje = graf.querySelector('.punkt line');
