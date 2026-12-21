@@ -98,9 +98,12 @@ html.hm-oppen .hm-lista a[aria-current] .hm-streck{clip-path:inset(-50% 0 -50% 0
   .hm-lista:hover a{opacity:.38}
   .hm-lista a:hover,.hm-lista a:focus-visible{opacity:1}
   .hm-lista a:hover .hm-streck,.hm-lista a:focus-visible .hm-streck{clip-path:inset(-50% 0 -50% 0);transition-delay:0s}
+  /* bara ett streck i taget: när en annan länk pekas på drar sig den aktuella sidans streck tillbaka */
+  html.hm-oppen .hm-lista:has(a:hover) a[aria-current]:not(:hover) .hm-streck{clip-path:inset(-50% 0 -50% 100%);transition-delay:0s}
 }
 .hm-lista a:focus-visible{outline:none}
 .hm-lista a:focus-visible .hm-streck{clip-path:inset(-50% 0 -50% 0)}
+html.hm-oppen .hm-lista:has(a:focus-visible) a[aria-current]:not(:focus-visible) .hm-streck{clip-path:inset(-50% 0 -50% 100%);transition-delay:0s}
 
 /* foten: hur man når mig */
 .hm-fot{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
