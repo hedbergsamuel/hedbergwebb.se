@@ -4,9 +4,6 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
-  /* Analytics räknar bara riktiga besökare: rätt domän, ingen automatisering, känd robot eller testverktyg,
-     och först när någon rör sig på sidan. Robotar och skannrar som bara läser sidan räknas därför inte.
-     Egna besök: öppna hedbergwebb.se/?intern=1 en gång i varje webbläsare så räknas de inte (?intern=0 slår på igen). */
   (function(){
     var ua = navigator.userAgent || '';
     var host = location.hostname.replace(/^www\./, '');
@@ -546,7 +543,7 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
 .kontaktord:hover,.kontaktord:focus-visible{color:var(--ink)}
 .kontaktord:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 
-/* ---- SKISS kapitel 1: reflow-filmen ---- */
+/* ---- Kapitel 1: reflow-filmen ---- */
 .k1-hojd{position:relative;height:360vh;padding:0!important;overflow-x:clip}
 .k1-scen{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:8px;padding:clamp(14px,2.6vw,26px) 0 clamp(14px,2.4vw,22px);box-sizing:border-box}
 /* Rubriken finns kvar för skärmläsare och Google men syns inte: berättelsetexten är huvudsaken */
@@ -590,7 +587,7 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
   .k1-text{min-height:0}.k1-text .beat{position:static;opacity:1;transform:none;margin-bottom:12px;transition:none}
 }
 
-/* ---- SKISS kapitel 2: Googles röntgen ---- */
+/* ---- Kapitel 2: Googles röntgen ---- */
 .k2-hojd{position:relative;height:410vh;padding:0!important;overflow-x:clip}
 .k2-bild{grid-row:2;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:0;align-self:stretch}
 .k2-ram{position:relative;border:1.5px solid var(--ink);background:#0b1226;overflow:hidden;border-radius:12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55)}
@@ -641,7 +638,7 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
 }
 .k2-rm .k2-hojd{height:auto}
 
-/* ---- SKISS kapitel 3: Uppslaget (anteckningsboken) ---- */
+/* ---- Kapitel 3: Uppslaget (anteckningsboken) ---- */
 .k3-hojd{position:relative;height:375vh;padding:0!important;overflow-x:clip}
 .k3-bild{grid-row:2;position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;align-self:stretch;padding:44px 0 34px;box-sizing:border-box}
 #k3sek .k1-text{position:relative;z-index:8}
@@ -700,9 +697,6 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
 .idea{height:33px;font:600 25px/33px 'Caveat',cursive;white-space:nowrap;clip-path:inset(0 100% 0 0);color:#1B2B52}
 .idea:nth-child(odd){transform:rotate(-.4deg)}.idea:nth-child(even){transform:rotate(.3deg)}
 .k3-tip{position:absolute;width:11px;height:11px;border-radius:50%;background:#C2331F;box-shadow:0 0 0 3px rgba(194,51,31,.22);opacity:0;pointer-events:none;z-index:4;left:0;top:0}
-.k3-valj{display:none!important;position:fixed;left:max(10px,env(safe-area-inset-left,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;gap:0;font:400 11px/1 'IBM Plex Mono',monospace;background:#1B2B52;color:#F6EFDF;border-radius:4px;overflow:hidden}
-.k3-valj span{padding:7px 9px;opacity:.8}.k3-valj button{all:unset;cursor:pointer;padding:7px 10px;border-left:1px solid rgba(246,239,223,.3)}
-.k3-valj button[aria-pressed="true"]{background:#F6EFDF;color:#1B2B52;font-weight:700}.k3-valj button[aria-pressed="true"]::before{content:'● '}.k3-valj button:disabled{opacity:.4;cursor:default}
 .k3-stack .k3-hojd{height:auto}
 @media (max-width:759px){.k3-hojd{height:360vh}}
 @media (prefers-reduced-motion:reduce){.k3-hojd{height:auto}}
@@ -722,7 +716,7 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
 .bro-pil{display:block;margin:20px 0 0 4px;color:var(--graphite)}
 @media (max-width:759px){.bro-lista{grid-template-columns:1fr}.bro-lista li{padding-top:16px}}
 
-/* ---- Statisk topp: hero B (måttlinjen kant i kant) och Om mig. Inga scrollanimationer här. ---- */
+/* Statisk topp och Om mig */
 #hero2 *,#om2 *{animation:none!important}
 .hero2{min-height:100svh;display:flex!important;flex-direction:column;justify-content:center;padding:clamp(72px,10vh,120px) 0 clamp(48px,8vh,96px)!important;gap:0!important}
 .h2-topp{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:clamp(24px,5vw,64px)}
@@ -833,15 +827,8 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
 .h3-valv-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;display:block}
 .h3-valv{position:absolute;inset:0;border-radius:999px 999px 0 0;pointer-events:none}
 
-/* --- ramvariant A: tunn kräm-linje runt fotot --- */
-[data-ram="a"] .h3-valv{border:1.5px solid rgba(239,231,212,.6);border-bottom:0}
-/* --- ramvariant B (vald): valvet är skuret ur kräm-papperet och går ihop med golvet --- */
-[data-ram="b"] .h3-valv{background:var(--papper)}
-[data-ram="b"] .h3-portratt{--in:12px}
-/* --- ramvariant C: ingen ram; varmt ljus bakom och skugga under kanten --- */
-[data-ram="c"] .h3-portratt{--in:0px}
-[data-ram="c"] .h3-valv{inset:-14% -22% 0;border-radius:50%;background:radial-gradient(closest-side,rgba(239,226,196,.16),rgba(239,226,196,.05) 60%,transparent)}
-[data-ram="c"] .h3-valv-bild{box-shadow:0 0 0 1px rgba(239,231,212,.18),0 30px 80px -10px rgba(0,0,0,.55)}
+.h3-wrap .h3-valv{background:var(--papper)}
+.h3-wrap .h3-portratt{--in:12px}
 
 /* ================= SMALT (under 740px): en spalt, porträttet sist på fållen ================= */
 @media (max-width:679px){
@@ -858,10 +845,10 @@ article[data-tema="ren"] figure>div+div{box-shadow:0 40px 120px -10px rgba(255,1
   .h3-hej{margin-bottom:calc(var(--f)*.3)}
   .h3-sub{margin-top:0;font-size:clamp(22px,6.6vw,32px)}
   .h3-portratt{grid-column:1;grid-row:5;justify-self:end}
-  [data-ram="b"] .h3-portratt{--in:10px}
+  .h3-wrap .h3-portratt{--in:10px}
 }
 
-/* ================= OM MIG (vald variant A: kräm, lugn läsning, rubrik till vänster) ================= */
+/* Om mig */
 .h3-om{position:relative;isolation:isolate;background:var(--papper);color:var(--blak);
   padding:clamp(64px,10vw,140px) max(var(--g),calc((100vw - 1680px)/2)) clamp(72px,10vw,144px)}
 .h3-om::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blak);opacity:.12;-webkit-mask:var(--rut) 0 0/160px 160px repeat;mask:var(--rut) 0 0/160px 160px repeat}
@@ -1000,7 +987,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 
 <div style="position: relative; min-height: 100vh; box-sizing: border-box;">
 
-<div class="h3-wrap" data-ram="b">
+<div class="h3-wrap">
 <header class="h3-hero" data-tema="natt" id="hero" aria-labelledby="hej-rubrik">
   <div class="h3-ljusnat" aria-hidden="true"></div>
   <div class="h3-sken" aria-hidden="true"></div>
@@ -1118,7 +1105,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserve
 </div>
 </div>
 </section>
-<div class="k3-valj" id="k3valj"><span>PROTOTYP</span><button id="k3b-pan" type="button" aria-pressed="false">panorering</button><button id="k3b-flip" type="button" aria-pressed="true">vändning</button></div>
 <section class="sl-gang" data-tema="papper" aria-labelledby="gang">
   <div aria-hidden="true" data-draw="line" class="sl-streck"></div>
   <h2 id="gang">Så går det till</h2>
@@ -1370,7 +1356,7 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
 })();
 </script>
 <script>
-/* SKISS kapitel 1: sidan formar om sig på riktigt (46 verkliga bildrutor), styrd av scroll, och dragbar kant på slutet */
+/* Kapitel 1: sidan formar om sig på riktigt (46 verkliga bildrutor), styrd av scroll, och dragbar kant på slutet */
 (function(){
   var FR=[{"w":1440,"nav":[786,22,602,28],"burger":null,"cta":[[502,711,211,56],[733,710,205,58]]},{"w":1428,"nav":[774,22,602,28],"burger":null,"cta":[[496,711,211,56],[727,710,205,58]]},{"w":1416,"nav":[762,22,602,28],"burger":null,"cta":[[490,711,211,56],[721,710,205,58]]},{"w":1404,"nav":[750,22,602,28],"burger":null,"cta":[[484,711,211,56],[715,710,205,58]]},{"w":1392,"nav":[738,22,602,28],"burger":null,"cta":[[478,711,211,56],[709,710,205,58]]},{"w":1380,"nav":[726,22,602,28],"burger":null,"cta":[[472,711,211,56],[703,710,205,58]]},{"w":1368,"nav":[714,22,602,28],"burger":null,"cta":[[466,711,211,56],[697,710,205,58]]},{"w":1356,"nav":[702,22,602,28],"burger":null,"cta":[[460,711,211,56],[691,710,205,58]]},{"w":1344,"nav":[690,22,602,28],"burger":null,"cta":[[454,711,211,56],[685,710,205,58]]},{"w":1332,"nav":[678,22,602,28],"burger":null,"cta":[[448,711,211,56],[679,710,205,58]]},{"w":1320,"nav":[666,22,602,28],"burger":null,"cta":[[442,711,211,56],[673,710,205,58]]},{"w":1308,"nav":[654,22,602,28],"burger":null,"cta":[[436,711,211,56],[667,710,205,58]]},{"w":1296,"nav":[642,22,602,28],"burger":null,"cta":[[430,711,211,56],[661,710,205,58]]},{"w":1284,"nav":[630,22,602,28],"burger":null,"cta":[[424,711,211,56],[655,710,205,58]]},{"w":1272,"nav":[618,22,602,28],"burger":null,"cta":[[418,711,211,56],[649,710,205,58]]},{"w":1260,"nav":[606,22,602,28],"burger":null,"cta":[[412,711,211,56],[643,710,205,58]]},{"w":1248,"nav":[594,22,602,28],"burger":null,"cta":[[406,711,211,56],[637,710,205,58]]},{"w":1236,"nav":[582,22,602,28],"burger":null,"cta":[[400,711,211,56],[631,710,205,58]]},{"w":1224,"nav":[570,22,602,28],"burger":null,"cta":[[394,711,211,56],[625,710,205,58]]},{"w":1212,"nav":[558,22,602,28],"burger":null,"cta":[[388,711,211,56],[619,710,205,58]]},{"w":1200,"nav":[546,22,602,28],"burger":null,"cta":[[382,711,211,56],[613,710,205,58]]},{"w":1188,"nav":[534,22,602,28],"burger":null,"cta":[[376,711,211,56],[607,710,205,58]]},{"w":1176,"nav":[522,22,602,28],"burger":null,"cta":[[370,711,211,56],[601,710,205,58]]},{"w":1164,"nav":[510,22,602,28],"burger":null,"cta":[[364,711,211,56],[595,710,205,58]]},{"w":1152,"nav":[498,22,602,28],"burger":null,"cta":[[358,711,211,56],[589,710,205,58]]},{"w":1140,"nav":[486,22,602,28],"burger":null,"cta":[[352,711,211,56],[583,710,205,58]]},{"w":1128,"nav":[474,22,602,28],"burger":null,"cta":[[346,711,211,56],[577,710,205,58]]},{"w":1116,"nav":[462,22,602,28],"burger":null,"cta":[[340,711,211,56],[571,710,205,58]]},{"w":1104,"nav":[450,22,602,28],"burger":null,"cta":[[334,711,211,56],[565,710,205,58]]},{"w":1092,"nav":[438,22,602,28],"burger":null,"cta":[[328,711,211,56],[559,710,205,58]]},{"w":1080,"nav":[426,22,602,28],"burger":null,"cta":[[322,711,211,56],[553,710,205,58]]},{"w":1068,"nav":[414,22,602,28],"burger":null,"cta":[[316,711,211,56],[547,710,205,58]]},{"w":1056,"nav":[402,22,602,28],"burger":null,"cta":[[310,711,211,56],[541,710,205,58]]},{"w":1044,"nav":[390,22,602,28],"burger":null,"cta":[[304,711,211,56],[535,710,205,58]]},{"w":1032,"nav":[378,22,602,28],"burger":null,"cta":[[298,711,211,56],[529,710,205,58]]},{"w":1020,"nav":[366,22,602,28],"burger":null,"cta":[[292,711,211,56],[523,710,205,58]]},{"w":1008,"nav":[354,22,602,28],"burger":null,"cta":[[286,711,211,56],[517,710,205,58]]},{"w":996,"nav":[342,22,602,28],"burger":null,"cta":[[280,711,211,56],[511,710,205,58]]},{"w":984,"nav":[330,22,602,28],"burger":null,"cta":[[274,711,211,56],[505,710,205,58]]},{"w":972,"nav":[318,22,602,28],"burger":null,"cta":[[268,711,211,56],[499,710,205,58]]},{"w":960,"nav":[306,22,602,28],"burger":null,"cta":[[262,711,211,56],[493,710,205,58]]},{"w":948,"nav":[294,22,602,28],"burger":null,"cta":[[256,711,211,56],[487,710,205,58]]},{"w":936,"nav":[282,22,602,28],"burger":null,"cta":[[250,711,211,56],[481,710,205,58]]},{"w":924,"nav":[270,22,602,28],"burger":null,"cta":[[244,711,211,56],[475,710,205,58]]},{"w":912,"nav":[258,22,602,28],"burger":null,"cta":[[238,711,211,56],[469,710,205,58]]},{"w":900,"nav":[246,22,602,28],"burger":null,"cta":[[232,711,211,56],[463,710,205,58]]},{"w":888,"nav":[234,22,602,28],"burger":null,"cta":[[226,711,211,56],[457,710,205,58]]},{"w":876,"nav":[222,22,602,28],"burger":null,"cta":[[220,711,211,56],[451,710,205,58]]},{"w":864,"nav":[210,22,602,28],"burger":null,"cta":[[214,711,211,56],[445,710,205,58]]},{"w":852,"nav":[0,71,852,329],"burger":[800,22,28,28],"cta":[[208,711,211,56],[439,710,205,58]]},{"w":840,"nav":[0,71,840,329],"burger":[788,22,28,28],"cta":[[202,711,211,56],[433,710,205,58]]},{"w":828,"nav":[0,71,828,329],"burger":[776,22,28,28],"cta":[[196,711,211,56],[427,710,205,58]]},{"w":816,"nav":[0,71,816,329],"burger":[764,22,28,28],"cta":[[190,711,211,56],[421,710,205,58]]},{"w":804,"nav":[0,71,804,329],"burger":[752,22,28,28],"cta":[[184,711,211,56],[415,710,205,58]]},{"w":792,"nav":[0,71,792,329],"burger":[740,22,28,28],"cta":[[178,711,211,56],[409,710,205,58]]},{"w":780,"nav":[0,71,780,329],"burger":[728,22,28,28],"cta":[[172,711,211,56],[403,710,205,58]]},{"w":768,"nav":[0,71,768,329],"burger":[716,22,28,28],"cta":[[166,711,211,56],[397,710,205,58]]},{"w":756,"nav":[0,71,756,329],"burger":[704,22,28,28],"cta":[[160,711,211,56],[391,710,205,58]]},{"w":744,"nav":[0,71,744,329],"burger":[692,22,28,28],"cta":[[154,711,211,56],[385,710,205,58]]},{"w":732,"nav":[0,71,732,329],"burger":[680,22,28,28],"cta":[[148,711,211,56],[379,710,205,58]]},{"w":720,"nav":[0,71,720,329],"burger":[668,22,28,28],"cta":[[142,711,211,56],[373,710,205,58]]},{"w":708,"nav":[0,71,708,329],"burger":[656,22,28,28],"cta":[[136,711,211,56],[367,710,205,58]]},{"w":696,"nav":[0,71,696,329],"burger":[644,22,28,28],"cta":[[130,711,211,56],[361,710,205,58]]},{"w":684,"nav":[0,71,684,329],"burger":[632,22,28,28],"cta":[[124,711,211,56],[355,710,205,58]]},{"w":672,"nav":[0,71,672,329],"burger":[620,22,28,28],"cta":[[118,711,211,56],[349,710,205,58]]},{"w":660,"nav":[0,71,660,329],"burger":[608,22,28,28],"cta":[[112,711,211,56],[343,710,205,58]]},{"w":648,"nav":[0,71,648,329],"burger":[596,22,28,28],"cta":[[106,711,211,56],[337,710,205,58]]},{"w":636,"nav":[0,71,636,329],"burger":[584,22,28,28],"cta":[[100,711,211,56],[331,710,205,58]]},{"w":624,"nav":[0,71,624,329],"burger":[572,22,28,28],"cta":[[94,711,211,56],[325,710,205,58]]},{"w":612,"nav":[0,71,612,329],"burger":[560,22,28,28],"cta":[[88,711,211,56],[319,710,205,58]]},{"w":600,"nav":[0,71,600,329],"burger":[548,22,28,28],"cta":[[195,650,211,56],[198,726,205,58]]},{"w":588,"nav":[0,71,588,329],"burger":[536,22,28,28],"cta":[[189,650,211,56],[192,726,205,58]]},{"w":576,"nav":[0,71,576,329],"burger":[524,22,28,28],"cta":[[183,650,211,56],[186,726,205,58]]},{"w":564,"nav":[0,71,564,329],"burger":[512,22,28,28],"cta":[[177,650,211,56],[180,726,205,58]]},{"w":552,"nav":[0,71,552,329],"burger":[500,22,28,28],"cta":[[171,650,211,56],[174,726,205,58]]},{"w":540,"nav":[0,71,540,329],"burger":[488,22,28,28],"cta":[[165,650,211,56],[168,726,205,58]]},{"w":528,"nav":[0,71,528,329],"burger":[476,22,28,28],"cta":[[159,650,211,56],[162,726,205,58]]},{"w":516,"nav":[0,71,516,329],"burger":[464,22,28,28],"cta":[[153,650,211,56],[156,726,205,58]]},{"w":504,"nav":[0,71,504,329],"burger":[452,22,28,28],"cta":[[147,650,211,56],[150,726,205,58]]},{"w":492,"nav":[0,71,492,329],"burger":[440,22,28,28],"cta":[[141,650,211,56],[144,726,205,58]]},{"w":480,"nav":[0,71,480,329],"burger":[428,22,28,28],"cta":[[135,650,211,56],[138,726,205,58]]},{"w":468,"nav":[0,71,468,329],"burger":[416,22,28,28],"cta":[[129,650,211,56],[132,726,205,58]]},{"w":456,"nav":[0,71,456,329],"burger":[404,22,28,28],"cta":[[123,650,211,56],[126,726,205,58]]},{"w":444,"nav":[0,71,444,329],"burger":[392,22,28,28],"cta":[[117,650,211,56],[120,726,205,58]]},{"w":432,"nav":[0,71,432,329],"burger":[380,22,28,28],"cta":[[111,650,211,56],[114,726,205,58]]},{"w":420,"nav":[0,71,420,329],"burger":[368,22,28,28],"cta":[[105,650,211,56],[108,726,205,58]]},{"w":408,"nav":[0,71,408,329],"burger":[356,22,28,28],"cta":[[99,650,211,56],[102,726,205,58]]},{"w":396,"nav":[0,71,396,329],"burger":[344,22,28,28],"cta":[[93,650,211,56],[96,726,205,58]]},{"w":384,"nav":[0,71,384,329],"burger":[332,22,28,28],"cta":[[87,650,211,56],[90,726,205,58]]},{"w":372,"nav":[0,71,372,329],"burger":[320,22,28,28],"cta":[[81,650,211,56],[84,726,205,58]]},{"w":360,"nav":[0,71,360,329],"burger":[308,22,28,28],"cta":[[75,650,211,56],[78,726,205,58]]}],N=FR.length,BAR=30,H0=880;
   var sec=document.getElementById('k1sek');if(!sec)return;
@@ -1389,7 +1375,6 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
     K=Math.max(0.12,Math.min(avH/H0,avW/FR[start].w));
   }
   function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
-  /* tempo: vikt per sträcka (gammalt p) tar bort tomgång utan att ändra något annat */
   function warp(u,W){var tot=0,i,w,acc=0;for(i=0;i<W.length;i++)tot+=W[i][2];for(i=0;i<W.length;i++){w=W[i][2]/tot;if(u<=acc+w||i===W.length-1)return W[i][0]+(w>0?clamp((u-acc)/w,0,1):1)*(W[i][1]-W[i][0]);acc+=w}return 1}
   var WK=[[0,0,.05],[0,.16,.16],[.16,.16,.05],[.16,.5,.34],[.5,.5,.05],[.5,.8,.3],[.8,1,.1]];
   function prog(){var r=sec.getBoundingClientRect(),tot=sec.offsetHeight-innerHeight;return tot>0?warp(clamp(-r.top/tot,0,1),WK):0}
@@ -1443,7 +1428,7 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
 })();
 </script>
 <script>
-/* SKISS kapitel 2: Googles röntgen. Allt innehåll kommer ur Fast Minits riktiga sida. */
+/* Kapitel 2: Googles röntgen. Allt innehåll kommer ur Fast Minits riktiga sida. */
 (function(){
   var DATA={"head":"Fast Minit – Skomakare i Uddevalla | Omsulning av klätterskor","desc":"Skomakare i Uddevalla på Torp Köpcentrum. Vi lagar skor, väskor, klockor och nycklar – och sular om klätterskor för dig som klättrar i Bohuslän. Välkommen till Fast Minit!","d":{"pw":1440,"stripH":1980,"headH":230,"els":[{"tag":"li","text":"Tjänster","r":[952,30,54,26]},{"tag":"li","text":"Klätterskor","r":[1047,30,73,26]},{"tag":"li","text":"Om oss","r":[1160,30,51,26]},{"tag":"li","text":"Kontakt","r":[1251,30,117,26]},{"tag":"h1","text":"När något går sönder fixar vi det.","r":[72,285,620,137]},{"tag":"p","text":"Skor, väskor, klockor och nycklar – vi lagar, vårdar och kopierar på Torp Köpcentrum. Kom förbi så tar vi en titt direkt.","r":[72,445,500,62]},{"tag":"img","text":"Fast Minit skomakare på Torp Köpcentrum i Uddevalla","r":[790,130,578,669]},{"tag":"h2","text":"Omsulning av klätterskor","r":[72,750,650,112]},{"tag":"p","text":"Bohuslän är ett av norra Europas mest kända klätterområden – och graniten sliter hårt på gummit. Istället för att köpa nya kan du sula om dina klätter","r":[72,882,650,121]},{"tag":"p","text":"Vi byter slitna sulor och lagar randen innan slitaget når skons ovandel. Lämna in dina skor hos oss på Torp Köpcentrum – vi tar en titt direkt och ger","r":[72,1023,650,91]},{"tag":"li","text":"Omsulning & sulbyte","r":[72,1141,321,43]},{"tag":"li","text":"Randlagning","r":[401,1141,321,43]},{"tag":"li","text":"Tåskydd","r":[72,1192,321,43]},{"tag":"li","text":"Sömmar & mindre lagningar","r":[401,1192,321,43]},{"tag":"img","text":"Klätterskor med sliten sula på granitklippa i Bohuslän – omsulning av klätterskor hos Fast Minit i Uddevalla","r":[802,840,566,424]},{"tag":"h2","text":"Vi finns här – kom in","r":[370,1410,700,102]},{"tag":"p","text":"Ingen bokning krävs. Ta med det som behöver fixas så tar vi en titt direkt – utan kostnad och utan förbehåll. Vi hittar alltid en lösning.","r":[370,1532,700,62]},{"tag":"a","text":"Ring oss","r":[757,1634,121,57]},{"tag":"h2","text":"Vi finns på Torp Köpcentrumi Uddevalla","r":[270,1930,640,224]}],"img":"film-ram/k2-d.webp"},"m":{"pw":390,"stripH":2700,"headH":230,"els":[{"tag":"h1","text":"När något går sönder fixar vi det.","r":[20,160,351,126]},{"tag":"p","text":"Skor, väskor, klockor och nycklar – vi lagar, vårdar och kopierar på Torp Köpcentrum. Kom förbi så tar vi en titt direkt.","r":[20,310,351,92]},{"tag":"li","text":"Ingen bokning behövs","r":[20,634,154,23]},{"tag":"li","text":"Kostnadsfri bedömning","r":[206,634,164,23]},{"tag":"li","text":"Öppet alla dagar","r":[20,667,121,23]},{"tag":"img","text":"Fast Minit skomakare på Torp Köpcentrum i Uddevalla","r":[20,737,351,263]},{"tag":"h2","text":"Omsulning av klätterskor","r":[20,990,351,106]},{"tag":"p","text":"Bohuslän är ett av norra Europas mest kända klätterområden – och graniten sliter hårt på gummit. Istället för att köpa nya kan du sula om dina klätter","r":[20,1116,351,211]},{"tag":"p","text":"Vi byter slitna sulor och lagar randen innan slitaget når skons ovandel. Lämna in dina skor hos oss på Torp Köpcentrum – vi tar en titt direkt och ger","r":[20,1347,351,151]},{"tag":"li","text":"Omsulning & sulbyte","r":[20,1526,172,43]},{"tag":"li","text":"Randlagning","r":[199,1526,172,43]},{"tag":"li","text":"Tåskydd","r":[20,1576,172,65]},{"tag":"li","text":"Sömmar & mindre lagningar","r":[199,1576,172,65]},{"tag":"h2","text":"Vi finns här – kom in","r":[20,1890,351,64]},{"tag":"p","text":"Ingen bokning krävs. Ta med det som behöver fixas så tar vi en titt direkt – utan kostnad och utan förbehåll. Vi hittar alltid en lösning.","r":[20,1974,351,123]},{"tag":"a","text":"Ring oss","r":[232,2137,121,57]},{"tag":"h2","text":"Vi finns på Torp Köpcentrumi Uddevalla","r":[20,2433,351,141]},{"tag":"p","text":"Kom förbi när du är i närheten – du behöver inte boka i förväg. Vi tar en snabb titt på ditt ärende utan kostnad och berättar vad vi kan göra.","r":[20,2594,351,127]}],"img":"film-ram/k2-m.webp"}};
   var sec=document.getElementById('k2sek');if(!sec)return;
@@ -1549,7 +1534,7 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
 })();
 </script>
 <script>
-/* SKISS kapitel 3: Uppslaget. Två varianter: panorering och riktig 3D-bladvändning (bara dator). */
+/* Kapitel 3 använder panorering på mobil och bladvändning på datorer med 3D-stöd. */
 (function(){
   var sec=document.getElementById('k3sek');if(!sec)return;
   var vy=document.getElementById('k3vy'),strip=document.getElementById('k3strip'),bok=document.getElementById('k3bok'),leaf=document.getElementById('k3leaf'),front=document.getElementById('k3front'),back=document.getElementById('k3back'),right=document.getElementById('k3right'),blank=document.getElementById('k3blank'),bild=document.getElementById('k3bild');
@@ -1557,7 +1542,7 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
   var P1=tmp.querySelector('#k3p1'),P2=tmp.querySelector('#k3p2'),P3=tmp.querySelector('#k3p3');
   var beats=[].slice.call(document.querySelectorAll('#k3text .beat')),mob=matchMedia('(max-width:759px)'),rmq=matchMedia('(prefers-reduced-motion: reduce)');
   var can3d=!!(window.CSS&&CSS.supports&&CSS.supports('transform-style','preserve-3d'));
-  var params=new URLSearchParams(location.search),mode=(params.get('v')==='pan')?'pan':'flip',S={},K=1,PW=520,PH=680,vw=0;
+  var mode='flip',S={},K=1,PW=520,PH=680,vw=0;
   var IDEAS=['en ny rubrik','ett presentkort','en nyhetsruta','nya foton','en kampanj en vecka','öppettider som ändras','ett nyhetsbrev','en bokningsknapp','ett säsongserbjudande','en sida för företag','en fråga och svar-sida','tydligare knappar','en berättande text','uppdaterade priser','ett litet bildspel','en knapp för att dela','ett filmklipp','en ny färg','en karta','en sida för frågor','storbeställningar','ett jullov','en bild varje månad','och så vidare …'];
   var cols=bok.parentNode&&P3.querySelectorAll('.ideas .col'),lines=[];
   IDEAS.forEach(function(s,i){var d=document.createElement('div');d.className='idea';d.textContent=s;cols[i<12?0:1].appendChild(d);lines.push(d)});
@@ -1597,7 +1582,6 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
     var pgW=PW*K,pgH=PH*K;
     if(mode==='pan'){vy.style.width=(two?pgW*2:pgW)+'px';vy.style.height=pgH+'px';[P1,P2,P3].forEach(function(p){strip.appendChild(p)})}
     else{vy.style.width=(pgW*2)+'px';vy.style.height=pgH+'px';bok.style.width=(pgW*2)+'px';bok.style.height=pgH+'px';front.appendChild(P1);back.appendChild(P2);right.appendChild(P3);blank.style.width=pgW+'px';blank.style.height=pgH+'px'}
-    document.getElementById('k3b-pan').setAttribute('aria-pressed',mode==='pan');document.getElementById('k3b-flip').setAttribute('aria-pressed',mode==='flip');
     lw=[];S={};
   }
   function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
@@ -1625,11 +1609,8 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
     }
   }
   var tick=false;function on(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;update()})}}
-  function setMode(m){if(m==='flip'&&(!can3d||mob.matches))return;mode=m;place();update()}
-  var bp=document.getElementById('k3b-pan'),bf=document.getElementById('k3b-flip');
-  bp.addEventListener('click',function(){setMode('pan')});bf.addEventListener('click',function(){setMode('flip')});
-  function init(){if(mode==='flip'&&(!can3d||mob.matches))mode='pan';bf.disabled=!can3d||mob.matches;place();update()}
-  addEventListener('scroll',on,{passive:true});addEventListener('resize',function(){if(mode==='flip'&&mob.matches)mode='pan';bf.disabled=!can3d||mob.matches;place();update()});
+  function init(){if(mode==='flip'&&(!can3d||mob.matches))mode='pan';place();update()}
+  addEventListener('scroll',on,{passive:true});addEventListener('resize',function(){if(mode==='flip'&&mob.matches)mode='pan';place();update()});
   if(rmq.matches){document.documentElement.classList.add('k3-stack')}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(init);else init();addEventListener('load',init);
 })();
@@ -1665,7 +1646,6 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
   var bokst=[].slice.call(hero.querySelectorAll('.h3-hej>span'));
   var lugn=matchMedia('(prefers-reduced-motion: reduce)');
   if(lugn.matches)return;                         /* slutläget gäller direkt: inget rör sig */
-  var fas=new URLSearchParams(location.search).get('fas'); /* testkrok: frys vågen, 0–1 */
   var PERIOD=7000, FORSTA=700, SVEP=1700, PULS=1050;
   var t0=performance.now(), synlig=true, kor=false, raf=0, senast=t0;
   var mus=null, musLjus=0, ljus=0, lx=0, ly=0;
@@ -1681,7 +1661,6 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
     return x<=0||x>=1?0:Math.pow(Math.sin(Math.PI*x),2);
   }
   function vagLage(now){ /* var befinner sig vågens krön, i tid sedan den startade */
-    if(fas!==null)return parseFloat(fas)*SVEP;
     var t=now-t0-FORSTA; if(t<0)return -1;
     return t%PERIOD;
   }
@@ -1698,7 +1677,7 @@ if (/[?&]utm_/.test(location.search)) addEventListener('load', function () {
       if(mus){var dx=mus.x-mitt[i].x,dy=(mus.y-mitt[i].y)*.8,d=Math.sqrt(dx*dx+dy*dy),R=fsize*.62;
         h=Math.max(0,1-d/R);h=h*h*(3-2*h)}
       var mal=Math.max(w,h);
-      s[i]+=(mal-s[i])*(fas!==null?1:k);
+      s[i]+=(mal-s[i])*k;
       var x=s[i];
       /* tyngre men inte bredare: vikten upp, bredden ned lika mycket, så bokstaven sväller inåt och lyfter */
       var wght=Math.round(800+100*x), wdth=(100-7*x).toFixed(1), y=(-0.045*x).toFixed(4), sk=(1+0.025*x).toFixed(4);
