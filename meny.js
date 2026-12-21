@@ -39,20 +39,21 @@
   var knapp=hm.querySelector('.hm-knapp'),oppen=false,stang;
 
   function oppna(){
-    if(oppen)return;oppen=true;clearTimeout(stang);
+    if(oppen)return;oppen=true;stanger=false;clearTimeout(stang);
     var spalt=innerWidth-rot.clientWidth;
     meny.hidden=false;meny.scrollTop=0;
     rot.style.overflow='hidden';if(spalt>0)rot.style.paddingRight=spalt+'px';
     void meny.offsetWidth;
-    rot.classList.add('hm-oppen');hm.dataset.lage='syns';clearTimeout(vanta);satt(FARG.natt[0]);
+    rot.classList.add('hm-oppen');hm.dataset.lage='syns';takGardin(true);
     knapp.setAttribute('aria-expanded','true');knapp.setAttribute('aria-label','Stäng menyn');
     setTimeout(function(){var f=meny.querySelector('a[aria-current]')||meny.querySelector('a');if(oppen&&f)f.focus({preventScroll:true})},lugn?0:350);
   }
   function stang_(tillbaka){
-    if(!oppen)return;oppen=false;
+    if(!oppen)return;oppen=false;stanger=true;
+    takGardin(false);
     rot.classList.remove('hm-oppen');
     knapp.setAttribute('aria-expanded','false');knapp.setAttribute('aria-label','Meny');
-    stang=setTimeout(function(){meny.hidden=true;rot.style.overflow='';rot.style.paddingRight='';rull(true)},lugn?60:760);
+    stang=setTimeout(function(){stanger=false;meny.hidden=true;rot.style.overflow='';rot.style.paddingRight='';rull(true);puls()},lugn?60:760);
     if(tillbaka)knapp.focus({preventScroll:true});
   }
   knapp.addEventListener('click',function(){oppen?stang_(true):oppna()});
@@ -75,12 +76,13 @@
     var mal=d.getElementById(url.hash.slice(1));if(!mal)return;
     e.preventDefault();
     var bort=oppen;
-    stang_(false);
-    setTimeout(function(){
-      rot.style.overflow='';
-      mal.scrollIntoView({behavior:lugn?'auto':'smooth',block:'start'});
-      if(history.replaceState)history.replaceState(null,'',url.hash==='#hero'?stig:url.hash);
-    },bort?(lugn?60:420):0);
+    if(history.replaceState)history.replaceState(null,'',url.hash==='#hero'?stig:url.hash);
+    if(bort){
+      /* gardinen täcker allt: hoppa dit direkt, så lyfts gardinen av över rätt ställe */
+      rot.style.overflow='';rot.style.paddingRight='';
+      if(url.hash==='#hero')scrollTo({top:0,behavior:'instant'});else mal.scrollIntoView({behavior:'instant',block:'start'});
+      stang_(false);
+    }else mal.scrollIntoView({behavior:lugn?'auto':'smooth',block:'start'});
   }
   meny.addEventListener('click',function(e){if(e.target.closest('a'))hopp(e);else stang_(true)});
   hm.addEventListener('click',function(e){if(!e.target.closest('.hm-knapp'))hopp(e)});
@@ -107,19 +109,38 @@
      har sektionens färg men målar ingenting, eftersom bakgrunden klipps till text den inte har. */
   var tak=d.createElement('i');tak.className='hm-tak';tak.setAttribute('aria-hidden','true');
   d.body.appendChild(tak);
-  var nuTak='',vanta=0;
-  function satt(c){
-    if(c===nuTak)return;nuTak=c;tak.style.backgroundColor=c;
+  var nuTak='',vanta=0,stanger=false;
+  function puls(){
     /* en bildruta med 12 px får Safari att läsa om färgen */
     tak.classList.add('hm-prov');
     requestAnimationFrame(function(){requestAnimationFrame(function(){tak.classList.remove('hm-prov')})});
   }
-  function takfarg(s){
-    if(!s){satt(FARG.papper[0]);return}
+  function satt(c){
+    if(c===nuTak||oppen||stanger)return;nuTak=c;tak.style.backgroundColor=c;puls();
+  }
+  function farge(s){
+    if(!s)return FARG.papper[0];
     var c=getComputedStyle(s).backgroundColor,m=c.match(/[\d.]+/g);
-    satt(m&&(m.length<4||+m[3]>=1)?c:FARG[s.getAttribute('data-tema')][0]);
+    return m&&(m.length<4||+m[3]>=1)?c:FARG[s.getAttribute('data-tema')][0];
+  }
+  /* Medan menyn öppnas eller stängs animeras remsan i samma takt som gardinen.
+     Under en animation läser Safari färgen varje bildruta, så fältet under klockan
+     blir mörkt när gardinen når toppen och ljust först när den har lämnat den. */
+  function takGardin(in_){
+    clearTimeout(vanta);
+    var natt=FARG.natt[0],fran=in_?(nuTak||natt):natt,till=in_?natt:farge(under(1));
+    nuTak=till;tak.style.backgroundColor=till;
+    if(lugn||!tak.animate){puls();return}
+    tak.animate(in_?
+      [{backgroundColor:fran,offset:0},{backgroundColor:natt,offset:.04},{backgroundColor:natt,offset:1}]:
+      [{backgroundColor:natt,offset:0},{backgroundColor:natt,offset:.94},{backgroundColor:till,offset:1}],
+      {duration:in_?750:760,easing:'linear'});
+  }
+  function takfarg(s){
+    if(oppen||stanger)return;
+    satt(farge(s));
     /* sektionernas färger tonar över i drygt en sekund: läs igen när tonen är klar */
-    clearTimeout(vanta);vanta=setTimeout(function(){if(!oppen)takfarg(under(1))},1300);
+    clearTimeout(vanta);vanta=setTimeout(function(){takfarg(under(1))},1300);
   }
 
   /* högst upp följer sidhuvudet med sidan; nedåt gömmer det sig, uppåt kommer det tillbaka */
