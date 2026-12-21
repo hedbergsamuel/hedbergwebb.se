@@ -335,9 +335,9 @@ figure,blockquote{margin:0}
 .butikslank{display:inline-block;font-weight:650;padding:12px 0;overflow-wrap:anywhere}
 .resultat p{max-width:35ch}
 .resultat .period{max-width:48ch;letter-spacing:.02em}
-.omdome{display:flex;align-items:center;flex-wrap:wrap;gap:0 20px;margin:6px 0 16px}
-.omdome svg{width:158px;fill:#efa91b;stroke:#aa6208;stroke-width:1.2;stroke-linejoin:round}
-.omdome a.etikett{display:inline-flex;align-items:center;min-height:44px;margin:0;text-underline-offset:4px}
+.omdome{display:flex;align-items:center;flex-wrap:wrap;gap:0 clamp(10px,3vw,18px);margin:4px 0 14px}
+.omdome svg{width:clamp(82px,26vw,114px);fill:#DE941B}
+.omdome a.etikett{display:inline-flex;align-items:center;min-height:44px;margin:0;font-size:clamp(11px,2.9vw,12px);letter-spacing:.06em;text-underline-offset:4px;text-decoration-color:var(--graphite)}
 @media(prefers-reduced-motion:no-preference){
   .ritad .omdome use{animation:tand .4s ease-out backwards;animation-delay:calc(.3s + .09s * var(--i))}
   @keyframes tand{from{opacity:0}}
@@ -504,13 +504,13 @@ figure,blockquote{margin:0}
   <p>Det fina med att synas på Google är att du inte behöver känna till butiken för att hitta dit. Du kanske bara vet att du vill köpa torkat renkött. Då har Renprodukter chansen att komma med i bilden redan när du väljer var du ska handla.</p>
   <figure class="citat lapp" id="recension">
     <div class="omdome">
-      <svg viewBox="0 0 168 32" role="img" aria-label="5 av 5 stjärnor">
-        <defs><path id="stjarna" d="M16 2 Q18 6 20 11 L30 12 22 19 24.5 29 15.5 24 7 29 9 19 2 12 12 11Z"/></defs>
-        <use href="#stjarna" transform="rotate(-6 16 16)" style="--i:0"/>
-        <use href="#stjarna" transform="translate(34) rotate(4 16 16)" style="--i:1"/>
-        <use href="#stjarna" transform="translate(68) rotate(-3 16 16)" style="--i:2"/>
-        <use href="#stjarna" transform="translate(102) rotate(6 16 16)" style="--i:3"/>
-        <use href="#stjarna" transform="translate(136) rotate(-4 16 16)" style="--i:4"/>
+      <svg viewBox="0 0 134 24" role="img" aria-label="5 av 5 stjärnor">
+        <defs><path id="stjarna" d="M11 2.2Q12 0 13 2.2L15.6 8 22 8.6Q24.3 8.8 22.5 10.4L17.7 14.7 19.1 21Q19.6 23.2 17.6 22L12 18.7 6.4 22Q4.4 23.2 4.9 21L6.3 14.7 1.5 10.4Q-.3 8.8 2 8.6L8.4 8Z"/></defs>
+        <use href="#stjarna" x="0" style="--i:0"/>
+        <use href="#stjarna" x="27.5" style="--i:1"/>
+        <use href="#stjarna" x="55" style="--i:2"/>
+        <use href="#stjarna" x="82.5" style="--i:3"/>
+        <use href="#stjarna" x="110" style="--i:4"/>
       </svg>
       <a class="etikett" href="https://www.google.com/maps?cid=16345674444108887919">Google-recension ↗</a>
     </div>
