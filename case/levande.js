@@ -67,6 +67,28 @@
     kolla();
   }
 
+  // Ljuslagret följer temat på sektionen mitt på skärmen.
+  // Varje lager ligger direkt i sidan, så att det blandas med innehållet under det.
+  ['lampa', 'glod', 'skymning', 'stjarnor'].forEach(namn => {
+    const lager = document.createElement('i');
+    lager.className = 'lv-ljus ' + namn; lager.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(lager);
+  });
+  let ljusRuta = 0;
+  const tand = () => {
+    ljusRuta = 0;
+    const mitt = innerHeight / 2;
+    const s = sidor.find(x => { const b = x.getBoundingClientRect(); return b.top <= mitt && b.bottom > mitt; });
+    if (s && rot.dataset.ljus !== s.dataset.tema) rot.dataset.ljus = s.dataset.tema;
+  };
+  const ljusFraga = () => { if (!ljusRuta) ljusRuta = requestAnimationFrame(tand); };
+  addEventListener('scroll', ljusFraga, {passive: true});
+  tand();
+
+  // Rutnätet glider med 30 % av scrollningen, så att det ligger längre bak än innehållet.
+  const rutnat = () => rot.style.setProperty('--rutglid', Math.round((rot.scrollHeight - innerHeight) * .3) + 'px');
+  rutnat(); addEventListener('resize', rutnat, {passive: true}); addEventListener('load', rutnat);
+
   // Avslutningens himmel och rutnät fortsätter in under sidfoten.
   const fot = document.querySelector('footer.sidfot');
   if (natt && fot) {
