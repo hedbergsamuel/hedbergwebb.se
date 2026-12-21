@@ -338,8 +338,6 @@ figure,blockquote{margin:0}
 .fm-citat blockquote p{font-size:clamp(20px,4.8vw,32px);font-weight:650;line-height:1.4;letter-spacing:-.01em}
 .fm-citat blockquote p::before,.fm-citat blockquote p::after{content:"”"}
 .fm-citat figcaption{margin-top:24px}
-.fm-av .byline{margin:58px auto 0;max-width:none}
-.byline a{text-decoration:none}
 @media(min-width:760px){
   .fm-skarm .ram{max-width:none}
   .fm-skarm .ram img{aspect-ratio:auto}
@@ -383,6 +381,9 @@ figure,blockquote{margin:0}
 .tal{display:block;font-size:clamp(76px,25vw,216px);font-weight:800;line-height:1;letter-spacing:-.055em;font-stretch:106%;margin-bottom:clamp(18px,4vw,46px)}
 .resultat p{margin:0 auto;text-wrap:balance}
 .resultat .period{margin-top:42px}
+.resultat .statistik{max-width:42ch;margin:clamp(44px,7vw,80px) auto 0;color:var(--ink2)}
+.statistik h3{margin:0 auto 16px;font-size:clamp(23px,5.8vw,32px);line-height:1.15;color:var(--ink);text-wrap:balance}
+.statistik p+p{margin-top:16px}
 .resultat details{max-width:530px;margin:18px auto 0}
 .resultat summary{cursor:pointer;display:inline-flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
 .resultat summary::-webkit-details-marker{display:none}
@@ -526,6 +527,11 @@ figure,blockquote{margin:0}
       <p>Placeringarna är genomsnitt för hela perioden. En enskild sökning kan ge ett annat resultat.</p>
     </div>
   </details>
+  <div class="statistik">
+    <h3>Vad har man för nytta av siffrorna?</h3>
+    <p>Jag hjälper också mina kunder att installera statistikverktyg. Då kan vi se vad folk faktiskt googlar för att hitta till hemsidan.</p>
+    <p>Ta klätterskorna till exempel. Om många ser sidan på Google men få klickar, skulle jag börja med att kika på rubriken. Förstår man direkt att man kan lämna in sina skor för omsulning?</p>
+  </div>
 </div>
 </section>
 <section class="sida fm-av forts" data-tema="papper" aria-labelledby="kunden">
@@ -535,7 +541,6 @@ figure,blockquote{margin:0}
 <blockquote><p>Vi har fått många nya kunder till skomakeriet på Torp sen Samuel hjälpte oss med hemsidan. Innan fanns mitt skomakeri inte på nätet alls. Nu ringer kunder från Norrland och vill ha hjälp att sula om sina klätterskor. Tack!</p></blockquote>
 <figcaption class="etikett">Fast Minit, Uddevalla</figcaption>
 </figure>
-<p class="byline etikett">Skrivet av <a href="/">Samuel Hedberg</a>, Hedbergwebb</p>
 </div>
 </section>
 <section class="sida kontakt" id="kontakt" data-tema="natt" aria-labelledby="din-fraga">
