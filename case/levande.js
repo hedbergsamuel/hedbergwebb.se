@@ -58,7 +58,7 @@
 
   // Ljuslagret följer temat på sektionen mitt på skärmen.
   // Varje lager ligger direkt i sidan, så att det blandas med innehållet under det.
-  ['lampa', 'glod', 'skymning', 'stjarnor'].forEach(namn => {
+  ['lampa', 'stjarnor'].forEach(namn => {
     const lager = document.createElement('i');
     lager.className = 'lv-ljus ' + namn; lager.setAttribute('aria-hidden', 'true');
     document.body.appendChild(lager);
