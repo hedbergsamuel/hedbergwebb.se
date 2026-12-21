@@ -59,7 +59,10 @@
       if (ner === nu) return;
       nu = ner;
       rot.classList.toggle('natten', ner);
-      sidor.forEach((s, n) => { s.dataset.tema = ner ? nattTema : s === natt ? ovanTema : egna[n]; });
+      sidor.forEach((s, n) => {
+        const tema = ner ? nattTema : s === natt ? ovanTema : egna[n];
+        if (tema) s.dataset.tema = tema; else delete s.dataset.tema;
+      });
     };
     const fraga = () => { if (!vantar) vantar = requestAnimationFrame(kolla); };
     addEventListener('scroll', fraga, {passive: true});
@@ -79,21 +82,28 @@
     ljusRuta = 0;
     const mitt = innerHeight / 2;
     const s = sidor.find(x => { const b = x.getBoundingClientRect(); return b.top <= mitt && b.bottom > mitt; });
-    if (s && rot.dataset.ljus !== s.dataset.tema) rot.dataset.ljus = s.dataset.tema;
+    const tema = s && (s.dataset.tema || sidor.slice(0, sidor.indexOf(s)).reverse().map(x => x.dataset.tema).find(Boolean));
+    if (tema && rot.dataset.ljus !== tema) rot.dataset.ljus = tema;
   };
   const ljusFraga = () => { if (!ljusRuta) ljusRuta = requestAnimationFrame(tand); };
   addEventListener('scroll', ljusFraga, {passive: true});
   tand();
 
   // Rutnätet glider med 30 % av scrollningen, så att det ligger längre bak än innehållet.
-  const rutnat = () => rot.style.setProperty('--rutglid', Math.round((rot.scrollHeight - innerHeight) * .3) + 'px');
+  const rutnat = () => {
+    rot.style.setProperty('--rutglid', Math.round((rot.scrollHeight - innerHeight) * .3) + 'px');
+    sidor.forEach(s => s.style.setProperty('--rutstart', -Math.round((s.getBoundingClientRect().top + scrollY) % 160) + 'px'));
+  };
   rutnat(); addEventListener('resize', rutnat, {passive: true}); addEventListener('load', rutnat);
+  if ('ResizeObserver' in window) new ResizeObserver(rutnat).observe(document.body);
 
   // Avslutningens himmel och rutnät fortsätter in under sidfoten.
   const fot = document.querySelector('footer.sidfot');
   if (natt && fot) {
     const mat = () => natt.style.setProperty('--fot', fot.offsetHeight + 'px');
-    mat(); addEventListener('resize', mat, {passive: true});
+    mat();
+    if ('ResizeObserver' in window) new ResizeObserver(mat).observe(fot);
+    else addEventListener('resize', mat, {passive: true});
   }
 
   // Avslutningen spelas upp först när den fyller en bra bit av skärmen.
@@ -104,22 +114,20 @@
       if (!poster.some(p => p.isIntersecting)) return;
       kontakt.classList.add('framme');
       iakttagare.disconnect();
-    }, {threshold: .5}).observe(kontakt);
+    }, {rootMargin: '0px 0px -50% 0px'}).observe(kontakt);
   }
 
   // Skärmar som scrollar igenom kundens riktiga sida.
-  // data-rull="scroll": följer läsarens egen scrollning, med lite eftersläp som en riktig tumme.
   // data-rull="bladdra": någon bläddrar i lugn takt när skärmen syns, och börjar om från toppen.
   // data-rull="glid": sidan glider mjukt och obrutet nedåt av sig själv när den syns. Skärmar i
   // samma figur delar klocka, så datorn och mobilen glider i takt.
   const rullar = [...document.querySelectorAll('.rull[data-rull]')];
   const rorlig = matchMedia('(prefers-reduced-motion: no-preference)');
   if (rullar.length && rorlig.matches && 'IntersectionObserver' in window) {
-    const lagen = rullar.map(el => ({
+    const lagen = rullar.filter(el => el.dataset.rull in {bladdra: 1, glid: 1}).map(el => ({
       el, bana: el.querySelector('.rull-bana'), typ: el.dataset.rull,
-      ref: el.closest('figure, .visning') || el, nu: 0, mal: 0, syns: false, start: 0
+      ref: el.closest('figure, .visning') || el, nu: 0, syns: false, start: 0
     }));
-    const mjuk = t => t * t * (3 - 2 * t);
     const ut = t => 1 - Math.pow(1 - t, 4);
     // Står still, accelererar mjukt under de första sekunderna, glider i jämn fart och bromsar in mot botten.
     const fart = t => {
@@ -155,26 +163,14 @@
         t -= x.tid;
       }
     };
-    const malFor = r => {
-      const b = r.ref.getBoundingClientRect(), h = innerHeight;
-      const p = (h * .9 - (b.top + b.height / 2)) / (h * .75);
-      return mjuk(Math.min(1, Math.max(0, p)));
-    };
     let ruta = 0;
     const bild = tid => {
       ruta = 0;
       let mer = false;
       for (const r of lagen) {
         if (!r.syns) continue;
-        if (lopp[r.typ]) {
-          if (!r.start) r.start = (lagen.find(x => x !== r && x.ref === r.ref && x.start) || {}).start || tid;
-          bladdra(r, tid); mer = true;
-        } else {
-          r.mal = malFor(r);
-          r.nu += (r.mal - r.nu) * .12;
-          if (Math.abs(r.mal - r.nu) < .0004) r.nu = r.mal; else mer = true;
-        }
-        satt(r);
+        if (!r.start) r.start = (lagen.find(x => x !== r && x.ref === r.ref && x.start) || {}).start || tid;
+        bladdra(r, tid); satt(r); mer = true;
       }
       if (mer) ruta = requestAnimationFrame(bild);
     };
@@ -183,11 +179,11 @@
       poster.forEach(p => {
         const r = lagen.find(x => x.el === p.target);
         r.syns = p.isIntersecting;
-        if (r.syns && lopp[r.typ] && r.start) {
+        if (r.syns && r.start) {
           const gang = lagen.find(x => x !== r && x.ref === r.ref && x.syns && x.start);
           r.start = gang ? gang.start : performance.now() - r.stopp;
         }
-        if (!r.syns && lopp[r.typ] && r.start) r.stopp = performance.now() - r.start;
+        if (!r.syns && r.start) r.stopp = performance.now() - r.start;
       });
       kor();
     }, {threshold: .6});
@@ -195,7 +191,6 @@
       syn.observe(r.el);
       r.bana.addEventListener('load', () => satt(r));
     });
-    addEventListener('scroll', kor, {passive: true});
     addEventListener('resize', () => lagen.forEach(satt), {passive: true});
     document.addEventListener('visibilitychange', kor);
   }

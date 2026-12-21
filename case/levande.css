@@ -57,6 +57,8 @@ html.natten .skarv::after{opacity:0}
   }
   /* Sidans egna intoningar ersätts av koreografin nedan. */
   html.levande .kontakt .in>*{animation:none}
+  /* Texten och länkarna väntar osynliga tills avslutningen spelas upp, så inget blinkar förbi. */
+  html.levande .kontakt:not(.framme) :is(.k-text,.klank a){opacity:0}
   html.levande .kontakt:not(.framme) :is(.fall,.glitter){animation:none}
   /* Natten faller: himlen tänds först när man når fram. */
   html.levande .kontakt .himmel{transition:opacity 2.4s cubic-bezier(.3,.6,.2,1),scale 3.2s cubic-bezier(.2,.7,.2,1)}
@@ -123,32 +125,37 @@ html.levande .kontakt::before,html.levande .kontakt .himmel{bottom:calc(-1 * var
 .sidfot-rad{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 0;margin:0;padding:0;list-style:none}
 .sidfot-rad li{white-space:nowrap}
 .sidfot-rad li+li::before{content:"\00B7";margin:0 .9em;opacity:.7}
-.sidfot-ock{margin:10px 0 0;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.6}
+.sidfot-ock{margin:10px auto 0;max-width:none;font-size:11px;text-transform:none;letter-spacing:.02em;opacity:.6}
 .sidfot-ock a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 @media (max-width:759px){.sidfot-rad{gap:2px 14px;max-width:22rem;margin-inline:auto}.sidfot-rad li+li::before{content:none}}
+
+/* Sektionerna överlappar en pixel, så att sidans mörka underlag aldrig lyser igenom en skarv. */
+html.levande main>.sida+.sida{margin-top:-1px}
+/* Rutnätet löper obrutet från sektion till sektion, utan dubbla linjer i skarvarna. */
+html.levande main>.sida::before{-webkit-mask-position:0 var(--rutstart,0px);mask-position:0 var(--rutstart,0px)}
 
 /* ---------- Levande bakgrund, som på startsidan ----------
    Ett ljuslager ligger fast över skärmen och följer temat på sektionen mitt på skärmen: en varm
    lampa över papperet, glöd från ljusslingorna i mörkret, kvällsljus vid horisonten och stjärnor
    om natten. Lagren tonar över i varandra, så ljuset aldrig får någon kant. Rutnätet ligger
    längre bak och glider långsammare än innehållet. */
-.lv-ljus{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
-.lv-ljus.lampa{background:radial-gradient(ellipse 85% 70% at 22% 8%,#fff 20%,#F1E6D2 100%);mix-blend-mode:multiply}
-.lv-ljus.glod{mix-blend-mode:screen;filter:blur(6px);background:
+.lv-ljus{position:fixed;inset:0;z-index:40;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.4s ease,visibility 0s 1.4s}
+.lv-ljus.lampa{background:radial-gradient(ellipse 85% 70% at 22% 8%,transparent 35%,rgba(150,108,48,.11) 100%)}
+.lv-ljus.glod{background:
   radial-gradient(circle at 12% 28%,rgba(255,196,110,.20),transparent 9%),radial-gradient(circle at 84% 18%,rgba(255,206,130,.16),transparent 7%),
   radial-gradient(circle at 70% 72%,rgba(255,180,90,.14),transparent 11%),radial-gradient(circle at 26% 82%,rgba(255,214,150,.12),transparent 8%),
   radial-gradient(circle at 50% 46%,rgba(201,169,110,.10),transparent 30%)}
-.lv-ljus.skymning{mix-blend-mode:screen;background:radial-gradient(ellipse 90% 50% at 50% 110%,rgba(214,162,46,.20),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 0%,rgba(110,130,200,.18),transparent 70%)}
-.lv-ljus.stjarnor{mix-blend-mode:screen;background-image:radial-gradient(1.0px 1.0px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 23% 34%,#fff,transparent),radial-gradient(1.4px 1.4px at 41% 9%,#fff,transparent),radial-gradient(1.0px 1.0px at 57% 27%,#fff,transparent),radial-gradient(1.2px 1.2px at 73% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 38%,#fff,transparent),radial-gradient(1.0px 1.0px at 14% 58%,#fff,transparent),radial-gradient(1.2px 1.2px at 33% 71%,#fff,transparent),radial-gradient(1.4px 1.4px at 62% 63%,#fff,transparent),radial-gradient(1.0px 1.0px at 81% 77%,#fff,transparent),radial-gradient(1.2px 1.2px at 93% 88%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 90%,#fff,transparent),radial-gradient(1.0px 1.0px at 29% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 67% 48%,#fff,transparent),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(214,162,46,.10),transparent 70%)}
-html[data-ljus=papper] .lv-ljus.lampa{opacity:1}
-html[data-ljus=ren] .lv-ljus.glod{opacity:1}
-html[data-ljus=skymning] .lv-ljus.skymning{opacity:1}
-html[data-ljus=natt] .lv-ljus.stjarnor{opacity:.6}
+.lv-ljus.skymning{background:radial-gradient(ellipse 90% 50% at 50% 110%,rgba(214,162,46,.20),transparent 70%),radial-gradient(ellipse 60% 40% at 80% 0%,rgba(110,130,200,.18),transparent 70%)}
+.lv-ljus.stjarnor{background-image:radial-gradient(1.0px 1.0px at 8% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 23% 34%,#fff,transparent),radial-gradient(1.4px 1.4px at 41% 9%,#fff,transparent),radial-gradient(1.0px 1.0px at 57% 27%,#fff,transparent),radial-gradient(1.2px 1.2px at 73% 14%,#fff,transparent),radial-gradient(1.4px 1.4px at 88% 38%,#fff,transparent),radial-gradient(1.0px 1.0px at 14% 58%,#fff,transparent),radial-gradient(1.2px 1.2px at 33% 71%,#fff,transparent),radial-gradient(1.4px 1.4px at 62% 63%,#fff,transparent),radial-gradient(1.0px 1.0px at 81% 77%,#fff,transparent),radial-gradient(1.2px 1.2px at 93% 88%,#fff,transparent),radial-gradient(1.4px 1.4px at 47% 90%,#fff,transparent),radial-gradient(1.0px 1.0px at 29% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 67% 48%,#fff,transparent),radial-gradient(ellipse 80% 60% at 50% 100%,rgba(214,162,46,.10),transparent 70%)}
+html[data-ljus=papper] .lv-ljus.lampa{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+html[data-ljus=ren] .lv-ljus.glod{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+html[data-ljus=skymning] .lv-ljus.skymning{opacity:1;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
+html[data-ljus=natt] .lv-ljus.stjarnor{opacity:.6;visibility:visible;transition:opacity 1.4s ease,visibility 0s}
 @media (prefers-reduced-motion:no-preference){
   @keyframes lv-glitter2{0%,100%{opacity:.35}50%{opacity:.75}}
   html[data-ljus=natt] .lv-ljus.stjarnor{animation:lv-glitter2 4.6s ease-in-out infinite}
   @supports (animation-timeline:scroll()){
-    @keyframes lv-rutnat{to{-webkit-mask-position:0 var(--rutglid,0px);mask-position:0 var(--rutglid,0px)}}
+    @keyframes lv-rutnat{from{-webkit-mask-position:0 var(--rutstart,0px);mask-position:0 var(--rutstart,0px)}to{-webkit-mask-position:0 calc(var(--rutstart,0px) + var(--rutglid,0px));mask-position:0 calc(var(--rutstart,0px) + var(--rutglid,0px))}}
     html.levande main>.sida::before{animation:lv-rutnat linear both;animation-timeline:scroll(root)}
   }
 }
