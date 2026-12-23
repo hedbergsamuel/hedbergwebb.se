@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- hw-provsida: Workern letar efter den här markeringen innan ett test får startas. -->
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Hedbergwebb</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px/1.5 system-ui,sans-serif;background:#eef0f3;color:#14181d;text-align:center;padding:24px}a{color:inherit}</style>
+</head>
+<body>
+<p id="text">Öppnar skissen …</p>
+<noscript><p>Slå på JavaScript för att öppna skissen, eller mejla samuel@hedbergwebb.se.</p></noscript>
+<script>
+var kod = location.hash.slice(1);
+if (/^[a-z0-9]{16}$/.test(kod)) location.replace("https://hedbergwebb-utskick.samuel-a-hedberg-cfa.workers.dev/p/" + kod);
+else document.getElementById("text").innerHTML = 'Länken är inte hel. Kopiera hela länken ur mejlet, eller gå till <a href="/">hedbergwebb.se</a>.';
+</script>
+</body>
+</html>
